@@ -6,6 +6,8 @@
 !next.config.mjs
 !lib/
 !lib/**
+!scripts/
+!scripts/simulate.ts
 !app/
 !app/**
 !public/
