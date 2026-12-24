@@ -1,0 +1,237 @@
+.pocket-nav {
+  display: none;
+}
+
+@media screen and (max-width: 760px) and (min-height: 450px) {
+  /* Reserve one shared inset, including the safe area only once. */
+  :root:has(.pocket-nav) {
+    --pocket-height: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+    --pocket-dock: 0px;
+    --pocket-clearance: calc(var(--pocket-height) + var(--pocket-dock));
+    scroll-padding-bottom: calc(var(--pocket-clearance) + 16px);
+  }
+  :root:has(.pocket-nav):has(.sl-dock) {
+    --pocket-dock: 74px;
+  }
+  :root:has(.pocket-nav) footer.wrap {
+    padding-bottom: calc(var(--pocket-clearance) + 28px);
+  }
+  :root:has(.pocket-nav) .sl-dock {
+    bottom: calc(var(--pocket-height) + 8px);
+  }
+  :root:has(.pocket-nav) .fp-bar {
+    bottom: var(--pocket-clearance);
+    padding-bottom: 12px;
+  }
+  :root:has(.pocket-nav) .toast {
+    bottom: calc(var(--pocket-clearance) + 14px);
+    width: max-content;
+    max-width: calc(100% - 32px);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+  }
+  :root:has(.pocket-nav):has(.fp-bar) .toast {
+    bottom: calc(var(--pocket-clearance) + 90px);
+  }
+  .pocket-nav {
+    position: fixed;
+    z-index: 17;
+    inset: auto 0 0;
+    height: var(--pocket-height);
+    padding: 3px max(4px, env(safe-area-inset-right, 0px))
+      calc(3px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px));
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 24px #1814090a;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  body:has(dialog[open], .bar nav.mobile) .pocket-nav {
+    display: none;
+  }
+  .pocket-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    font-size: 0.8rem;
+    line-height: 1.25;
+    font-weight: 500;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    border-radius: 12px;
+    outline-offset: -2px;
+    touch-action: manipulation;
+  }
+  .pocket-nav button span {
+    display: grid;
+    place-items: center;
+    width: min(3rem, 90%);
+    height: 1.8rem;
+    border-radius: 2rem;
+  }
+  .pocket-nav button svg {
+    width: 1.32rem;
+    height: 1.32rem;
+    stroke-width: 1.8;
+  }
+  .pocket-nav button[aria-current] {
+    font-weight: 680;
+    color: var(--ink);
+  }
+  .pocket-nav button[aria-current] span {
+    color: var(--red);
+    background: color-mix(in srgb, var(--red) 12%, var(--paper));
+  }
+  .pocket-nav button[aria-current] svg {
+    stroke-width: 2.2;
+  }
+  .pocket-nav button:active {
+    background: var(--soft);
+  }
+}
+
+@media screen and (max-width: 760px) and (pointer: coarse) {
+  body:has(input:focus:not([type='checkbox'], [type='radio'], [type='range']), textarea:focus)
+    .pocket-nav {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  header .bar .utils {
+    gap: 3px;
+  }
+  header .bar .utils :is(.menu, .theme, .lang, .profile) {
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+  header .bar nav.mobile {
+    max-height: min(78svh, calc(100dvh - 74px));
+    overscroll-behavior: contain;
+  }
+  header .bar nav.mobile button {
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+    padding: 6px;
+    line-height: 1.25;
+    white-space: normal;
+    border-radius: 10px;
+    justify-content: center;
+  }
+  header .bar nav.mobile button[aria-current] {
+    background: var(--soft);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  header .bar nav.mobile button[aria-current]::after {
+    display: none;
+  }
+  .ed-intro .ed-creative-links {
+    justify-content: center;
+  }
+  .ed-intro .ed-creative-links button,
+  .ed-home .as-home button,
+  .as-room .as-query button,
+  .as-room .as-send button,
+  footer.wrap button {
+    min-height: 44px;
+  }
+  .as-room .as-query .as-x {
+    width: 44px;
+  }
+  .as-room .as-top > div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--line);
+    background: var(--soft);
+    border-radius: 14px;
+    gap: 4px;
+    padding: 4px;
+  }
+  .as-room .as-top > div button {
+    justify-content: center;
+    padding: 8px 2px;
+    border-radius: 10px;
+    text-wrap: balance;
+  }
+  .as-room .as-top button[aria-current] {
+    background: var(--card);
+    box-shadow: 0 1px 4px #1111;
+  }
+  .as-room .as-top button[aria-current]::after {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .ed-intro .actions {
+    display: grid;
+    grid-template-columns: 1.13fr 1fr;
+    gap: 8px;
+  }
+  .ed-intro .actions button {
+    white-space: normal;
+    padding-inline: 8px;
+    text-wrap: balance;
+  }
+  .ed-home .as-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 46px;
+    padding: 0 8px 8px 14px;
+    gap: 0 6px;
+  }
+  .ed-home .as-home button:first-child {
+    grid-column: 1 / -1;
+    justify-self: start;
+    font-weight: 600;
+  }
+  .ed-home .as-home button:first-child svg {
+    display: block;
+  }
+  .ed-home .as-home button:first-child::after {
+    display: none;
+  }
+  .ed-home .as-home button:last-child {
+    justify-content: center;
+  }
+  /* Keep the icon-only search action named for assistive technology. */
+  .ed-home .as-home button:last-child span {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .as-room .as-send button {
+    white-space: normal;
+    padding-inline: 4px;
+    line-height: 1.2;
+  }
+}
+@media screen and (max-width: 440px) {
+  .as-room .as-top > div:lang(en) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .as-room .as-top > div button:lang(en) {
+    flex-direction: row;
+    font-size: 0.88rem;
+  }
+}
+@media screen and (max-width: 380px) {
+  header .bar {
+    padding-inline: 3vw;
+    gap: 4px;
+  }
+  header .bar .utils {
+    gap: 0;
+  }
+  .pocket-nav:lang(en) button {
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,84 @@
+name: TasteDNA CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run audit:gallery -- --check
+      - run: npm run evaluate -- --check
+      - run: npm run build
+      - run: npm run offline
+      - run: test -s out/index.html && test -s offline/TasteDNA.html
+
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: python -m pip install -r backend/requirements-test.txt
+      - run: python scripts/test_postgres.py
+
+  self-hosted-stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Generate local credentials
+        id: init
+        run: python scripts/init_env.py
+      - name: Validate optional media configuration
+        run: docker compose -f compose.yaml -f compose.media.yaml config -q
+      - name: Start the base stack
+        run: docker compose up --build -d --wait --wait-timeout 180
+      - name: Check the live API and exported frontend
+        shell: python
+        run: |
+          import json
+          from collections import Counter
+          from pathlib import Path
+          from urllib.request import urlopen
+
+          origin = "http://127.0.0.1:8000"
+          with urlopen(origin + "/api/v1/health", timeout=10) as response:
+              health = json.load(response)
+          gallery = json.loads(Path("lib/art.json").read_bytes())
+          assert health["status"] == "ok" and health["pgvector"]
+          assert health["images"] == len(gallery) > 0
+          assert health["categories"] == Counter(item["cat"] for item in gallery)
+          with urlopen(origin + "/", timeout=10) as response:
+              page = response.read().decode("utf-8")
+          assert '<meta name="tastedna-server" content="sync' in page
+      - name: Remove test containers and volumes
+        if: always() && steps.init.outcome == 'success'
+        run: docker compose down --volumes --remove-orphans

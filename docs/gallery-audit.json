@@ -1,0 +1,314 @@
+{
+  "images": 608,
+  "decoded": 608,
+  "categories": {
+    "photo": 64,
+    "fashion": 64,
+    "space": 64,
+    "architecture": 64,
+    "art": 88,
+    "design": 88,
+    "nature": 88,
+    "life": 88
+  },
+  "uniqueUrls": 608,
+  "credits": {
+    "distinct": 209,
+    "top": [
+      {
+        "credit": "Matthew Henry",
+        "count": 54
+      },
+      {
+        "credit": "Brodie",
+        "count": 41
+      },
+      {
+        "credit": "Sarah Pflug",
+        "count": 32
+      },
+      {
+        "credit": "Samantha Hurley",
+        "count": 30
+      },
+      {
+        "credit": "Shopify Photos",
+        "count": 28
+      }
+    ],
+    "topFiveShare": 0.3042763157894737
+  },
+  "featureRows": 608,
+  "embeddingDimensions": 512,
+  "concepts": 57,
+  "themes": 16,
+  "edits": 16,
+  "sourceDigests": 464,
+  "releases": {
+    "0.5": 112,
+    "1.1": 352
+  },
+  "localizedTitles": 352,
+  "limits": {
+    "minCosine": 0.9,
+    "maxHamming": 8
+  },
+  "uniqueBytes": 608,
+  "pairCount": 184528,
+  "candidates": [
+    {
+      "a": "g141138",
+      "b": "g141168",
+      "cosine": 0.925919,
+      "hamming": 28
+    },
+    {
+      "a": "n61038",
+      "b": "n61045",
+      "cosine": 0.920783,
+      "hamming": 39
+    },
+    {
+      "a": "r149615",
+      "b": "r149612",
+      "cosine": 0.919807,
+      "hamming": 14
+    },
+    {
+      "a": "r160136",
+      "b": "r142642",
+      "cosine": 0.918815,
+      "hamming": 34
+    },
+    {
+      "a": "p15241",
+      "b": "n61025",
+      "cosine": 0.918313,
+      "hamming": 28
+    },
+    {
+      "a": "s50027",
+      "b": "s50031",
+      "cosine": 0.918072,
+      "hamming": 30
+    },
+    {
+      "a": "s50046",
+      "b": "s50079",
+      "cosine": 0.915504,
+      "hamming": 32
+    },
+    {
+      "a": "p16691",
+      "b": "p6745",
+      "cosine": 0.911883,
+      "hamming": 27
+    },
+    {
+      "a": "n61047",
+      "b": "n61048",
+      "cosine": 0.911133,
+      "hamming": 32
+    },
+    {
+      "a": "r160136",
+      "b": "r145426",
+      "cosine": 0.91051,
+      "hamming": 26
+    },
+    {
+      "a": "r149413",
+      "b": "r136950",
+      "cosine": 0.908371,
+      "hamming": 32
+    },
+    {
+      "a": "r143237",
+      "b": "r123249",
+      "cosine": 0.907561,
+      "hamming": 27
+    },
+    {
+      "a": "r145426",
+      "b": "r136950",
+      "cosine": 0.907009,
+      "hamming": 29
+    },
+    {
+      "a": "r129859",
+      "b": "r145426",
+      "cosine": 0.905851,
+      "hamming": 22
+    },
+    {
+      "a": "a20899",
+      "b": "a23439",
+      "cosine": 0.905182,
+      "hamming": 31
+    },
+    {
+      "a": "g141138",
+      "b": "g141139",
+      "cosine": 0.904586,
+      "hamming": 18
+    },
+    {
+      "a": "s19060",
+      "b": "l9",
+      "cosine": 0.904465,
+      "hamming": 30
+    },
+    {
+      "a": "p6676",
+      "b": "n61141",
+      "cosine": 0.747724,
+      "hamming": 6
+    },
+    {
+      "a": "a2575",
+      "b": "n61130",
+      "cosine": 0.71488,
+      "hamming": 8
+    },
+    {
+      "a": "a4319",
+      "b": "n61086",
+      "cosine": 0.680654,
+      "hamming": 7
+    },
+    {
+      "a": "a4319",
+      "b": "n61141",
+      "cosine": 0.676218,
+      "hamming": 7
+    },
+    {
+      "a": "p1978",
+      "b": "n61013",
+      "cosine": 0.674699,
+      "hamming": 8
+    },
+    {
+      "a": "a4319",
+      "b": "p1978",
+      "cosine": 0.672055,
+      "hamming": 8
+    },
+    {
+      "a": "p1198",
+      "b": "n61086",
+      "cosine": 0.664533,
+      "hamming": 8
+    },
+    {
+      "a": "p6676",
+      "b": "n61004",
+      "cosine": 0.659495,
+      "hamming": 8
+    },
+    {
+      "a": "n61086",
+      "b": "n61147",
+      "cosine": 0.655853,
+      "hamming": 7
+    },
+    {
+      "a": "n61086",
+      "b": "n61141",
+      "cosine": 0.655827,
+      "hamming": 6
+    },
+    {
+      "a": "p1978",
+      "b": "p4199",
+      "cosine": 0.653712,
+      "hamming": 6
+    },
+    {
+      "a": "l1740",
+      "b": "n61147",
+      "cosine": 0.653683,
+      "hamming": 8
+    },
+    {
+      "a": "p4199",
+      "b": "n61013",
+      "cosine": 0.652839,
+      "hamming": 6
+    },
+    {
+      "a": "a4319",
+      "b": "p6676",
+      "cosine": 0.650522,
+      "hamming": 5
+    },
+    {
+      "a": "l18308",
+      "b": "n61141",
+      "cosine": 0.647504,
+      "hamming": 8
+    },
+    {
+      "a": "a4319",
+      "b": "l18308",
+      "cosine": 0.643548,
+      "hamming": 7
+    },
+    {
+      "a": "a4573",
+      "b": "p6676",
+      "cosine": 0.640296,
+      "hamming": 8
+    },
+    {
+      "a": "a4319",
+      "b": "n61147",
+      "cosine": 0.638081,
+      "hamming": 8
+    },
+    {
+      "a": "p6676",
+      "b": "n61086",
+      "cosine": 0.634676,
+      "hamming": 6
+    },
+    {
+      "a": "a2575",
+      "b": "n61004",
+      "cosine": 0.633569,
+      "hamming": 8
+    },
+    {
+      "a": "n61086",
+      "b": "l18308",
+      "cosine": 0.624646,
+      "hamming": 6
+    },
+    {
+      "a": "a4319",
+      "b": "n61013",
+      "cosine": 0.622079,
+      "hamming": 8
+    },
+    {
+      "a": "a4573",
+      "b": "n61086",
+      "cosine": 0.616132,
+      "hamming": 8
+    },
+    {
+      "a": "p6676",
+      "b": "l18308",
+      "cosine": 0.613158,
+      "hamming": 6
+    },
+    {
+      "a": "a4319",
+      "b": "p4199",
+      "cosine": 0.610759,
+      "hamming": 8
+    }
+  ],
+  "problems": [],
+  "fingerprint": "aca84d09b7c6f1bb57ba294eccf3265c23f928ec70ec098336c53740f148c809"
+}

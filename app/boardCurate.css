@@ -1,0 +1,276 @@
+.bc-launch,
+.bc-line,
+.bc-title,
+.bc-pages,
+.bc-buttons,
+.bc-undo,
+.bc-more,
+.bc-undo button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bc-launch,
+.bc-line {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.bc-launch {
+  margin: -4px 0 22px;
+}
+.bc-strip {
+  display: flex;
+  height: 12px;
+  width: clamp(120px, 18vw, 220px);
+  overflow: hidden;
+  border-radius: 24px;
+}
+.bc-strip span {
+  flex: 1;
+}
+.bc-launch .lucide,
+.bc-dialog .lucide {
+  width: 17px;
+  height: 17px;
+}
+.bc-dialog {
+  width: min(92vw, 850px);
+  overflow: hidden;
+  --bc-inset: clamp(14px, 2.5vw, 30px);
+}
+.bc-dialog .dialogBody {
+  max-height: 90dvh;
+  display: flex;
+  flex-direction: column;
+}
+.bc-title {
+  min-height: 64px;
+  gap: 16px;
+  padding: 18px 60px 12px var(--bc-inset);
+  flex: none;
+}
+.bc-title h2 {
+  flex: none;
+}
+.bc-title span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+.bc-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--bc-inset) 20px;
+  scrollbar-width: thin;
+}
+.bc-dialog h3 {
+  font-size: 17px;
+}
+.bc-dialog small,
+.bc-dialog .bc-note,
+.bc-title span,
+.bc-pages,
+.bc-buttons,
+.bc-more,
+.bc-undo {
+  font-size: 14px;
+}
+.bc-dialog small,
+.bc-dialog .bc-note {
+  color: var(--muted);
+}
+.bc-dialog h3 small {
+  margin-left: 5px;
+}
+.bc-pages button,
+.bc-pages select {
+  min-height: 36px;
+  display: grid;
+  min-width: 36px;
+  place-items: center;
+}
+.bc-pages {
+  gap: 2px;
+}
+.bc-undo button,
+.bc-more {
+  min-height: 38px;
+  gap: 5px;
+}
+.bc-body > .bc-buttons {
+  margin: 8px 0 14px;
+}
+.bc-buttons {
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.bc-buttons button {
+  border-radius: 24px;
+  padding: 8px 14px;
+  min-height: 38px;
+}
+.bc-buttons button[aria-pressed='false'] {
+  color: var(--muted);
+}
+.bc-buttons button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.bc-roll,
+.bc-options {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.bc-roll > div,
+.bc-photo {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--soft);
+  border-radius: 6px;
+}
+.bc-roll img,
+.bc-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bc-roll span,
+.bc-roll button,
+.bc-photo i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+}
+.bc-roll span {
+  bottom: 5px;
+  left: 5px;
+  padding: 1px 7px;
+  font-size: 13px;
+  background: #101010bd;
+  color: white;
+}
+.bc-roll button,
+.bc-photo i {
+  top: 6px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  color: var(--ink);
+  background: var(--paper);
+}
+.bc-dialog .bc-roll button,
+.bc-options button[aria-pressed='true'] .bc-photo i {
+  color: var(--paper);
+  background: var(--ink);
+}
+.bc-roll .bc-new,
+.bc-options button[aria-pressed='true'] .bc-photo {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+.bc-direction {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.bc-note {
+  margin: 10px 0 14px;
+}
+.bc-options {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+.bc-options button {
+  text-align: left;
+  border-radius: 5px;
+}
+.bc-photo {
+  aspect-ratio: 1.28;
+}
+.bc-options strong,
+.bc-options small {
+  display: block;
+}
+.bc-options strong {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.bc-footer {
+  flex: none;
+  border-top: 1px solid var(--line);
+  padding: 12px var(--bc-inset);
+}
+.bc-undo {
+  gap: 16px;
+}
+@media (hover: hover) {
+  .bc-options button:hover .bc-photo {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+  .bc-undo button:hover:enabled,
+  .bc-more:hover,
+  .bc-pages button:hover:enabled,
+  .bc-buttons button[aria-pressed='false']:hover:enabled {
+    color: var(--red);
+  }
+}
+@media (max-width: 680px) {
+  .bc-strip,
+  .bc-title span {
+    display: none;
+  }
+  .bc-buttons button {
+    padding-inline: 9px;
+  }
+  .bc-roll {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bc-roll > div {
+    aspect-ratio: 1.22;
+  }
+  .bc-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 15px;
+  }
+  .bc-direction {
+    padding-top: 12px;
+    margin-top: 14px;
+  }
+  .bc-footer {
+    gap: 4px;
+  }
+  .bc-undo {
+    gap: 9px;
+  }
+}
+@media (max-width: 440px) {
+  .bc-dialog {
+    width: 94vw;
+  }
+  .bc-dialog .bc-buttons:lang(en) button,
+  .bc-body > .bc-buttons button {
+    padding-inline: 7px;
+  }
+  .bc-more .lucide,
+  .bc-undo .lucide {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .bc-footer .mb-actions button.mb-pill {
+    padding-inline: 8px;
+  }
+  .bc-buttons button {
+    padding-inline: 6px;
+  }
+}

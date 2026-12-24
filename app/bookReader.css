@@ -1,0 +1,343 @@
+dialog.br-reader {
+  --br-gutter: clamp(14px, 3.2vw, 56px);
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  border-radius: 0;
+  overflow: hidden;
+}
+dialog.br-reader[open] {
+  animation: none;
+}
+.br-reader::backdrop {
+  background: var(--paper);
+  backdrop-filter: none;
+}
+.br-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--soft);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  outline: 0;
+}
+.br-top,
+.br-bottom {
+  flex: none;
+  align-items: center;
+  padding-inline: var(--br-gutter);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.br-top,
+.br-name,
+.br-controls,
+.br-time,
+.br-reader button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.br-reader button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 32px;
+  gap: 8px;
+}
+.br-reader button:enabled:hover,
+.br-top [aria-expanded='true'],
+.br-time:hover {
+  background: var(--card);
+}
+.br-top {
+  gap: 6px;
+  min-height: clamp(60px, 9dvh, 92px);
+}
+.br-name {
+  margin-right: auto;
+  min-width: 0;
+  gap: 12px;
+  font-size: 1.125rem;
+}
+.br-name svg {
+  color: var(--red);
+}
+.br-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.br-top button[aria-expanded] {
+  padding-inline: 14px;
+}
+.br-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  position: relative;
+  margin: 6px var(--br-gutter) clamp(16px, 3dvh, 32px);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.br-page,
+.br-wait,
+.br-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.br-page canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow:
+    0 1px 3px #17150d1a,
+    0 8px 24px #17150d1c;
+}
+.br-page[aria-busy='true'] {
+  visibility: hidden;
+}
+.br-wait {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.br-error {
+  gap: 8px;
+  flex-direction: column;
+}
+.br-error button {
+  padding-inline: 16px;
+  background: var(--card);
+}
+.br-strip {
+  align-self: center;
+  max-width: 100%;
+  display: flex;
+  flex: none;
+  gap: 10px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  position: relative;
+  scrollbar-width: thin;
+  padding: 6px var(--br-gutter) 18px;
+}
+.br-strip button {
+  flex: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 54px;
+  border-radius: 5px;
+  opacity: 0.8;
+}
+.br-strip button:hover,
+.br-strip button[aria-current] {
+  opacity: 1;
+}
+.br-strip img,
+.br-strip svg.lucide {
+  width: 100%;
+  height: 56px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.br-strip svg.lucide {
+  padding: 15px;
+  background: var(--card);
+}
+.br-strip small {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.br-strip button[aria-current] {
+  box-shadow: 0 0 0 2px var(--ink);
+  background: var(--card);
+  font-weight: 600;
+}
+.br-progress {
+  margin: 0 var(--br-gutter);
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  height: 2px;
+  flex: none;
+}
+.br-progress span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transition: width 0.26s ease-out;
+}
+.br-bottom {
+  min-height: clamp(72px, 10dvh, 100px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.br-folio {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.br-folio i {
+  font-style: normal;
+  color: var(--muted);
+  margin: 0 3px;
+}
+.br-kind {
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 18px;
+}
+.br-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.br-controls {
+  gap: 12px;
+}
+.br-controls button.br-play {
+  color: var(--paper);
+  background: var(--ink);
+  width: 48px;
+  height: 48px;
+}
+.br-controls svg.lucide {
+  width: 24px;
+  height: 24px;
+}
+.br-controls .br-play svg.lucide {
+  width: 18px;
+  height: 18px;
+}
+.br-play .lucide-play {
+  margin-left: 2px;
+}
+.br-controls .br-play:enabled:hover {
+  background: var(--red);
+}
+.br-time {
+  position: relative;
+  border-radius: 30px;
+  justify-self: end;
+}
+.br-time select {
+  appearance: none;
+  min-height: 44px;
+  text-align: center;
+  padding: 0 32px 0 34px;
+  border-radius: 30px;
+}
+.br-time option {
+  background: var(--paper);
+  color: var(--ink);
+}
+.br-time svg.lucide {
+  position: absolute;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+.br-time svg.lucide:last-child {
+  left: auto;
+  right: 10px;
+  width: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .br-page canvas {
+    animation: br-in 0.24s ease-out;
+  }
+  .br-wait {
+    animation: br-in 0.2s 0.25s both;
+  }
+}
+@keyframes br-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 650px) {
+  .br-top {
+    gap: 0;
+  }
+  .br-name {
+    font-size: 1rem;
+    gap: 8px;
+  }
+  .br-top button[aria-expanded] {
+    padding: 0;
+  }
+  .br-top button span,
+  .br-kind,
+  .br-time svg:first-child {
+    display: none;
+  }
+  .br-time select {
+    padding-left: 7px;
+    padding-right: 23px;
+  }
+  .br-time svg.lucide:last-child {
+    right: 4px;
+  }
+  .br-controls {
+    gap: 4px;
+  }
+  .br-bottom {
+    font-size: 0.875rem;
+  }
+  .br-folio i {
+    margin: 0;
+  }
+  .br-strip button {
+    width: 46px;
+  }
+  .br-strip img,
+  .br-strip svg.lucide {
+    height: 48px;
+  }
+  .br-stage {
+    margin-inline: 8px;
+  }
+}
+@media (max-height: 520px) {
+  .br-top,
+  .br-bottom {
+    min-height: 48px;
+  }
+  .br-stage {
+    margin-block: 1px 7px;
+  }
+  .br-controls button.br-play {
+    width: 44px;
+    height: 44px;
+  }
+  .br-strip {
+    gap: 8px;
+    padding-block: 5px 9px;
+  }
+  .br-strip button {
+    width: 44px;
+  }
+  .br-strip img,
+  .br-strip svg.lucide {
+    height: 44px;
+  }
+  .br-strip small {
+    display: none;
+  }
+}

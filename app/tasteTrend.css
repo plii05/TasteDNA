@@ -1,0 +1,335 @@
+.tt {
+  --tt-accent: #b43c20;
+  --tt-ocean: #24666a;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  font-variant-numeric: tabular-nums;
+}
+[data-theme='night'] .tt {
+  --tt-accent: #ff8e74;
+  --tt-ocean: #94d2d6;
+}
+.tt-heading,
+.tt-ranges,
+.tt-caption,
+.tt-dates,
+.tt-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tt-ranges {
+  gap: 15px;
+}
+.tt-ranges button {
+  min-height: 40px;
+  padding-inline: 3px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.tt-ranges button[aria-pressed='true'],
+.tt-ranges button:hover {
+  color: var(--tt-accent);
+  border-color: currentColor;
+}
+.tt-summary {
+  margin: 14px 0 6px;
+  line-height: 1.7;
+}
+.tt-method,
+.tt-guide,
+.tt-evidence p,
+.tt-readout p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.tt-method {
+  margin: 0 0 22px;
+}
+.tt-charts,
+.tt-evidence {
+  display: grid;
+  gap: clamp(28px, 5vw, 84px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.34fr);
+}
+.tt-traits button,
+.tt-header {
+  display: grid;
+  grid-template-columns: minmax(8.1em, 1.65fr) minmax(36px, 1fr) 2.5em 2.5em;
+  gap: 9px;
+  align-items: center;
+  width: 100%;
+  text-align: right;
+  font-size: 0.94rem;
+  padding-inline: 6px;
+}
+.tt-header {
+  color: var(--muted);
+  font-size: 0.875rem;
+  padding-block: 6px 10px;
+}
+.tt-header span:first-child {
+  grid-column: span 2;
+  text-align: left;
+}
+.tt-traits button {
+  border-top: 1px solid var(--line);
+  min-height: 49px;
+}
+.tt-traits button span:first-child {
+  text-align: left;
+  line-height: 1.25;
+}
+.tt-traits button b {
+  font-weight: 600;
+}
+.tt-traits button svg {
+  width: 100%;
+  height: 30px;
+  overflow: visible;
+  color: var(--tt-ocean);
+}
+.tt-traits button:hover {
+  background: var(--soft);
+}
+.tt-traits button[aria-pressed='true'] {
+  color: var(--tt-accent);
+  font-weight: 600;
+  box-shadow: inset 2px 0 var(--tt-accent);
+  background: color-mix(in srgb, var(--tt-accent) 7%, transparent);
+}
+.tt-traits button[aria-pressed='true'] svg {
+  color: inherit;
+}
+.tt-figure {
+  background: var(--card);
+  border-radius: 14px;
+  padding: clamp(20px, 2.2vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.tt-readout {
+  align-items: flex-start;
+  gap: 6px;
+}
+.tt-readout h3,
+.tt-evidence h3 {
+  font:
+    500 clamp(1.16rem, 1.46vw, 1.42rem)/1.4 'DM Sans Variable',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.tt-readout strong {
+  font: 500 clamp(3.1rem, 4vw, 4.5rem)/0.88 var(--serif);
+  color: var(--tt-accent);
+  letter-spacing: -0.05em;
+}
+.tt-body {
+  display: grid;
+  grid-template-columns: 6.4rem 1fr;
+  align-items: stretch;
+  gap: 10px;
+  height: 162px;
+  margin: 24px 8px 0 0;
+}
+.tt-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: -11px;
+}
+.tt-scale,
+.tt-dates {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.tt-dates {
+  margin: 18px 0 8px 6.8rem;
+}
+.tt-plot {
+  position: relative;
+  border-block: 1px solid var(--line);
+}
+.tt-plot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  border-top: 1px dashed var(--line);
+}
+.tt-plot svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  color: var(--tt-ocean);
+}
+.tt-plot span {
+  width: 8px;
+  aspect-ratio: 1;
+  position: absolute;
+  transform: translate(-50%, 50%);
+  border: 2px solid var(--tt-ocean);
+  background: var(--card);
+  border-radius: 50%;
+}
+.tt-plot span.tt-active {
+  width: 14px;
+  background: var(--tt-accent);
+  border: 2px solid var(--card);
+  box-shadow: 0 0 0 1px var(--tt-accent);
+  z-index: 1;
+}
+.tt-plot input {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  position: absolute;
+  inset: -8px -10px;
+  margin: 0;
+  width: calc(100% + 20px);
+  height: calc(100% + 16px);
+  z-index: 2;
+  cursor: ew-resize;
+}
+.tt-plot input::-webkit-slider-thumb {
+  appearance: none;
+  background: transparent;
+  width: 20px;
+  height: 18px;
+}
+.tt-plot input::-moz-range-thumb {
+  border: 0;
+  background: transparent;
+  width: 20px;
+  height: 18px;
+}
+.tt-plot input::-moz-range-track {
+  background: transparent;
+}
+.tt-caption {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.tt-caption b {
+  font-weight: 500;
+  color: var(--ink);
+  padding-left: 5px;
+}
+.tt-caption .textBtn {
+  font-size: 0.94rem;
+  color: var(--tt-accent);
+}
+.tt-evidence {
+  margin: 32px 0 18px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tt-evidence h3 {
+  margin-bottom: 12px;
+}
+.tt-evidence small {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.tt-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 5px;
+}
+.tt-strip button {
+  position: relative;
+  aspect-ratio: 0.8;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.tt-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tt-strip span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0009;
+  color: white;
+  font-size: 0.94rem;
+}
+@media (max-width: 960px) {
+  .tt-charts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .tt-traits button {
+    min-height: 43px;
+  }
+}
+@media (max-width: 700px) {
+  .tt-evidence {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .tt-traits button,
+  .tt-header {
+    font-size: 0.875rem;
+    gap: 6px;
+  }
+  .tt-body {
+    grid-template-columns: 4.2rem 1fr;
+    height: 146px;
+  }
+  .tt-scale {
+    line-height: 1.2;
+    margin-block: -12px;
+    justify-content: space-between;
+  }
+  .tt-dates {
+    margin-left: 0;
+    gap: 5px;
+  }
+  .tt-figure {
+    padding: 18px 15px;
+  }
+  .tt-heading h2 {
+    width: 100%;
+  }
+  .tt-ranges {
+    gap: 20px;
+  }
+  .tt-summary {
+    margin-top: 12px;
+  }
+  .tt-readout h3 {
+    font-size: 1.05rem;
+  }
+  .ht .switch.ht-mode button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 380px) {
+  .tt-traits button,
+  .tt-header {
+    grid-template-columns: minmax(7.75em, 1.8fr) minmax(24px, 1fr) 2.25em 2.25em;
+    gap: 5px;
+  }
+  .ht .switch.ht-mode button {
+    padding-inline: 6px;
+  }
+  .tt-readout strong {
+    font-size: 2.65rem;
+  }
+}

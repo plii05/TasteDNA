@@ -1,0 +1,226 @@
+.td-sync {
+  width: 530px;
+}
+.td-sync .dialogBody {
+  padding: 40px 36px 34px;
+}
+.td-sync h2 {
+  font-size: 36px;
+  line-height: 1.25;
+  padding-right: 20px;
+  margin-bottom: 16px;
+}
+.td-sync p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-block: 14px;
+}
+.td-sync .switch {
+  margin: 22px 0 18px;
+}
+.td-sync .switch button {
+  flex: 1;
+}
+.td-sync label {
+  display: block;
+  margin: 15px 0 6px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.td-sync input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.td-sync small {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.td-password {
+  position: relative;
+}
+.td-password input {
+  padding-right: 48px;
+}
+.td-password .icon {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 42px;
+  height: 42px;
+  color: var(--muted);
+}
+.td-sync form .primary {
+  width: 100%;
+  margin-top: 24px;
+}
+.td-account,
+.td-version,
+.td-sync .td-equal {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.td-account,
+.td-version {
+  justify-content: space-between;
+}
+.td-account {
+  margin-top: 8px;
+}
+.td-account strong {
+  font-weight: 580;
+  overflow-wrap: anywhere;
+}
+.td-version {
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  min-height: 46px;
+  margin-bottom: 6px;
+}
+.td-sync table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.td-sync th,
+.td-sync td {
+  border-bottom: 1px solid var(--line);
+  padding: 7px 0;
+  font-weight: 400;
+}
+.td-sync th:first-child {
+  text-align: left;
+}
+.td-sync thead th {
+  color: var(--muted);
+}
+.td-sync .actions {
+  margin-top: 18px;
+}
+.td-sync .actions button {
+  flex: 1;
+  padding-inline: 12px;
+  font-size: 14px;
+}
+.td-sync .lucide {
+  width: 17px;
+  height: 17px;
+}
+.td-sync .td-copy {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.td-sync .td-review,
+.td-sync .td-equal {
+  background: var(--soft);
+  border-radius: 10px;
+  color: var(--ink);
+  padding: 12px 15px;
+}
+.td-sync .td-equal {
+  margin-bottom: 0;
+}
+.td-sync .td-equal svg {
+  color: var(--red);
+}
+.td-sync .td-sync-error {
+  border-left: 2px solid var(--red);
+  color: var(--ink);
+  padding-left: 12px;
+  margin-bottom: 0;
+}
+@media (max-width: 500px) {
+  .td-sync .dialogBody {
+    padding: 40px 20px 24px;
+  }
+  .td-sync h2 {
+    font-size: 30px;
+  }
+  .td-sync .actions button {
+    min-height: 44px;
+    gap: 6px;
+  }
+  .td-sync th,
+  .td-sync td {
+    padding-block: 6px;
+  }
+}
+@media (max-width: 395px) {
+  .td-sync .actions button {
+    flex-basis: 100%;
+  }
+}
+
+.account-mobile {
+  display: none;
+}
+footer.wrap {
+  flex-wrap: wrap;
+}
+.feed-origin,
+.activity-setting {
+  font-size: 14px;
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+.activity-setting {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  cursor: pointer;
+}
+.activity-setting input[type='checkbox'] {
+  cursor: pointer;
+  accent-color: var(--red);
+}
+@media (min-width: 891px) and (max-width: 1100px) {
+  .bar:has(.account-desktop) .utils {
+    gap: 12px;
+  }
+  .bar:has(.account-desktop) nav {
+    gap: 18px;
+    left: 46%;
+  }
+}
+@media (max-width: 890px) {
+  .utils .account-desktop {
+    display: none;
+  }
+  nav.mobile .account-mobile {
+    display: block;
+  }
+}
+.td-sync .account-options {
+  display: grid;
+  gap: 14px;
+}
+.td-sync .danger {
+  color: var(--red);
+}
+.account-panel h3 {
+  overflow-wrap: anywhere;
+  margin-block: 16px;
+}
+.td-sync .account-panel .actions .primary {
+  margin: 0;
+}
+.td-sync .account-panel input {
+  margin-top: 5px;
+}
+.td-sync .td-account {
+  flex-wrap: wrap;
+}
+.td-sync .td-account strong {
+  margin-right: auto;
+}

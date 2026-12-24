@@ -1,0 +1,59 @@
+# Optional local thumbnail services. Include after compose.yaml, see docs/media.md.
+x-media-env: &media-env
+  TD_REDIS_URL: "redis://:${TD_REDIS_PASSWORD:?Set TD_REDIS_PASSWORD to a random hex string}@media-redis:6379/0"
+  TD_S3_ENDPOINT: http://media-store:9000
+  TD_S3_REGION: us-east-1
+  TD_S3_BUCKET: tastedna-gallery
+  TD_S3_ACCESS_KEY: tastedna-media
+  TD_S3_SECRET_KEY: "${TD_S3_SECRET_KEY:?Set TD_S3_SECRET_KEY to a random hex string}"
+
+services:
+  app:
+    environment: *media-env
+
+  media-redis:
+    image: redis:7.4-alpine
+    environment:
+      REDISCLI_AUTH: "${TD_REDIS_PASSWORD:?Set TD_REDIS_PASSWORD to a random hex string}"
+    command:
+      - sh
+      - -ec
+      - 'exec redis-server --requirepass "$$REDISCLI_AUTH" --appendonly yes'
+    volumes:
+      - media-queue:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  media-store:
+    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    command: ["server", "/data"]
+    environment:
+      MINIO_BROWSER: "off"
+      MINIO_ROOT_USER: tastedna-media
+      MINIO_ROOT_PASSWORD: "${TD_S3_SECRET_KEY:?Set TD_S3_SECRET_KEY to a random hex string}"
+    volumes:
+      - media-objects:/data
+    restart: unless-stopped
+
+  media-worker:
+    image: tastedna:3.9.0
+    pull_policy: never
+    entrypoint: ["python", "-m", "backend.media"]
+    command: []
+    environment:
+      <<: *media-env
+      TD_S3_CREATE: "1"
+    depends_on:
+      media-redis:
+        condition: service_healthy
+      media-store:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  media-queue:
+  media-objects:

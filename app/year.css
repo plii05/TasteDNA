@@ -1,0 +1,440 @@
+.yr-page {
+  padding-block: clamp(26px, 3vw, 52px) 70px;
+  font-variant-numeric: tabular-nums;
+}
+.yr-line,
+.yr-yearline,
+.yr-year,
+.yr-export,
+.yr-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.yr-line {
+  justify-content: space-between;
+}
+.yr-top {
+  padding-bottom: clamp(21px, 2.2vw, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.yr-year {
+  position: relative;
+}
+.yr-year select {
+  appearance: none;
+  font-size: 17px;
+  font-weight: 500;
+  height: 46px;
+  padding: 0 28px 0 5px;
+}
+.yr-year svg {
+  position: absolute;
+  right: 4px;
+  pointer-events: none;
+  width: 17px;
+}
+.yr-export a,
+.yr-export [role='alert'] {
+  font-size: 14px;
+  max-width: 13em;
+}
+.yr-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5.4fr);
+  gap: clamp(32px, 5vw, 84px);
+  align-items: center;
+  padding-block: clamp(24px, 3vw, 50px);
+}
+.yr-yearline {
+  gap: 20px;
+}
+.yr-yearline span:first-child {
+  color: var(--red);
+  font: italic 500 clamp(56px, 5.2vw, 88px)/1 var(--serif);
+  letter-spacing: -0.05em;
+}
+.yr-yearline span + span,
+.yr-note,
+.yr-source,
+.yr-empty p,
+.yr-caption p {
+  color: var(--muted);
+}
+.yr-yearline strong {
+  font-size: 15px;
+  font-weight: 500;
+  padding: 4px 13px;
+  background: var(--soft);
+  border-radius: 32px;
+}
+.yr-intro h2 {
+  font-size: clamp(37px, 4.4vw, 74px);
+  line-height: 1.1;
+  margin: 24px 0 14px;
+  letter-spacing: -0.035em;
+}
+.yr-intro h2:lang(zh) {
+  font-size: clamp(34px, 3.1vw, 56px);
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+.yr-intro p {
+  max-width: 48ch;
+  line-height: 1.7;
+}
+.yr-intro .actions {
+  gap: 10px 20px;
+}
+.yr-swatches .palette {
+  max-width: 460px;
+  margin-block: clamp(20px, 2.2vw, 36px) 22px;
+}
+.yr-swatches .palette span {
+  height: clamp(42px, 4.4vw, 72px);
+}
+.yr-swatches .palette small {
+  font-size: clamp(12px, 1vw, 14px);
+  letter-spacing: -0.02em;
+}
+.yr-wall {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1.21fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  aspect-ratio: 1.405;
+  gap: clamp(6px, 0.85vw, 14px);
+  min-width: 0;
+}
+.yr-wall-3 > :first-child {
+  grid-row: span 2;
+}
+.yr-wall-2 {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+}
+.yr-wall-1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr);
+}
+.yr-picture,
+.yr-months button div {
+  position: relative;
+  background: var(--soft);
+  overflow: hidden;
+  border-radius: 6px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.yr-picture img,
+.yr-months img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .yr-picture img {
+    transition: transform 0.32s ease;
+  }
+  .yr-picture:hover img {
+    transform: scale(1.035);
+  }
+}
+.yr-source {
+  font-size: 14px;
+  border-block: 1px solid var(--line);
+  padding-block: 15px;
+}
+.yr-source summary {
+  cursor: pointer;
+  line-height: 1.8;
+  width: fit-content;
+}
+.yr-source p {
+  max-width: 78ch;
+  margin: 12px 0;
+  line-height: 1.7;
+}
+.yr-source summary:hover,
+.yr-months button:hover:not(:disabled),
+.yr-months button[aria-pressed='true'] {
+  color: var(--red);
+}
+.yr-note {
+  margin-top: 10px;
+  max-width: 66ch;
+  line-height: 1.65;
+}
+.yr-albums,
+.yr-analysis {
+  padding-block: clamp(28px, 3.5vw, 58px);
+  border-bottom: 1px solid var(--line);
+}
+.yr-page h2:not(.yr-intro h2) {
+  font-size: clamp(32px, 3.2vw, 52px);
+  letter-spacing: -0.025em;
+}
+.yr-page h2:not(.yr-intro h2):lang(zh) {
+  font-size: clamp(25px, 2.3vw, 39px);
+  letter-spacing: 0;
+}
+.yr-months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 24px;
+}
+.yr-months button {
+  font-size: 15px;
+  text-align: left;
+  color: var(--muted);
+  font-weight: 500;
+}
+.yr-months button span {
+  display: block;
+  margin-bottom: 7px;
+}
+.yr-months button div {
+  aspect-ratio: 1.22;
+  display: grid;
+  place-items: center;
+}
+.yr-months button:disabled {
+  opacity: 0.75;
+}
+.yr-months button[aria-pressed='true'] div {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.yr-view {
+  margin: 24px 0 12px;
+}
+.yr-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.yr-grid button {
+  aspect-ratio: 1;
+}
+.yr-more {
+  margin: 28px auto 0;
+}
+.yr-analysis {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 108px);
+}
+.yr-chart {
+  margin-top: 22px;
+  font-size: 15px;
+}
+.yr-chart > div,
+.yr-chart > button {
+  display: grid;
+  grid-template-columns: 6.6em 1fr 3.3em 3.3em;
+  width: 100%;
+  text-align: right;
+  min-height: 44px;
+  padding: 0 10px;
+  gap: 9px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.yr-chart > div {
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 32px;
+}
+.yr-chart > div span:first-child {
+  grid-column: span 2;
+}
+.yr-chart span:first-child {
+  text-align: left;
+}
+.yr-chart button[aria-pressed='true'],
+.yr-chart button:hover {
+  background: var(--soft);
+}
+.yr-chart button[aria-pressed='true'] {
+  font-weight: 600;
+}
+.yr-chart button span:last-child {
+  color: var(--muted);
+}
+.yr-track {
+  position: relative;
+  height: 2px;
+  background: var(--line);
+}
+.yr-track i,
+.yr-track b {
+  display: block;
+  position: absolute;
+  top: 1px;
+  transform: translate(-50%, -50%);
+}
+.yr-track i {
+  width: 2px;
+  height: 21px;
+  background: var(--ink);
+}
+.yr-track b {
+  width: 10px;
+  height: 10px;
+  background: var(--red);
+  border-radius: 50%;
+}
+.yr-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.yr-pair button {
+  aspect-ratio: 4/5;
+}
+.yr-pair span {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 8px;
+  display: block;
+}
+.yr-caption {
+  margin-top: 18px;
+}
+.yr-caption p {
+  margin-top: 8px;
+}
+.yr-links {
+  justify-content: center;
+  gap: 10px 32px;
+  margin-top: 24px;
+}
+.yr-empty {
+  padding: 64px 0;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+.yr-empty svg {
+  color: var(--red);
+  width: 44px;
+  height: 44px;
+}
+@media (max-width: 1050px) {
+  .yr-cover {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: 30px;
+  }
+  .yr-wall {
+    aspect-ratio: 1.07;
+  }
+  .yr-grid {
+    gap: 8px;
+  }
+  .yr-chart > div,
+  .yr-chart > button {
+    padding-inline: 6px;
+  }
+  .yr-chart {
+    font-size: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .yr-cover,
+  .yr-analysis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .yr-wall {
+    grid-row: 1;
+    aspect-ratio: 1.5;
+  }
+  .yr-intro h2 {
+    margin-top: 17px;
+  }
+  .yr-swatches .palette {
+    max-width: none;
+  }
+  .yr-months {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px 8px;
+  }
+  .yr-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .yr-cover {
+    gap: 21px;
+  }
+  .yr-intro .actions {
+    gap: 10px 16px;
+  }
+  .yr-top {
+    gap: 17px;
+  }
+  .yr-top .outline,
+  .yr-intro .primary {
+    min-height: 44px;
+    padding: 10px 18px;
+  }
+  .yr-links {
+    gap: 8px 20px;
+  }
+  .yr-detail {
+    max-width: 520px;
+  }
+}
+@media (max-width: 540px) {
+  .yr-page .yr-top h1:lang(zh) {
+    font-size: clamp(33px, 9.6vw, 41px);
+  }
+  .yr-top h1 {
+    font-size: clamp(40px, 11vw, 54px);
+  }
+  .yr-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .yr-chart > div,
+  .yr-chart > button {
+    gap: 6px;
+    grid-template-columns: 6.45em 1fr 2.95em 2.95em;
+    padding-inline: 4px;
+  }
+  .yr-months button div {
+    aspect-ratio: 0.86;
+  }
+  .yr-months button {
+    font-size: 14px;
+  }
+  .yr-page h3 {
+    font-size: 17px;
+  }
+  .yr-swatches .palette small {
+    font-size: 12px;
+    letter-spacing: -0.06em;
+  }
+  .yr-cover .textBtn {
+    font-size: 14px;
+  }
+  .yr-yearline span:first-child {
+    font-size: 50px;
+  }
+  .yr-intro h2 {
+    font-size: 35px;
+  }
+  .yr-top .actions {
+    align-items: flex-start;
+  }
+  .yr-top .yr-export {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}

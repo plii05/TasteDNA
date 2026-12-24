@@ -1,0 +1,442 @@
+dialog.bip-picker {
+  width: min(960px, 94vw);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.bip-picker > .dialogBody {
+  --bip-pad: clamp(16px, 2.6vw, 28px);
+  height: min(825px, 92dvh);
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--bip-pad);
+}
+.bip-picker .lucide {
+  width: 18px;
+  height: 18px;
+}
+.bip-heading,
+.bip-tray,
+.bip-message,
+.bip-search,
+.bip-actions,
+.bip-actions button,
+.bip-filters,
+.bip-more {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bip-heading {
+  padding: 19px 36px 17px 0;
+  flex: none;
+}
+.bip-picker .bip-heading h2,
+.bip-picker .bip-heading h2:lang(zh) {
+  font: 600 1.55rem/1.24 var(--serif);
+  margin: 0;
+  letter-spacing: 0.025em;
+}
+.bip-heading span {
+  flex: none;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--soft);
+  color: var(--ink);
+  padding: 2px 10px;
+  border-radius: 30px;
+}
+.bip-tray {
+  flex: none;
+  gap: 22px;
+}
+.bip-selected {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+  width: 42%;
+  flex: none;
+}
+.bip-slot,
+.bip-space {
+  position: relative;
+  aspect-ratio: 1.22;
+  min-width: 0;
+}
+.bip-space {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+}
+.bip-lead,
+.bip-frame {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  background: var(--soft);
+}
+.bip-lead[aria-pressed='true'] {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.bip-lead:focus-visible {
+  outline-color: var(--ink);
+}
+.bip-lead img,
+.bip-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bip-lead span {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  padding: 2px 6px;
+  color: #fff;
+  background: #181818eb;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  border-radius: 5px;
+}
+.bip-remove,
+.bip-mark,
+.bip-search button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.bip-remove {
+  width: 28px;
+  height: 28px;
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.bip-remove:hover,
+.bip-search button:hover {
+  background: var(--soft);
+}
+.bip-remove .lucide,
+.bip-search button .lucide {
+  width: 16px;
+  height: 16px;
+}
+.bip-message {
+  flex: 1;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.bip-message button,
+.bip-empty button {
+  flex: none;
+  color: var(--ink);
+  min-height: 34px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.bip-filters {
+  margin-top: 21px;
+  flex: none;
+  gap: 10px;
+}
+.bip-search,
+.bip-filter {
+  border: 1px solid var(--line);
+  height: 43px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--muted);
+}
+.bip-search {
+  flex: 1;
+  min-width: 0;
+  padding: 0 7px 0 13px;
+  gap: 8px;
+}
+.bip-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  height: 100%;
+  color: var(--ink);
+}
+.bip-search input::placeholder {
+  color: var(--muted);
+}
+.bip-search button {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+.bip-filter {
+  position: relative;
+  flex: none;
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+.bip-filter select {
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  padding: 0 36px 0 14px;
+}
+.bip-filter option {
+  background: var(--card);
+  color: var(--ink);
+}
+.bip-filter .lucide {
+  pointer-events: none;
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.bip-filter:focus-within,
+.bip-search:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 0.5px var(--ink);
+}
+.bip-search input:focus-visible,
+.bip-filter select:focus-visible {
+  outline: none;
+}
+.bip-meta {
+  padding: 12px 0 6px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.bip-scroll {
+  flex: 1;
+  min-height: 148px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0 -6px;
+  padding: 6px 6px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.bip-grid {
+  display: grid;
+  gap: 17px 14px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.bip-picker .bip-art {
+  min-width: 0;
+  text-align: left;
+  border-radius: 9px;
+  font-size: 0.875rem;
+}
+.bip-picker .bip-art:disabled {
+  opacity: 0.84;
+  cursor: default;
+}
+.bip-frame {
+  aspect-ratio: 1.18;
+  height: auto;
+}
+.bip-art:hover:enabled .bip-frame {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+.bip-art[aria-pressed='true'] .bip-frame {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.bip-mark {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 24px;
+  height: 24px;
+  background: #171717;
+  color: #fff;
+}
+.bip-mark .lucide {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.5;
+}
+.bip-title {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  margin-top: 7px;
+}
+.bip-more {
+  margin: 22px auto 4px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  padding: 9px 18px;
+  font-size: 0.94rem;
+}
+.bip-empty {
+  text-align: center;
+  margin-top: 24px;
+  color: var(--muted);
+}
+.bip-empty button {
+  margin-top: 6px;
+}
+.bip-actions {
+  flex: none;
+  justify-content: flex-end;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.bip-actions button {
+  justify-content: center;
+  gap: 7px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  padding: 9px 19px;
+  min-height: 43px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--card);
+}
+.bip-actions button:last-child {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.bip-actions button:hover:enabled,
+.bip-more:hover {
+  border-color: var(--ink);
+}
+.bip-actions button:last-child:hover:enabled {
+  opacity: 0.85;
+}
+@media (max-width: 880px) {
+  .bip-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .bip-selected {
+    width: 48%;
+  }
+}
+@media (max-width: 680px) {
+  .bip-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .bip-tray {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .bip-selected {
+    width: min(345px, 100%);
+  }
+  .bip-message {
+    width: 100%;
+    gap: 9px;
+    margin-top: 4px;
+  }
+  .bip-filters {
+    margin-top: 9px;
+  }
+  .bip-actions {
+    justify-content: center;
+    gap: 8px;
+  }
+  .bip-actions button {
+    flex: auto;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 500px) {
+  .bip-picker > .dialogBody {
+    --bip-pad: 14px;
+  }
+  .bip-picker .bip-heading h2,
+  .bip-picker .bip-heading h2:lang(zh) {
+    font-size: 1.33rem;
+  }
+  .bip-heading {
+    padding: 16px 40px 16px 0;
+    gap: 8px;
+  }
+  .bip-selected {
+    gap: 10px;
+  }
+  .bip-filters {
+    gap: 6px;
+  }
+  .bip-search {
+    padding-left: 9px;
+    padding-right: 4px;
+    gap: 5px;
+  }
+  .bip-filter {
+    font-size: 0.875rem;
+    max-width: 38%;
+  }
+  .bip-filter select {
+    padding: 0 26px 0 9px;
+    text-overflow: ellipsis;
+  }
+  .bip-filter .lucide {
+    right: 6px;
+  }
+  .bip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .bip-meta {
+    padding: 8px 0 4px;
+  }
+  .bip-actions {
+    padding: 11px 0;
+  }
+  .bip-actions button {
+    font-size: 0.875rem;
+    gap: 5px;
+  }
+  .bip-title {
+    margin-top: 5px;
+  }
+}
+@media (max-width: 365px) {
+  .bip-actions .lucide,
+  .bip-search > .lucide {
+    display: none;
+  }
+  .bip-actions button {
+    padding-inline: 7px;
+  }
+  .bip-lead span {
+    padding: 1px 4px;
+    bottom: 1px;
+    left: 2px;
+  }
+}
+@media (max-height: 530px) {
+  .bip-picker > .dialogBody {
+    height: auto;
+  }
+  .bip-scroll {
+    min-height: 180px;
+    max-height: 44dvh;
+    overscroll-behavior: auto;
+  }
+  .bip-actions {
+    position: sticky;
+    bottom: 0;
+    background: var(--paper);
+  }
+}

@@ -1,0 +1,323 @@
+.tune {
+  margin: 18px 0 24px;
+  padding: 0 clamp(14px, 2vw, 26px);
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 14px;
+  --highlight: color-mix(in srgb, var(--red) 74%, var(--ink));
+}
+.tune strong {
+  font-weight: 560;
+}
+.tune-head,
+.tune-toggle,
+.tune-caption,
+.tune-picks,
+.tune-presets,
+.tune-compare,
+.tune-anchor,
+.tune-axis > div:first-child,
+.tune-axis button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.tune-head {
+  gap: 18px;
+}
+.tune-toggle {
+  flex: 1;
+  min-height: 56px;
+  text-align: start;
+}
+.tune-toggle svg:first-child {
+  color: var(--highlight);
+}
+.tune-toggle svg:last-child {
+  margin-inline-start: auto;
+}
+.tune-toggle[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.tune-toggle:hover strong {
+  color: var(--highlight);
+}
+.tune-head .textBtn svg {
+  width: 16px;
+}
+.tune-body {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: clamp(24px, 3vw, 60px);
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.tune-controls,
+.tune-preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 14px;
+}
+.tune p,
+.tune-toggle span,
+.tune-picks > span {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 0.875rem;
+}
+.tune p + p {
+  margin-top: -10px;
+}
+.tune-picks > span {
+  flex-shrink: 0;
+}
+.tune-presets,
+.tune-caption {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tune-presets button,
+.tune-compare button {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 30px;
+}
+.tune-presets button {
+  border: 1px solid var(--line);
+}
+.tune-presets button:hover {
+  background: var(--soft);
+}
+.tune-presets button[aria-pressed='true'],
+.tune-compare button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.tune-compare {
+  padding: 3px;
+  gap: 0;
+  border-radius: 30px;
+  background: var(--soft);
+}
+.tune-compare button {
+  padding: 3px 10px;
+  min-height: 32px;
+}
+.tune-axes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px clamp(18px, 2.5vw, 42px);
+}
+.tune-axis {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.tune-axis[data-changed='true'] {
+  color: var(--ink);
+}
+.tune-axis > div:first-child {
+  justify-content: space-between;
+  min-height: 28px;
+  gap: 2px;
+}
+.tune-axis button {
+  min-height: 28px;
+  gap: 2px;
+  color: var(--highlight);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.tune-axis button svg {
+  width: 14px;
+}
+.tune-track {
+  position: relative;
+  margin: 0 8px;
+  height: 26px;
+}
+.tune-track > span {
+  position: absolute;
+  top: 7px;
+  width: 2px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: var(--muted);
+  pointer-events: none;
+}
+.tune input[type='range'] {
+  display: block;
+  appearance: none;
+  position: relative;
+  width: calc(100% + 16px);
+  margin: 0 -8px;
+  height: 26px;
+  cursor: ew-resize;
+  --knob: var(--ink);
+}
+.tune-axis[data-changed='true'] input {
+  --knob: var(--red);
+}
+.tune input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--line);
+}
+.tune input::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -7px;
+  height: 16px;
+  width: 16px;
+  background: var(--knob);
+  border-radius: 100%;
+}
+.tune input::-moz-range-track {
+  height: 2px;
+  background: var(--line);
+}
+.tune input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  background: var(--knob);
+  border-radius: 100%;
+}
+.tune-caption {
+  justify-content: space-between;
+  min-height: 38px;
+}
+.tune-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(4px, 0.4vw, 8px);
+}
+.tune-image {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.tune-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.tune-image:hover {
+  outline: 2px solid var(--ink);
+}
+.tune-image[aria-pressed='true'] {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+.tune-image svg {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  border-radius: 50%;
+  background: var(--paper);
+  padding: 2px;
+}
+.tune-picks .tune-strip {
+  flex: 1;
+  max-width: 340px;
+}
+.tune-picks .tune-image {
+  aspect-ratio: 1;
+}
+.tune-anchor {
+  padding: 6px 10px 6px 6px;
+  border-radius: 8px;
+  align-self: flex-start;
+  font-size: 0.875rem;
+  max-width: 100%;
+  background: var(--soft);
+}
+.tune-anchor img {
+  object-fit: cover;
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+}
+.tune-anchor span {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tune-anchor:hover {
+  color: var(--highlight);
+}
+@media (max-width: 980px) {
+  .tune-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+  }
+  .tune-preview {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    gap: 12px;
+  }
+  .tune-image {
+    aspect-ratio: 1;
+  }
+}
+@media (max-width: 680px) {
+  .tune-toggle span {
+    display: none;
+  }
+  .tune-head {
+    gap: 10px;
+  }
+  .tune-head .textBtn,
+  .tune-toggle {
+    gap: 5px;
+  }
+  .tune-presets button {
+    padding-inline: 9px;
+  }
+  .tune-axes {
+    gap: 4px 16px;
+  }
+  .tune-axis > div:first-child {
+    flex-wrap: wrap;
+  }
+  .tune-axis button {
+    order: 1;
+  }
+  .tune-axis button svg {
+    width: 12px;
+  }
+  .tune-axis > div:first-child span:last-child {
+    order: 2;
+  }
+  .tune-axis:lang(en) > div:first-child {
+    flex-wrap: wrap;
+    position: relative;
+    padding-bottom: 23px;
+  }
+  .tune-axis:lang(en) button {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .tune-image {
+    aspect-ratio: 2 / 3;
+  }
+}
+@media (max-width: 370px) {
+  .tune-head .textBtn svg,
+  .tune-toggle svg:first-child {
+    display: none;
+  }
+  .tune-head .textBtn {
+    white-space: normal;
+  }
+  .tune-axes:lang(en) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

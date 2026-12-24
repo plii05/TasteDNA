@@ -1,0 +1,2982 @@
+{
+  "format": "TasteDNA/retrieval-evaluation",
+  "version": "3.3.0",
+  "design": {
+    "gallery": 608,
+    "pairs": 16,
+    "depth": 24,
+    "fixture": "Handwritten Chinese and English descriptions paired with a fixed subset of existing catalogue examples picked by titles and credits. Both languages use the same target IDs.",
+    "protocol": "Text-only retrieval over the same gallery. No active profile, exclusions from user preferences, image input or user feedback. v3.2 briefSearch vs v3.3 visualIntent.",
+    "scores": "Counts of queries with any listed target in the first 1, 5 or 24 results. One-based first rank is null if missing in the first 24. Complete means at least one parsed condition and no unrecognized terms.",
+    "conflict": "The monet pair intentionally remains in the denominator. Its original horizontal target conflicts with the vertical cover filter and its absence counts as a miss.",
+    "limitations": "Titles used to select the samples are also available to the search algorithms. Selected examples are not exhaustive relevance labels. A hit indicates a listed subject, not a guarantee of every adjective or constraint. The paired translations are related. This check does not evaluate visual reference fusion, personalization or user satisfaction."
+  },
+  "summary": {
+    "all": {
+      "queries": 32,
+      "baseline": {
+        "hit5": 24,
+        "hit1": 13,
+        "hit24": 29,
+        "complete": 4
+      },
+      "current": {
+        "hit5": 28,
+        "hit1": 24,
+        "hit24": 30,
+        "complete": 13
+      }
+    },
+    "zh": {
+      "queries": 16,
+      "baseline": {
+        "hit5": 12,
+        "hit1": 6,
+        "hit24": 14,
+        "complete": 1
+      },
+      "current": {
+        "hit5": 14,
+        "hit1": 12,
+        "hit24": 15,
+        "complete": 8
+      }
+    },
+    "en": {
+      "queries": 16,
+      "baseline": {
+        "hit5": 12,
+        "hit1": 7,
+        "hit24": 15,
+        "complete": 3
+      },
+      "current": {
+        "hit5": 14,
+        "hit1": 12,
+        "hit24": 15,
+        "complete": 5
+      }
+    }
+  },
+  "cases": [
+    {
+      "key": "rain",
+      "targets": [
+        {
+          "id": "a14802",
+          "zh": "纽约雨景",
+          "en": "Rain in New York"
+        }
+      ],
+      "zh": {
+        "query": "低饱和、清冷、有电影感的城市雨夜",
+        "baseline": {
+          "order": [
+            "p4572",
+            "a14802",
+            "a4304",
+            "a14854",
+            "a834",
+            "a4072",
+            "r122351",
+            "a11893",
+            "a2575",
+            "p20508",
+            "p20712",
+            "r156858",
+            "a10855",
+            "r120225"
+          ],
+          "first": 2,
+          "chips": [
+            {
+              "id": "pastel",
+              "label": "粉彩",
+              "negative": false
+            },
+            {
+              "id": "cinematic",
+              "label": "电影感",
+              "negative": false
+            },
+            {
+              "id": "city",
+              "label": "城市",
+              "negative": false
+            },
+            {
+              "id": "rain",
+              "label": "雨天",
+              "negative": false
+            },
+            {
+              "id": "night",
+              "label": "夜景",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "清冷"
+          ]
+        },
+        "current": {
+          "order": [
+            "a14802",
+            "p4572",
+            "a14854",
+            "p20508",
+            "a4304",
+            "a11893",
+            "p20712",
+            "a10855",
+            "r120225",
+            "a2575",
+            "r156858",
+            "a4072",
+            "a834",
+            "r122351"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "mutedTone",
+              "label": "低饱和",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "chilly",
+              "label": "清冷",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "cinematic",
+              "label": "电影感",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "city",
+              "label": "城市",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "rain",
+              "label": "雨天",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "night",
+              "label": "夜景",
+              "negative": false,
+              "soft": false
+            }
+          ],
+          "unknown": []
+        }
+      },
+      "en": {
+        "query": "A muted, cool, cinematic rainy night in the city",
+        "baseline": {
+          "order": [
+            "p4572",
+            "a14802",
+            "a4304",
+            "a14854",
+            "a4072",
+            "a11893",
+            "a2575",
+            "p20508",
+            "p20712",
+            "a10855",
+            "r120225"
+          ],
+          "first": 2,
+          "chips": [
+            {
+              "id": "cool",
+              "label": "Cool",
+              "negative": false
+            },
+            {
+              "id": "pastel",
+              "label": "Pastel",
+              "negative": false
+            },
+            {
+              "id": "cinematic",
+              "label": "Cinematic",
+              "negative": false
+            },
+            {
+              "id": "rain",
+              "label": "Rain",
+              "negative": false
+            },
+            {
+              "id": "night",
+              "label": "Night",
+              "negative": false
+            },
+            {
+              "id": "city",
+              "label": "City",
+              "negative": false
+            }
+          ],
+          "unknown": []
+        },
+        "current": {
+          "order": [
+            "a14802",
+            "p4572",
+            "p20508",
+            "a14854",
+            "a4304",
+            "a11893",
+            "p20712",
+            "r120225",
+            "a10855",
+            "a2575",
+            "a4072"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "cool",
+              "label": "Cool",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "mutedTone",
+              "label": "Low saturation",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "cinematic",
+              "label": "Cinematic",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "rain",
+              "label": "Rain",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "night",
+              "label": "Night",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "city",
+              "label": "City",
+              "negative": false,
+              "soft": false
+            }
+          ],
+          "unknown": []
+        }
+      }
+    },
+    {
+      "key": "bridge",
+      "targets": [
+        {
+          "id": "a2575",
+          "zh": "夜色中的现代桥梁",
+          "en": "A modern bridge at night"
+        }
+      ],
+      "zh": {
+        "query": "想找夜色中的现代桥梁，不要人物",
+        "baseline": {
+          "order": [
+            "a2575"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "bridge",
+              "label": "桥梁",
+              "negative": false
+            },
+            {
+              "id": "night",
+              "label": "夜景",
+              "negative": false
+            },
+            {
+              "id": "modern",
+              "label": "现代",
+              "negative": false
+            },
+            {
+              "id": "people",
+              "label": "人物",
+              "negative": true
+            }
+          ],
+          "unknown": [
+            "中的"
+          ]
+        },
+        "current": {
+          "order": [
+            "a2575"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "bridge",
+              "label": "桥梁",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "night",
+              "label": "夜景",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "modern",
+              "label": "现代",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "people",
+              "label": "人物",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": []
+        }
+      },
+      "en": {
+        "query": "A modern bridge at night without people",
+        "baseline": {
+          "order": [
+            "a2575"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "bridge",
+              "label": "Bridge",
+              "negative": false
+            },
+            {
+              "id": "modern",
+              "label": "Modern",
+              "negative": false
+            },
+            {
+              "id": "night",
+              "label": "Night",
+              "negative": false
+            },
+            {
+              "id": "people",
+              "label": "People",
+              "negative": true
+            }
+          ],
+          "unknown": []
+        },
+        "current": {
+          "order": [
+            "a2575"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "bridge",
+              "label": "Bridge",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "modern",
+              "label": "Modern",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "night",
+              "label": "Night",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "people",
+              "label": "People",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": []
+        }
+      }
+    },
+    {
+      "key": "blackwhite",
+      "targets": [
+        {
+          "id": "f4316",
+          "zh": "黑白男装肖像",
+          "en": "Menswear in black and white"
+        },
+        {
+          "id": "f24750",
+          "zh": "黑白时装人像",
+          "en": "A fashion portrait in black and white"
+        }
+      ],
+      "zh": {
+        "query": "黑白时装人像，简洁一点",
+        "baseline": {
+          "order": [
+            "a4288",
+            "a24718",
+            "l24854",
+            "f24750",
+            "s23257",
+            "l10874",
+            "f24699",
+            "l24406",
+            "p4310",
+            "f4316",
+            "l21522",
+            "s50077",
+            "f4419",
+            "l6392",
+            "f5581",
+            "l9",
+            "p24960",
+            "a21024",
+            "l21493",
+            "l2592",
+            "a10358",
+            "f2570",
+            "f19744",
+            "p24705"
+          ],
+          "first": 4,
+          "chips": [
+            {
+              "id": "monochrome",
+              "label": "单色",
+              "negative": false
+            },
+            {
+              "id": "people",
+              "label": "人物",
+              "negative": false
+            },
+            {
+              "id": "minimal",
+              "label": "极简",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "时装"
+          ]
+        },
+        "current": {
+          "order": [
+            "f24750",
+            "g91124875",
+            "l24854",
+            "p4310",
+            "f24699",
+            "f4419",
+            "f4316",
+            "f17613",
+            "a4288",
+            "l6392",
+            "f23934",
+            "p24705",
+            "f17611",
+            "f11155",
+            "l24406",
+            "a24718",
+            "s23257",
+            "f3992",
+            "r130163",
+            "l10874",
+            "l2592",
+            "f4009",
+            "f5581",
+            "p1029"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "monochrome",
+              "label": "单色",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "caption:时装",
+              "label": "时装",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "people",
+              "label": "人物",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "minimal",
+              "label": "极简",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": []
+        }
+      },
+      "en": {
+        "query": "Simple black and white fashion portraits",
+        "baseline": {
+          "order": [
+            "f4316",
+            "f24750",
+            "f24699",
+            "f4009",
+            "f3992",
+            "f4001",
+            "f4419",
+            "f5581",
+            "f23934",
+            "f24210",
+            "f17611",
+            "f17613",
+            "f19759",
+            "f3999",
+            "f19780",
+            "f1328",
+            "f19744",
+            "f11155",
+            "f19747",
+            "f9443",
+            "f2570",
+            "f3471",
+            "f24755",
+            "f8331"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "negative": false
+            },
+            {
+              "id": "monochrome",
+              "label": "Monochrome",
+              "negative": false
+            },
+            {
+              "id": "people",
+              "label": "People",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "simple"
+          ]
+        },
+        "current": {
+          "order": [
+            "f4316",
+            "f24750",
+            "f24699",
+            "f23934",
+            "f3992",
+            "f4009",
+            "f4001",
+            "f17611",
+            "f17613",
+            "f4419",
+            "f5581",
+            "f19759",
+            "f24210",
+            "f19780",
+            "f11155",
+            "f3999",
+            "f1328",
+            "f19744",
+            "f2149",
+            "f19747",
+            "f9443",
+            "f2570",
+            "f3471",
+            "f24755"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "monochrome",
+              "label": "Monochrome",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "people",
+              "label": "People",
+              "negative": false,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "simple"
+          ]
+        }
+      }
+    },
+    {
+      "key": "suit",
+      "targets": [
+        {
+          "id": "f4419",
+          "zh": "红色西装",
+          "en": "Red suit"
+        }
+      ],
+      "zh": {
+        "query": "红色西装穿搭，想要醒目一点",
+        "baseline": {
+          "order": [
+            "f4419",
+            "f4401",
+            "f3999",
+            "f11155",
+            "f13887",
+            "f13795",
+            "f24755",
+            "f4001",
+            "f4080",
+            "f5581",
+            "f10552",
+            "f10140",
+            "f4382",
+            "f19744",
+            "f12604",
+            "f3992",
+            "f2161",
+            "f9002",
+            "f4009",
+            "f2149",
+            "f4383",
+            "f6252",
+            "f3471",
+            "f2189"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "fashion",
+              "label": "穿搭",
+              "negative": false
+            },
+            {
+              "id": "red",
+              "label": "红色",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "西装",
+            "醒目一点"
+          ]
+        },
+        "current": {
+          "order": [
+            "f4419",
+            "f2499",
+            "f2570",
+            "f4401",
+            "f11155",
+            "f13795",
+            "f24755",
+            "f3999",
+            "f13887",
+            "f4001",
+            "f4080",
+            "f10552",
+            "f4382",
+            "f12760",
+            "f5581",
+            "f10140",
+            "f19744",
+            "f12604",
+            "f3992",
+            "f2161",
+            "f9002",
+            "f4009",
+            "f2149",
+            "f4383"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "fashion",
+              "label": "穿搭",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "red",
+              "label": "红色",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "caption:西装",
+              "label": "西装",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": [
+            "醒目一点"
+          ]
+        }
+      },
+      "en": {
+        "query": "A striking red suit for a fashion shoot",
+        "baseline": {
+          "order": [
+            "f4419",
+            "f4401",
+            "f3999",
+            "f11155",
+            "f13887",
+            "f13795",
+            "f24755",
+            "f4001",
+            "f4080",
+            "f5581",
+            "f10552",
+            "f10140",
+            "f4382",
+            "f19744",
+            "f12604",
+            "f3992",
+            "f2161",
+            "f9002",
+            "f4009",
+            "f2149",
+            "f4383",
+            "f6252",
+            "f3471",
+            "f2189"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "negative": false
+            },
+            {
+              "id": "red",
+              "label": "Red",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "striking",
+            "suit",
+            "shoot"
+          ]
+        },
+        "current": {
+          "order": [
+            "f4419",
+            "f2499",
+            "f2570",
+            "f4401",
+            "f11155",
+            "f13795",
+            "f24755",
+            "f3999",
+            "f13887",
+            "f4001",
+            "f4080",
+            "f10552",
+            "f4382",
+            "f12760",
+            "f5581",
+            "f10140",
+            "f19744",
+            "f12604",
+            "f3992",
+            "f2161",
+            "f9002",
+            "f4009",
+            "f2149",
+            "f4383"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "fashion",
+              "label": "Fashion",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "red",
+              "label": "Red",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "caption:suit",
+              "label": "suit",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": [
+            "striking",
+            "shoot"
+          ]
+        }
+      }
+    },
+    {
+      "key": "sunset",
+      "targets": [
+        {
+          "id": "p19970",
+          "zh": "橙青相映的海滩日落",
+          "en": "A beach sunset in teal and orange"
+        },
+        {
+          "id": "p6676",
+          "zh": "水上落日如火",
+          "en": "Fiery sunset over water"
+        }
+      ],
+      "zh": {
+        "query": "橙红色的海边日落，不要人物",
+        "baseline": {
+          "order": [
+            "p19970",
+            "p7523",
+            "p6676",
+            "n61152",
+            "n61123",
+            "n61030",
+            "p3406",
+            "p3422",
+            "r125234",
+            "p870",
+            "r144967",
+            "n61087",
+            "n61132",
+            "n61170",
+            "n61169",
+            "p1198",
+            "n61033",
+            "r106088",
+            "a12342",
+            "n61073",
+            "n61063",
+            "p6061",
+            "r149665",
+            "n61032"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "red",
+              "label": "红色",
+              "negative": false
+            },
+            {
+              "id": "beach",
+              "label": "海边",
+              "negative": false
+            },
+            {
+              "id": "sunset",
+              "label": "日落",
+              "negative": false
+            },
+            {
+              "id": "people",
+              "label": "人物",
+              "negative": true
+            }
+          ],
+          "unknown": [
+            "橙"
+          ]
+        },
+        "current": {
+          "order": [
+            "p19970",
+            "p6676",
+            "n61152",
+            "p7523",
+            "n61123",
+            "r125234",
+            "p3406",
+            "n61087",
+            "n61132",
+            "r144967",
+            "n61030",
+            "n61033",
+            "a12342",
+            "n61169",
+            "n61170",
+            "r106088",
+            "p3422",
+            "p1198",
+            "n61073",
+            "p870",
+            "n61063",
+            "r149665",
+            "n61032",
+            "p6061"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "red",
+              "label": "红色",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "beach",
+              "label": "海边",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "sunset",
+              "label": "日落",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "people",
+              "label": "人物",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "橙"
+          ]
+        }
+      },
+      "en": {
+        "query": "An orange sunset over the sea without people",
+        "baseline": {
+          "order": [
+            "n61152",
+            "p6676",
+            "r106088",
+            "p19970",
+            "r144967",
+            "r125234",
+            "n61123",
+            "p3406",
+            "n61169",
+            "r149665",
+            "n61170",
+            "p3422",
+            "n61033",
+            "p870",
+            "n61030",
+            "p6061",
+            "n61031",
+            "n61032",
+            "n61132",
+            "p7523",
+            "p1198",
+            "a12342",
+            "n61073",
+            "p4287"
+          ],
+          "first": 2,
+          "chips": [
+            {
+              "id": "sunset",
+              "label": "Sunset",
+              "negative": false
+            },
+            {
+              "id": "sea",
+              "label": "Sea",
+              "negative": false
+            },
+            {
+              "id": "people",
+              "label": "People",
+              "negative": true
+            }
+          ],
+          "unknown": [
+            "orange",
+            "over"
+          ]
+        },
+        "current": {
+          "order": [
+            "p6676",
+            "p19970",
+            "a12342",
+            "n61152",
+            "p870",
+            "p1198",
+            "r125234",
+            "r144967",
+            "p3406",
+            "n61123",
+            "r106088",
+            "r149665",
+            "n61033",
+            "n61170",
+            "n61169",
+            "n61030",
+            "n61132",
+            "p3422",
+            "n61073",
+            "p4287",
+            "n61087",
+            "n61031",
+            "p7523",
+            "n61032"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "orange",
+              "label": "Orange",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "sunset",
+              "label": "Sunset",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "sea",
+              "label": "Sea",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "people",
+              "label": "People",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "over"
+          ]
+        }
+      }
+    },
+    {
+      "key": "road",
+      "targets": [
+        {
+          "id": "p21220",
+          "zh": "俯瞰林间公路",
+          "en": "Forest road from above"
+        },
+        {
+          "id": "n61078",
+          "zh": "公路穿过松林",
+          "en": "Road Through Dense Pine Forest"
+        },
+        {
+          "id": "n61086",
+          "zh": "雾尽处的林道",
+          "en": "Road Lined With Misty Fog And Green Trees"
+        }
+      ],
+      "zh": {
+        "query": "穿过森林的公路，不要城市",
+        "baseline": {
+          "order": [
+            "n61077",
+            "p1973",
+            "n61086",
+            "n61084",
+            "n61098",
+            "n61055",
+            "p4199",
+            "n61035",
+            "r128392",
+            "n61045",
+            "n61038",
+            "r156813",
+            "n61114",
+            "p1984",
+            "n61078",
+            "p23489",
+            "r125249",
+            "n61042",
+            "p21220",
+            "n61039",
+            "r149658",
+            "n61052",
+            "n61047",
+            "r134072"
+          ],
+          "first": 3,
+          "chips": [
+            {
+              "id": "forest",
+              "label": "森林",
+              "negative": false
+            },
+            {
+              "id": "city",
+              "label": "城市",
+              "negative": true
+            }
+          ],
+          "unknown": [
+            "穿过",
+            "的公路"
+          ]
+        },
+        "current": {
+          "order": [
+            "n61078",
+            "p21220",
+            "n61055",
+            "n61086",
+            "r156813",
+            "p1973",
+            "p4199",
+            "n61077",
+            "n61098",
+            "n61045",
+            "n61038",
+            "n61035",
+            "n61084",
+            "p23489",
+            "n61114",
+            "r125249",
+            "p1984",
+            "r128392",
+            "r149658",
+            "n61042",
+            "n61052",
+            "n61039",
+            "r134072",
+            "n61058"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "forest",
+              "label": "森林",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "caption:公路",
+              "label": "公路",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "city",
+              "label": "城市",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "穿过"
+          ]
+        }
+      },
+      "en": {
+        "query": "A road through the forest, no city",
+        "baseline": {
+          "order": [
+            "n61077",
+            "p1973",
+            "n61086",
+            "n61084",
+            "n61098",
+            "n61055",
+            "p4199",
+            "n61035",
+            "r128392",
+            "n61045",
+            "n61038",
+            "r156813",
+            "n61114",
+            "p1984",
+            "n61078",
+            "p23489",
+            "r125249",
+            "n61042",
+            "p21220",
+            "n61039",
+            "r149658",
+            "n61052",
+            "n61047",
+            "r134072"
+          ],
+          "first": 3,
+          "chips": [
+            {
+              "id": "forest",
+              "label": "Forest",
+              "negative": false
+            },
+            {
+              "id": "city",
+              "label": "City",
+              "negative": true
+            }
+          ],
+          "unknown": [
+            "road",
+            "through"
+          ]
+        },
+        "current": {
+          "order": [
+            "n61086",
+            "p23489",
+            "r125249",
+            "n61078",
+            "p21220",
+            "n61055",
+            "r156813",
+            "p1973",
+            "p4199",
+            "n61077",
+            "n61098",
+            "n61045",
+            "n61038",
+            "n61035",
+            "n61084",
+            "n61114",
+            "p1984",
+            "r128392",
+            "r149658",
+            "n61042",
+            "n61052",
+            "n61039",
+            "r134072",
+            "n61058"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "caption:road",
+              "label": "road",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "forest",
+              "label": "Forest",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "city",
+              "label": "City",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "through"
+          ]
+        }
+      }
+    },
+    {
+      "key": "living",
+      "targets": [
+        {
+          "id": "s50014",
+          "zh": "暖意融融的临窗客厅",
+          "en": "A cozy living room with a window"
+        },
+        {
+          "id": "s50032",
+          "zh": "大窗客厅",
+          "en": "A living room with wide windows"
+        },
+        {
+          "id": "s24624",
+          "zh": "客厅里的窗光",
+          "en": "Window light in the living room"
+        },
+        {
+          "id": "s50062",
+          "zh": "阳光悄悄移入客厅",
+          "en": "Sunlight creeps into the living room"
+        }
+      ],
+      "zh": {
+        "query": "温馨的客厅，窗边有自然光",
+        "baseline": {
+          "order": [
+            "s24624",
+            "s50032",
+            "s50014"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "lounge",
+              "label": "客厅",
+              "negative": false
+            },
+            {
+              "id": "window",
+              "label": "窗户",
+              "negative": false
+            },
+            {
+              "id": "natural-light",
+              "label": "自然光",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "温馨的"
+          ]
+        },
+        "current": {
+          "order": [
+            "s50032",
+            "s24624",
+            "s50014"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "lounge",
+              "label": "客厅",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "window",
+              "label": "窗户",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "caption:温馨",
+              "label": "温馨",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "natural-light",
+              "label": "自然光",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": []
+        }
+      },
+      "en": {
+        "query": "A cozy living room with natural window light",
+        "baseline": {
+          "order": [
+            "s50014",
+            "s50032",
+            "s24624"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "lounge",
+              "label": "Living room",
+              "negative": false
+            },
+            {
+              "id": "window",
+              "label": "Window",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "cozy",
+            "natural",
+            "light"
+          ]
+        },
+        "current": {
+          "order": [
+            "s50014",
+            "s50032",
+            "s24624"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "lounge",
+              "label": "Living room",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "window",
+              "label": "Window",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "caption:cozy",
+              "label": "cozy",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": [
+            "natural",
+            "light"
+          ]
+        }
+      }
+    },
+    {
+      "key": "kitchen",
+      "targets": [
+        {
+          "id": "s50053",
+          "zh": "带窗的白色厨房",
+          "en": "A white kitchen with a window"
+        },
+        {
+          "id": "s12566",
+          "zh": "白瓷砖厨房",
+          "en": "A modern kitchen in white tile"
+        }
+      ],
+      "zh": {
+        "query": "我想找简洁的白色厨房照片",
+        "baseline": {
+          "order": [
+            "s50053",
+            "s12566",
+            "s13760",
+            "s8872",
+            "s19060"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "kitchen",
+              "label": "厨房",
+              "negative": false
+            },
+            {
+              "id": "minimal",
+              "label": "极简",
+              "negative": false
+            },
+            {
+              "id": "white",
+              "label": "白色",
+              "negative": false
+            },
+            {
+              "id": "photos",
+              "label": "照片",
+              "negative": false
+            }
+          ],
+          "unknown": []
+        },
+        "current": {
+          "order": [
+            "s50053",
+            "s13760",
+            "s8872",
+            "s12566",
+            "s19060"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "kitchen",
+              "label": "厨房",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "minimal",
+              "label": "极简",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "white",
+              "label": "白色",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "photos",
+              "label": "照片",
+              "negative": false,
+              "soft": false
+            }
+          ],
+          "unknown": []
+        }
+      },
+      "en": {
+        "query": "I want photos of a simple white kitchen",
+        "baseline": {
+          "order": [
+            "s50053",
+            "s12566",
+            "s8872",
+            "s13760",
+            "s19060"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "kitchen",
+              "label": "Kitchen",
+              "negative": false
+            },
+            {
+              "id": "photos",
+              "label": "Photos",
+              "negative": false
+            },
+            {
+              "id": "white",
+              "label": "White",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "simple"
+          ]
+        },
+        "current": {
+          "order": [
+            "s50053",
+            "s8872",
+            "s12566",
+            "s13760",
+            "s19060"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "kitchen",
+              "label": "Kitchen",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "photos",
+              "label": "Photos",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "white",
+              "label": "White",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": [
+            "simple"
+          ]
+        }
+      }
+    },
+    {
+      "key": "monet",
+      "targets": [
+        {
+          "id": "r136510",
+          "zh": "睡莲（百子莲）",
+          "en": "Water Lilies (Agapanthus)"
+        }
+      ],
+      "zh": {
+        "query": "莫奈画的睡莲，适合做封面",
+        "baseline": {
+          "order": [],
+          "first": null,
+          "chips": [
+            {
+              "id": "artist:r136510,r125234,r130391,r135382,r95272",
+              "label": "莫奈",
+              "negative": false
+            },
+            {
+              "id": "title:r136510",
+              "label": "睡莲（百子莲）",
+              "negative": false
+            },
+            {
+              "id": "coverLayout",
+              "label": "封面用图 · 竖图",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "画的"
+          ]
+        },
+        "current": {
+          "order": [],
+          "first": null,
+          "chips": [
+            {
+              "id": "artist:r136510,r125234,r130391,r135382,r95272",
+              "label": "莫奈",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "title:r136510",
+              "label": "睡莲（百子莲）",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "coverLayout",
+              "label": "封面用图 · 竖图",
+              "negative": false,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "画的"
+          ]
+        }
+      },
+      "en": {
+        "query": "Water lilies by Monet for a book cover",
+        "baseline": {
+          "order": [],
+          "first": null,
+          "chips": [
+            {
+              "id": "title:r136510",
+              "label": "Water Lilies (Agapanthus)",
+              "negative": false
+            },
+            {
+              "id": "artist:r136510,r125234,r130391,r135382,r95272",
+              "label": "Claude Monet",
+              "negative": false
+            },
+            {
+              "id": "coverLayout",
+              "label": "Cover image · Vertical",
+              "negative": false
+            }
+          ],
+          "unknown": []
+        },
+        "current": {
+          "order": [],
+          "first": null,
+          "chips": [
+            {
+              "id": "title:r136510",
+              "label": "Water Lilies (Agapanthus)",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "artist:r136510,r125234,r130391,r135382,r95272",
+              "label": "Claude Monet",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "coverLayout",
+              "label": "Cover image · Vertical",
+              "negative": false,
+              "soft": false
+            }
+          ],
+          "unknown": []
+        }
+      }
+    },
+    {
+      "key": "woodblock",
+      "targets": [
+        {
+          "id": "r103244",
+          "zh": "大桥安宅骤雨",
+          "en": "Sudden Shower over Shin-Ōhashi Bridge and Atake, from One Hundred Famous Views of Edo"
+        },
+        {
+          "id": "r126086",
+          "zh": "东海道五十三次·庄野白雨",
+          "en": "Driving Rain at Shōno, from Fifty-Three Stations of the Tokaidō"
+        },
+        {
+          "id": "r152490",
+          "zh": "近江八景·唐崎夜雨",
+          "en": "Night Rain at Karasaki, from Eight Views of Ōmi"
+        }
+      ],
+      "zh": {
+        "query": "歌川广重的雨景版画",
+        "baseline": {
+          "order": [
+            "r103244",
+            "r120225",
+            "r126086",
+            "r152499",
+            "r152490",
+            "r156858"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "artist:r103244,r120225,r126086,r152499,r152490,r156858",
+              "label": "歌川广重",
+              "negative": false
+            },
+            {
+              "id": "woodblock",
+              "label": "木版画",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "的雨景"
+          ]
+        },
+        "current": {
+          "order": [
+            "r103244",
+            "r126086",
+            "r152490",
+            "r120225",
+            "r156858",
+            "r152499"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "artist:r103244,r120225,r126086,r152499,r152490,r156858",
+              "label": "歌川广重",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "woodblock",
+              "label": "木版画",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "rain",
+              "label": "雨天",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": []
+        }
+      },
+      "en": {
+        "query": "Rainy scenes in Hiroshige woodblock prints",
+        "baseline": {
+          "order": [
+            "r126086",
+            "r152490",
+            "r103244",
+            "r120225",
+            "r156858",
+            "r152499"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "artist:r103244,r120225,r126086,r152499,r152490,r156858",
+              "label": "Utagawa Hiroshige",
+              "negative": false
+            },
+            {
+              "id": "woodblock",
+              "label": "Woodblock",
+              "negative": false
+            },
+            {
+              "id": "rain",
+              "label": "Rain",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "scenes"
+          ]
+        },
+        "current": {
+          "order": [
+            "r103244",
+            "r126086",
+            "r152490",
+            "r120225",
+            "r156858",
+            "r152499"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "artist:r103244,r120225,r126086,r152499,r152490,r156858",
+              "label": "Utagawa Hiroshige",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "woodblock",
+              "label": "Woodblock",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "rain",
+              "label": "Rain",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": [
+            "scenes"
+          ]
+        }
+      }
+    },
+    {
+      "key": "butterflies",
+      "targets": [
+        {
+          "id": "g141146",
+          "zh": "织物与壁纸·蓝底花蝶",
+          "en": "Design for Wallpaper and Textiles: Flowers and Butterflies"
+        },
+        {
+          "id": "g141147",
+          "zh": "织物与壁纸·白花与黄蝶",
+          "en": "Design for Wallpaper and Textiles: Flowers and Butterflies"
+        }
+      ],
+      "zh": {
+        "query": "复古花卉和蝴蝶的壁纸图案",
+        "baseline": {
+          "order": [
+            "g141168",
+            "g141139",
+            "g141138",
+            "g194522",
+            "g141147",
+            "g141146",
+            "g141157",
+            "g141169",
+            "g127613",
+            "g72480",
+            "g155368"
+          ],
+          "first": 5,
+          "chips": [
+            {
+              "id": "pattern",
+              "label": "纹样",
+              "negative": false
+            },
+            {
+              "id": "vintage",
+              "label": "复古",
+              "negative": false
+            },
+            {
+              "id": "flower",
+              "label": "花朵",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "和蝴蝶的"
+          ]
+        },
+        "current": {
+          "order": [
+            "g194522",
+            "g141168",
+            "g141139",
+            "g141157",
+            "g141138",
+            "g141146",
+            "g127613",
+            "g141147",
+            "g141169",
+            "g155368",
+            "g72480"
+          ],
+          "first": 6,
+          "chips": [
+            {
+              "id": "pattern",
+              "label": "纹样",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "vintage",
+              "label": "复古",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "flower",
+              "label": "花朵",
+              "negative": false,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "和蝴蝶的"
+          ]
+        }
+      },
+      "en": {
+        "query": "Vintage wallpaper patterns with flowers and butterflies",
+        "baseline": {
+          "order": [
+            "g141168",
+            "g141139",
+            "g141138",
+            "g194522",
+            "g141147",
+            "g141146",
+            "g141157",
+            "g141169",
+            "g127613",
+            "g72480",
+            "g155368"
+          ],
+          "first": 5,
+          "chips": [
+            {
+              "id": "pattern",
+              "label": "Pattern",
+              "negative": false
+            },
+            {
+              "id": "vintage",
+              "label": "Vintage",
+              "negative": false
+            },
+            {
+              "id": "flower",
+              "label": "Flower",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "butterflies"
+          ]
+        },
+        "current": {
+          "order": [
+            "g141146",
+            "g141147",
+            "g194522",
+            "g141168",
+            "g141139",
+            "g141157",
+            "g141138",
+            "g127613",
+            "g141169",
+            "g155368",
+            "g72480"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "pattern",
+              "label": "Pattern",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "vintage",
+              "label": "Vintage",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "flower",
+              "label": "Flower",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "caption:butterflies",
+              "label": "butterflies",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": []
+        }
+      }
+    },
+    {
+      "key": "railway",
+      "targets": [
+        {
+          "id": "g9171310",
+          "zh": "东部铁路·穿越孚日山脉",
+          "en": "Chemins de fer de l’Est. Traversée des Vosges  (1908)"
+        },
+        {
+          "id": "g91123237",
+          "zh": "铁路旅行·诺曼底与布列塔尼",
+          "en": "Excursions en Normandie et Bretagne. Ile de Jersey. Mont St. Michel (1896)"
+        },
+        {
+          "id": "g91016184",
+          "zh": "伯尔尼高地·图恩湖铁路",
+          "en": "Berner Oberland – Thunersee-Bahn (circa 1910)"
+        }
+      ],
+      "zh": {
+        "query": "复古铁路旅行海报，不要照片",
+        "baseline": {
+          "order": [
+            "g91123111",
+            "g91314905",
+            "g91123519",
+            "g91070986",
+            "g952273",
+            "g924352",
+            "g91123237",
+            "g9361418",
+            "g91121774",
+            "g9171174",
+            "g9619603",
+            "g91070994",
+            "g9171432",
+            "g91122517",
+            "g91100926",
+            "g953172",
+            "g91124211",
+            "g91071300",
+            "g91124664",
+            "g953244",
+            "g9193052",
+            "g91123507",
+            "g224572",
+            "g9171278"
+          ],
+          "first": 7,
+          "chips": [
+            {
+              "id": "poster",
+              "label": "海报",
+              "negative": false
+            },
+            {
+              "id": "vintage",
+              "label": "复古",
+              "negative": false
+            },
+            {
+              "id": "photos",
+              "label": "照片",
+              "negative": true
+            }
+          ],
+          "unknown": [
+            "铁路旅行"
+          ]
+        },
+        "current": {
+          "order": [
+            "g91123237",
+            "g91123111",
+            "g91070986",
+            "g91123519",
+            "g91314905",
+            "g952273",
+            "g924352",
+            "g9361418",
+            "g9171174",
+            "g91071300",
+            "g91070994",
+            "g9171432",
+            "g91124664",
+            "g91100926",
+            "g9619603",
+            "g9193052",
+            "g91124211",
+            "g91123507",
+            "g91122517",
+            "g9192656",
+            "g953244",
+            "g224572",
+            "g9360938",
+            "g9171278"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "poster",
+              "label": "海报",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "vintage",
+              "label": "复古",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "caption:铁路旅行",
+              "label": "铁路旅行",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "photos",
+              "label": "照片",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": []
+        }
+      },
+      "en": {
+        "query": "Vintage railway travel posters, no photos",
+        "baseline": {
+          "order": [
+            "g91123111",
+            "g91314905",
+            "g91123519",
+            "g91070986",
+            "g952273",
+            "g924352",
+            "g91123237",
+            "g9361418",
+            "g91121774",
+            "g9171174",
+            "g9619603",
+            "g91070994",
+            "g9171432",
+            "g91122517",
+            "g91100926",
+            "g953172",
+            "g91124211",
+            "g91071300",
+            "g91124664",
+            "g953244",
+            "g9193052",
+            "g91123507",
+            "g224572",
+            "g9171278"
+          ],
+          "first": 7,
+          "chips": [
+            {
+              "id": "poster",
+              "label": "Poster",
+              "negative": false
+            },
+            {
+              "id": "vintage",
+              "label": "Vintage",
+              "negative": false
+            },
+            {
+              "id": "photos",
+              "label": "Photos",
+              "negative": true
+            }
+          ],
+          "unknown": [
+            "railway",
+            "travel"
+          ]
+        },
+        "current": {
+          "order": [
+            "g91123111",
+            "g91070986",
+            "g91123519",
+            "g91314905",
+            "g952273",
+            "g924352",
+            "g9361418",
+            "g9171174",
+            "g91123237",
+            "g91071300",
+            "g91070994",
+            "g9171432",
+            "g91124664",
+            "g91100926",
+            "g9619603",
+            "g9193052",
+            "g91124211",
+            "g91123507",
+            "g91122517",
+            "g9192656",
+            "g953244",
+            "g224572",
+            "g9360938",
+            "g9171278"
+          ],
+          "first": 9,
+          "chips": [
+            {
+              "id": "poster",
+              "label": "Poster",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "vintage",
+              "label": "Vintage",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "caption:travel",
+              "label": "travel",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "photos",
+              "label": "Photos",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "railway"
+          ]
+        }
+      }
+    },
+    {
+      "key": "mist",
+      "targets": [
+        {
+          "id": "n61035",
+          "zh": "雾林深处的河",
+          "en": "Misty Forest River"
+        },
+        {
+          "id": "n61042",
+          "zh": "山林雾起",
+          "en": "Fog Rolls Through forest Hillside"
+        },
+        {
+          "id": "n61086",
+          "zh": "雾尽处的林道",
+          "en": "Road Lined With Misty Fog And Green Trees"
+        }
+      ],
+      "zh": {
+        "query": "雾气弥漫的森林风景，不要人",
+        "baseline": {
+          "order": [
+            "n61077",
+            "n61084",
+            "n61098",
+            "n61035",
+            "n61045",
+            "n61086",
+            "n61055",
+            "n61038",
+            "n61042",
+            "n61114",
+            "n61039",
+            "n61078",
+            "n61085",
+            "n61052",
+            "n61036",
+            "n61044",
+            "n61105",
+            "n61058",
+            "n61047",
+            "n61071",
+            "n61041",
+            "n61040",
+            "n61061",
+            "n61112"
+          ],
+          "first": 4,
+          "chips": [
+            {
+              "id": "nature",
+              "label": "自然风光",
+              "negative": false
+            },
+            {
+              "id": "forest",
+              "label": "森林",
+              "negative": false
+            },
+            {
+              "id": "people",
+              "label": "人物",
+              "negative": true
+            }
+          ],
+          "unknown": [
+            "雾气弥漫的"
+          ]
+        },
+        "current": {
+          "order": [
+            "n61045",
+            "n61055",
+            "n61098",
+            "n61035",
+            "n61084",
+            "n61071",
+            "n61036",
+            "n61086",
+            "n61042",
+            "n61078",
+            "n61052",
+            "n61058",
+            "n61038",
+            "n61085",
+            "n61047",
+            "n61040",
+            "n61077",
+            "n61044",
+            "n61114",
+            "n61041",
+            "n61061",
+            "n61105",
+            "n61039",
+            "n61112"
+          ],
+          "first": 4,
+          "chips": [
+            {
+              "id": "nature",
+              "label": "自然风光",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "soft-focus",
+              "label": "柔焦",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "forest",
+              "label": "森林",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "people",
+              "label": "人物",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "弥漫的"
+          ]
+        }
+      },
+      "en": {
+        "query": "Misty forest landscapes without people",
+        "baseline": {
+          "order": [
+            "n61077",
+            "n61084",
+            "n61098",
+            "n61035",
+            "n61086",
+            "n61045",
+            "p4199",
+            "n61038",
+            "n61055",
+            "p21220",
+            "n61042",
+            "p1984",
+            "n61114",
+            "n61039",
+            "a10254",
+            "n61052",
+            "n61078",
+            "r149658",
+            "n61085",
+            "n61036",
+            "n61044",
+            "n61058",
+            "n61105",
+            "g9193322"
+          ],
+          "first": 4,
+          "chips": [
+            {
+              "id": "forest",
+              "label": "Forest",
+              "negative": false
+            },
+            {
+              "id": "people",
+              "label": "People",
+              "negative": true
+            }
+          ],
+          "unknown": [
+            "misty",
+            "landscapes"
+          ]
+        },
+        "current": {
+          "order": [
+            "n61045",
+            "p4199",
+            "n61055",
+            "n61098",
+            "n61035",
+            "n61084",
+            "n61071",
+            "n61036",
+            "p1984",
+            "n61086",
+            "n61042",
+            "n61078",
+            "n61052",
+            "n61058",
+            "n61038",
+            "n61085",
+            "p21220",
+            "n61047",
+            "n61040",
+            "n61077",
+            "n61044",
+            "n61114",
+            "a10254",
+            "n61041"
+          ],
+          "first": 5,
+          "chips": [
+            {
+              "id": "soft-focus",
+              "label": "Soft focus",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "forest",
+              "label": "Forest",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "people",
+              "label": "People",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "landscapes"
+          ]
+        }
+      }
+    },
+    {
+      "key": "waterfall",
+      "targets": [
+        {
+          "id": "n61036",
+          "zh": "林间飞瀑",
+          "en": "Forest Waterfall And River"
+        },
+        {
+          "id": "n61039",
+          "zh": "秋林里的溪瀑",
+          "en": "Stream And Waterfalls Trailing Through Autumn Forest"
+        }
+      ],
+      "zh": {
+        "query": "山林里的瀑布和溪流",
+        "baseline": {
+          "order": [
+            "f3471",
+            "p9408",
+            "n61036",
+            "n61039",
+            "n61040",
+            "n61041",
+            "n61074",
+            "n61162",
+            "n61164",
+            "n61165"
+          ],
+          "first": 3,
+          "chips": [
+            {
+              "id": "waterfall",
+              "label": "瀑布",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "山林里的",
+            "和溪流"
+          ]
+        },
+        "current": {
+          "order": [
+            "f3471",
+            "p9408",
+            "n61036",
+            "n61039",
+            "n61040",
+            "n61041",
+            "n61074",
+            "n61162",
+            "n61164",
+            "n61165"
+          ],
+          "first": 3,
+          "chips": [
+            {
+              "id": "waterfall",
+              "label": "瀑布",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "caption:山林",
+              "label": "山林",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": [
+            "和溪流"
+          ]
+        }
+      },
+      "en": {
+        "query": "Waterfalls and streams in the woods",
+        "baseline": {
+          "order": [
+            "n61039",
+            "n61036",
+            "n61041",
+            "n61040"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "waterfall",
+              "label": "Waterfall",
+              "negative": false
+            },
+            {
+              "id": "forest",
+              "label": "Forest",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "streams"
+          ]
+        },
+        "current": {
+          "order": [
+            "n61039",
+            "n61036",
+            "n61040",
+            "n61041"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "waterfall",
+              "label": "Waterfall",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "forest",
+              "label": "Forest",
+              "negative": false,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "streams"
+          ]
+        }
+      }
+    },
+    {
+      "key": "coffee",
+      "targets": [
+        {
+          "id": "p3676",
+          "zh": "可颂与咖啡",
+          "en": "Coffee and a croissant"
+        },
+        {
+          "id": "l12202",
+          "zh": "黑咖啡与可颂",
+          "en": "Black Coffee And A Croissant"
+        }
+      ],
+      "zh": {
+        "query": "早餐静物，咖啡和可颂",
+        "baseline": {
+          "order": [
+            "l10028",
+            "l25111",
+            "l232",
+            "l14330",
+            "l7657",
+            "l5556",
+            "l8032",
+            "l1992",
+            "l12202",
+            "l9",
+            "l12204"
+          ],
+          "first": 9,
+          "chips": [
+            {
+              "id": "life",
+              "label": "生活方式",
+              "negative": false
+            },
+            {
+              "id": "coffee",
+              "label": "咖啡",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "早餐",
+            "和可颂"
+          ]
+        },
+        "current": {
+          "order": [
+            "l12202",
+            "l10028",
+            "l25111",
+            "l232",
+            "l14330",
+            "l7657",
+            "l5556",
+            "l8032",
+            "l1992",
+            "l9",
+            "l12204"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "life",
+              "label": "生活方式",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "coffee",
+              "label": "咖啡",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "caption:早餐",
+              "label": "早餐",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "caption:可颂",
+              "label": "可颂",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": []
+        }
+      },
+      "en": {
+        "query": "A breakfast still life with coffee and a croissant",
+        "baseline": {
+          "order": [
+            "l10028",
+            "l25111",
+            "l232",
+            "l14330",
+            "l7657",
+            "l5556",
+            "l8032",
+            "l1992",
+            "l12202",
+            "l9",
+            "l12204"
+          ],
+          "first": 9,
+          "chips": [
+            {
+              "id": "life",
+              "label": "Lifestyle",
+              "negative": false
+            },
+            {
+              "id": "coffee",
+              "label": "Coffee",
+              "negative": false
+            }
+          ],
+          "unknown": [
+            "breakfast",
+            "croissant"
+          ]
+        },
+        "current": {
+          "order": [
+            "l12202",
+            "l10028",
+            "l25111",
+            "l232",
+            "l14330",
+            "l7657",
+            "l5556",
+            "l8032",
+            "l1992",
+            "l9",
+            "l12204"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "life",
+              "label": "Lifestyle",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "coffee",
+              "label": "Coffee",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "caption:breakfast",
+              "label": "breakfast",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "caption:croissant",
+              "label": "croissant",
+              "negative": false,
+              "soft": true
+            }
+          ],
+          "unknown": []
+        }
+      }
+    },
+    {
+      "key": "berries",
+      "targets": [
+        {
+          "id": "l23029",
+          "zh": "白碗里的红草莓",
+          "en": "Ripe Red Strawberries In A White Bowl"
+        },
+        {
+          "id": "l22998",
+          "zh": "粉色背景上的红草莓",
+          "en": "Ripe Red Strawberries Against Pink"
+        }
+      ],
+      "zh": {
+        "query": "红草莓的特写，不要人物",
+        "baseline": {
+          "order": [],
+          "first": null,
+          "chips": [
+            {
+              "id": "people",
+              "label": "人物",
+              "negative": true
+            }
+          ],
+          "unknown": [
+            "红草莓的特写"
+          ]
+        },
+        "current": {
+          "order": [
+            "l23029",
+            "l22998"
+          ],
+          "first": 1,
+          "chips": [
+            {
+              "id": "caption:红草莓",
+              "label": "红草莓",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "people",
+              "label": "人物",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "的特写"
+          ]
+        }
+      },
+      "en": {
+        "query": "Close-up of red strawberries without people",
+        "baseline": {
+          "order": [
+            "p50066",
+            "l24831",
+            "s50108",
+            "p50007",
+            "n61145",
+            "l7138",
+            "n61048",
+            "p9231",
+            "l25076",
+            "n61021",
+            "r172894",
+            "l23029",
+            "l12778",
+            "a20015",
+            "r143278",
+            "l23967",
+            "l7136",
+            "n61014",
+            "g141157",
+            "p16691",
+            "l22998",
+            "p6745",
+            "n61087",
+            "l25013"
+          ],
+          "first": 12,
+          "chips": [
+            {
+              "id": "red",
+              "label": "Red",
+              "negative": false
+            },
+            {
+              "id": "people",
+              "label": "People",
+              "negative": true
+            }
+          ],
+          "unknown": [
+            "close",
+            "up",
+            "strawberries"
+          ]
+        },
+        "current": {
+          "order": [
+            "l7138",
+            "l23029",
+            "l22998",
+            "l25026"
+          ],
+          "first": 2,
+          "chips": [
+            {
+              "id": "red",
+              "label": "Red",
+              "negative": false,
+              "soft": true
+            },
+            {
+              "id": "caption:strawberries",
+              "label": "strawberries",
+              "negative": false,
+              "soft": false
+            },
+            {
+              "id": "people",
+              "label": "People",
+              "negative": true,
+              "soft": false
+            }
+          ],
+          "unknown": [
+            "close",
+            "up"
+          ]
+        }
+      }
+    }
+  ]
+}

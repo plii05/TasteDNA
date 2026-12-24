@@ -1,0 +1,123 @@
+.personal-activity {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.personal-activity > p {
+  margin-top: 0.65rem;
+  max-width: 82ch;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.personal-activity > p[role] {
+  color: var(--ink);
+}
+.pa-choices {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+.pa-choices select {
+  min-height: 48px;
+  border: 1px solid var(--line);
+  font-size: 0.938rem;
+  max-width: 100%;
+}
+.pa-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.pa-totals dt {
+  font-size: 0.938rem;
+  color: var(--muted);
+}
+.pa-totals dd {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem 0.8rem;
+  flex-wrap: wrap;
+}
+.pa-totals small {
+  color: var(--muted);
+  font-size: 1rem;
+  letter-spacing: normal;
+}
+.personal-activity table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.25rem;
+  table-layout: fixed;
+  font-size: 0.94rem;
+}
+.personal-activity th,
+.personal-activity td {
+  padding: 0.65rem 0;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.personal-activity th {
+  font-weight: 500;
+  color: var(--muted);
+}
+.personal-activity th:first-child {
+  width: 12%;
+  text-align: left;
+}
+.personal-activity th:nth-child(2) {
+  width: 24%;
+}
+.pa-count {
+  display: grid;
+  grid-template-columns: 1fr 2.3rem;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: clamp(1.5rem, 5vw, 5rem);
+}
+.pa-count span {
+  height: 7px;
+  overflow: hidden;
+  background: var(--soft);
+  border-radius: 2px;
+}
+.pa-count i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+.personal-activity td:last-child .pa-count i {
+  background: var(--red);
+}
+@media (max-width: 510px) {
+  .pa-count {
+    grid-template-columns: 1fr 1.8rem;
+    margin-left: 0.85rem;
+    gap: 0.2rem;
+  }
+  .personal-activity table {
+    font-size: 0.875rem;
+  }
+  .personal-activity th:first-child {
+    width: 15%;
+  }
+  .personal-activity th:nth-child(2) {
+    width: 27%;
+  }
+  .pa-choices select {
+    min-height: 44px;
+    font-size: 0.875rem;
+  }
+  .pa-choices button {
+    padding-inline: 0.85rem;
+    font-size: 0.875rem;
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,968 @@
+main.bi-studio {
+  --bi-border: 1px solid var(--line);
+  --bi-accent: color-mix(in srgb, var(--red) 75%, var(--ink));
+  --bi-quiet: color-mix(in srgb, var(--soft) 55%, var(--card));
+  --bi-highlight: color-mix(in srgb, var(--red) 6%, var(--card));
+  max-width: 1580px;
+  margin: auto;
+  padding: 0 clamp(20px, 4.5vw, 76px) 64px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.bi-row,
+.bi-tabs,
+.bi-options,
+.bi-readable,
+.bi-link,
+.bi-dark,
+.bi-line,
+.bi-gen,
+.bi-icon,
+.bi-byline button,
+.bi-input > span,
+.bi-slider > span,
+.bi-photos,
+.bi-chip,
+.bi-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.bi-studio :is(.bi-grid, .bi-head, .bi-modal) .lucide {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.7;
+}
+.bi-link,
+.bi-byline button,
+.bi-gen {
+  font-size: 14px;
+  font-weight: 520;
+  gap: 6px;
+  justify-content: center;
+}
+.bi-link:hover,
+.bi-gen:hover,
+.bi-byline button:hover {
+  color: var(--bi-accent);
+}
+.bi-dark,
+.bi-line {
+  padding: 9px 18px;
+  white-space: nowrap;
+  border-radius: 24px;
+  min-height: 42px;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 550;
+  gap: 7px;
+}
+.bi-dark {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+}
+.bi-line {
+  border: var(--bi-border);
+  background: var(--card);
+}
+.bi-dark:hover:enabled {
+  background: var(--bi-accent);
+  border-color: var(--bi-accent);
+  color: var(--paper);
+}
+.bi-line:hover:enabled {
+  border-color: var(--ink);
+}
+.bi-wide {
+  width: 100%;
+  min-height: 45px;
+}
+.bi-head {
+  padding: 22px 0;
+  justify-content: space-between;
+  gap: 20px;
+}
+.bi-studio .bi-head h1,
+.bi-studio .bi-head h1:lang(zh) {
+  font: 600 34px/1.22 var(--serif);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.bi-studio .bi-head h1:lang(zh) {
+  font-size: 29px;
+  letter-spacing: 0.035em;
+}
+.bi-actions .bi-line:first-child span {
+  min-width: 22px;
+  padding: 2px 6px;
+  border-radius: 100px;
+  background: var(--soft);
+  font-size: 12px;
+}
+.bi-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(366px, 32.5vw, 475px);
+  align-items: start;
+  gap: clamp(20px, 2.5vw, 38px);
+}
+.bi-work {
+  min-width: 0;
+}
+.bi-identity {
+  margin: 0 0 14px;
+  min-height: 40px;
+  gap: 14px;
+}
+.bi-name {
+  margin-right: auto;
+  text-align: left;
+  min-width: 0;
+  gap: 9px;
+}
+.bi-name b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 550;
+  font-size: 21px;
+  letter-spacing: 0.015em;
+}
+.bi-name span {
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.45;
+  border: var(--bi-border);
+  border-radius: 24px;
+  padding: 3px 10px;
+  color: var(--muted);
+}
+.bi-studio .bi-name .lucide {
+  color: var(--muted);
+  width: 16px;
+  height: 16px;
+}
+.bi-history {
+  gap: 1px;
+  flex: none;
+  border-right: var(--bi-border);
+  padding-right: 11px;
+}
+.bi-history button,
+.bi-icon,
+.bi-large > i,
+.bi-thumb > i {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  flex: none;
+}
+.bi-history button:enabled:hover,
+.bi-icon:hover {
+  background: var(--soft);
+}
+.bi-gen {
+  flex: none;
+}
+.bi-stage,
+.bi-large,
+.bi-thumb,
+.bi-mini,
+.bi-enlarged {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.bi-stage {
+  background: var(--soft);
+  border-radius: 13px;
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: max(368px, 52dvh);
+  color: var(--muted);
+  min-height: 300px;
+}
+.bi-large {
+  cursor: zoom-in;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+}
+:is(.bi-large, .bi-thumb, .bi-mini, .bi-enlarged) canvas {
+  position: absolute;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  box-shadow: 0 2px 12px #15140e20;
+  object-fit: contain;
+}
+.bi-large > i {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 2px 8px #0002;
+}
+.bi-large:hover > i {
+  background: var(--ink);
+  color: var(--card);
+}
+.bi-byline {
+  color: var(--muted);
+  font-size: 13px;
+  justify-content: space-between;
+  padding: 13px 1px 19px;
+}
+.bi-byline button {
+  color: var(--ink);
+}
+.bi-scenes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.bi-scenes button {
+  position: relative;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+.bi-thumb {
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: var(--soft);
+  width: 100%;
+  aspect-ratio: 1.75;
+  max-height: 139px;
+  min-height: 78px;
+  outline-offset: 3px;
+}
+.bi-thumb canvas {
+  max-width: 88%;
+  max-height: 86%;
+}
+.bi-scenes button:hover .bi-thumb {
+  outline: 1px solid var(--line);
+}
+.bi-scenes [aria-pressed='true'] .bi-thumb {
+  outline: 1.5px solid var(--ink);
+}
+.bi-scenes [aria-pressed='true'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.bi-thumb > i {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 21px;
+  height: 21px;
+  color: var(--card);
+  background: var(--ink);
+  box-shadow: 0 2px 6px #12121220;
+}
+.bi-studio .bi-thumb .lucide {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2;
+}
+.bi-edit {
+  border: var(--bi-border);
+  background: var(--card);
+  border-radius: 18px;
+  padding: 0 clamp(16px, 1.6vw, 28px);
+  min-width: 0;
+}
+.bi-tabs {
+  justify-content: space-between;
+  gap: 0;
+  border-bottom: var(--bi-border);
+}
+.bi-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 56px;
+  color: var(--muted);
+  width: 32%;
+  font-size: 15px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.bi-tabs button[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+.bi-pane {
+  padding: 20px 0 19px;
+}
+.bi-studio .bi-edit h3,
+.bi-studio .bi-edit h3:lang(zh) {
+  line-height: 1.5;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+.bi-lineup,
+.bi-input > span,
+.bi-slider > span {
+  justify-content: space-between;
+}
+.bi-colors {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  padding: 13px 0 10px;
+}
+.bi-colors button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 14px;
+}
+.bi-colors i {
+  display: block;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px #8b887f33;
+  height: clamp(48px, 4.1vw, 66px);
+  width: 100%;
+  margin-bottom: 3px;
+  transition: transform 0.2s;
+}
+.bi-colors button:hover i {
+  transform: translateY(-3px);
+}
+.bi-colors small,
+.bi-input small,
+.bi-origin small,
+.bi-file small,
+.bi-lib-item small {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+}
+.bi-colors small {
+  font-size: clamp(11px, 0.92vw, 13px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.bi-readable {
+  color: var(--muted);
+  font-size: 13px;
+  gap: 5px;
+}
+.bi-studio .bi-readable .lucide {
+  width: 14px;
+  height: 14px;
+}
+.bi-readable[data-warn='true'],
+.bi-warn,
+.bi-modal [role='alert'] {
+  color: var(--bi-accent);
+}
+.bi-studio .bi-edit .bi-pane > h3,
+.bi-dual {
+  margin-top: 16px;
+}
+.bi-options {
+  gap: 7px;
+  margin-top: 9px;
+}
+.bi-options button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  min-width: 0;
+  flex: 1;
+  border: var(--bi-border);
+  color: var(--muted);
+  border-radius: 9px;
+  font-size: 14px;
+  min-height: 40px;
+}
+.bi-options button:hover {
+  border-color: var(--muted);
+}
+.bi-options button[aria-pressed='true'] {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--bi-quiet);
+  font-weight: 550;
+}
+.bi-faces button {
+  flex-direction: column;
+  min-height: 77px;
+  gap: 4px;
+  padding: 7px 0;
+  font-size: 14px;
+}
+.bi-faces button > span {
+  font-size: 26px;
+  font-weight: 550;
+  line-height: 1.18;
+  color: var(--ink);
+}
+.bi-faces button > span > span {
+  font-size: 0.79em;
+  margin-left: 3px;
+  font-weight: 400;
+}
+.bi-dual {
+  align-items: flex-start;
+  gap: 16px;
+}
+.bi-dual > div {
+  flex: 2.3;
+  min-width: 0;
+}
+.bi-dual > div + div {
+  flex: 1;
+}
+.bi-dual .bi-options {
+  gap: 4px;
+}
+.bi-dual button {
+  min-height: 37px;
+}
+.bi-end {
+  border-top: var(--bi-border);
+  padding: 17px 0;
+}
+.bi-end .bi-link {
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.bi-end .bi-link:hover {
+  color: var(--ink);
+}
+.bi-photos {
+  gap: 7px;
+  margin: 12px 0 0;
+}
+.bi-photos img {
+  width: calc(25% - 6px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.bi-photos img[data-used='false'] {
+  opacity: 0.5;
+}
+.bi-pane p,
+.bi-modal p,
+.bi-warn {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 10px 0 14px;
+}
+.bi-pane p:last-child {
+  margin-bottom: 0;
+}
+.bi-input,
+.bi-slider {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+  margin-top: 18px;
+}
+.bi-slider {
+  margin-top: 24px;
+}
+.bi-input small {
+  font-weight: 400;
+}
+.bi-input input,
+.bi-hex {
+  display: block;
+  width: 100%;
+  background: var(--paper);
+  font-size: 16px;
+  border: var(--bi-border);
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-weight: 400;
+  margin-top: 8px;
+}
+.bi-slider input {
+  width: 100%;
+  margin: 10px 0 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.bi-slider b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.bi-origin {
+  margin: 16px 0 0;
+  gap: 14px;
+}
+.bi-origin img {
+  width: 100px;
+  max-height: 114px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.bi-origin small {
+  margin-top: 4px;
+}
+.bi-chip {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 9px;
+  gap: 0;
+  outline: 1px solid #88888821;
+}
+.bi-chip i {
+  flex: 1;
+  height: 54px;
+}
+dialog.bi-modal {
+  width: 476px;
+  background: var(--card);
+  max-width: min(94vw, calc(100vw - 24px));
+}
+.bi-modal > .dialogBody {
+  padding: 26px;
+}
+.bi-studio .bi-modal h2,
+.bi-studio .bi-modal h2:lang(zh) {
+  font: 600 23px/1.24 var(--serif);
+  letter-spacing: 0.015em;
+  margin: 0 34px 21px 0;
+  overflow-wrap: anywhere;
+}
+.bi-modal .round.close {
+  background: var(--card);
+}
+.bi-modal .round.close:hover {
+  background: var(--soft);
+}
+.bi-modal .bi-row:last-child {
+  justify-content: flex-end;
+}
+.bi-modal .bi-hex {
+  margin: 0;
+  min-width: 0;
+}
+.bi-color input[type='color'] {
+  width: 115px;
+  height: 54px;
+  flex: none;
+  border: 0;
+  cursor: pointer;
+}
+.bi-about .bi-chip {
+  margin-bottom: 18px;
+}
+dialog.bi-library {
+  width: 540px;
+}
+.bi-lib-intro p {
+  margin: 0;
+  flex: 1;
+}
+.bi-lib-item {
+  padding: 17px 0;
+  border-top: var(--bi-border);
+  margin-top: 16px;
+}
+.bi-lib-item .bi-chip {
+  width: 110px;
+  flex: none;
+  border-radius: 5px;
+}
+.bi-lib-item .bi-chip i {
+  height: 32px;
+}
+.bi-lib-item strong {
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  margin-right: auto;
+  font-weight: 550;
+}
+.bi-lib-item .bi-row + .bi-row {
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.bi-lib-item :is(small, p) {
+  margin: 0 auto 0 0;
+  font-size: 14px;
+}
+.bi-lib-item .bi-line,
+.bi-lib-item .bi-dark {
+  min-height: 38px;
+  font-size: 14px;
+  padding: 8px 13px;
+}
+.bi-empty {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  max-width: 315px;
+  margin: 38px auto 16px;
+}
+.bi-studio .bi-empty .lucide {
+  width: 36px;
+  height: 36px;
+  color: var(--muted);
+}
+.bi-file {
+  gap: 16px;
+  margin: 0 0 20px;
+}
+.bi-mini {
+  background: var(--soft);
+  width: 125px;
+  height: 89px;
+  border-radius: 8px;
+  flex: none;
+}
+.bi-file strong {
+  overflow-wrap: anywhere;
+}
+.bi-file small {
+  margin-top: 5px;
+  font-size: 14px;
+}
+.bi-files {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.bi-files button {
+  padding: 9px;
+}
+.bi-out-head {
+  margin: 0 34px 20px 0;
+  justify-content: space-between;
+}
+.bi-studio .bi-modal .bi-out-head h2,
+.bi-studio .bi-modal .bi-out-head h2:lang(zh) {
+  margin: 0;
+}
+dialog.bi-guide,
+dialog.bi-preview {
+  width: 1110px;
+}
+.bi-guide iframe {
+  display: block;
+  border: none;
+  width: 100%;
+  height: calc(89dvh - 116px);
+  background: white;
+}
+.bi-enlarged {
+  height: calc(87dvh - 117px);
+  background: var(--soft);
+  border-radius: 8px;
+}
+.bi-modal .bi-status {
+  margin-bottom: 0;
+}
+@media (max-width: 1060px) {
+  .bi-grid {
+    grid-template-columns: minmax(0, 1fr) 355px;
+    gap: 19px;
+  }
+  main.bi-studio {
+    padding-inline: 3vw;
+  }
+  .bi-stage {
+    min-height: 350px;
+  }
+  .bi-scenes {
+    gap: 10px;
+  }
+  .bi-options button {
+    font-size: 13px;
+  }
+  .bi-colors small {
+    font-size: 11px;
+  }
+  .bi-history {
+    gap: 0;
+    padding-right: 6px;
+  }
+  .bi-identity {
+    gap: 8px;
+  }
+  .bi-name b {
+    font-size: 18px;
+  }
+}
+@media (max-width: 875px) {
+  .bi-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .bi-work,
+  .bi-edit {
+    width: 100%;
+  }
+  .bi-stage {
+    min-height: 0;
+    max-height: 440px;
+  }
+  .bi-thumb {
+    min-height: 70px;
+  }
+  .bi-colors small {
+    font-size: 13px;
+  }
+  .bi-options button {
+    font-size: 14px;
+  }
+  .bi-pane {
+    padding: 16px 0;
+  }
+  .bi-colors i {
+    height: 50px;
+  }
+}
+@media (max-width: 650px) {
+  main.bi-studio {
+    padding: 0 16px calc(36px + var(--pocket-clearance, 0px));
+  }
+  .bi-head {
+    padding: 15px 0 13px;
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+  .bi-studio .bi-head h1,
+  .bi-studio .bi-head h1:lang(zh) {
+    font-size: 24px;
+  }
+  .bi-actions {
+    width: 100%;
+    gap: 7px;
+  }
+  .bi-actions button {
+    padding: 7px 10px;
+    flex: auto;
+    min-height: 38px;
+    gap: 5px;
+    font-size: 14px;
+  }
+  .bi-actions .bi-line:first-child span {
+    padding: 1px 5px;
+    min-width: 18px;
+  }
+  .bi-name {
+    gap: 5px;
+  }
+  .bi-name b {
+    font-size: 17px;
+  }
+  .bi-name span {
+    font-size: 12px;
+    padding: 3px 7px;
+  }
+  .bi-studio .bi-name .lucide {
+    display: none;
+  }
+  .bi-identity {
+    margin-bottom: 8px;
+    gap: 7px;
+    min-height: 36px;
+  }
+  .bi-stage {
+    border-radius: 10px;
+    min-height: 185px;
+  }
+  .bi-byline {
+    padding: 10px 0 13px;
+    font-size: 12px;
+  }
+  .bi-byline button,
+  .bi-gen {
+    font-size: 13px;
+  }
+  .bi-grid {
+    gap: 15px;
+  }
+  .bi-scenes {
+    gap: 9px;
+  }
+  .bi-thumb {
+    min-height: 54px;
+  }
+  .bi-thumb > i {
+    top: 3px;
+    right: 3px;
+    width: 16px;
+    height: 16px;
+  }
+  .bi-studio .bi-thumb .lucide {
+    width: 10px;
+    height: 10px;
+  }
+  .bi-scenes button {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .bi-edit {
+    padding: 0 14px;
+    border-radius: 14px;
+  }
+  .bi-tabs button {
+    height: 45px;
+    font-size: 14px;
+  }
+  .bi-colors {
+    gap: 4px;
+  }
+  .bi-colors small {
+    font-size: 11px;
+  }
+  .bi-colors button {
+    font-size: 13px;
+  }
+  .bi-colors i {
+    height: 44px;
+  }
+  .bi-pane {
+    padding: 14px 0;
+  }
+  .bi-dual {
+    gap: 10px;
+  }
+  .bi-dual .bi-options button {
+    font-size: 13px;
+  }
+  .bi-options {
+    gap: 5px;
+  }
+  .bi-options button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .bi-options .lucide {
+    width: 15px;
+  }
+  .bi-modal > .dialogBody {
+    padding: 21px 16px;
+  }
+  .bi-modal .bi-line,
+  .bi-modal .bi-dark {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .bi-studio .bi-modal h2,
+  .bi-studio .bi-modal h2:lang(zh) {
+    font-size: 21px;
+  }
+  .bi-out-head {
+    margin: 0 37px 16px 0;
+  }
+  .bi-studio .bi-modal .bi-out-head h2,
+  .bi-studio .bi-modal .bi-out-head h2:lang(zh) {
+    font-size: 19px;
+  }
+  .bi-files {
+    gap: 7px;
+  }
+  .bi-files .bi-line {
+    padding-inline: 6px;
+  }
+  .bi-lib-item small {
+    width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .bi-actions .bi-line:first-child span,
+  .bi-actions .bi-line:nth-child(2) svg {
+    display: none;
+  }
+  .bi-colors small {
+    font-size: 10px;
+    letter-spacing: -0.04em;
+  }
+  .bi-studio .bi-name span {
+    max-width: 68px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .bi-byline button {
+    font-size: 12px;
+  }
+  .bi-studio .bi-edit {
+    padding-inline: 11px;
+  }
+  .bi-studio .bi-edit h3 {
+    font-size: 14px;
+  }
+  .bi-history button {
+    width: 29px;
+  }
+  .bi-studio .bi-dual button {
+    font-size: 12px;
+  }
+}
+
+.bi-samples {
+  border-top: var(--bi-border);
+  margin-top: 18px;
+  padding: 17px 0 5px;
+}
+.bi-samples > div + div {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 12px;
+}
+.bi-samples .bi-chip {
+  border-radius: 3px;
+  margin: 4px 0 7px;
+}
+.bi-samples .bi-chip i {
+  height: 10px;
+}
+.bi-samples img {
+  width: 100%;
+  aspect-ratio: 1.2;
+  object-fit: cover;
+  border-radius: 8px 8px 3px 3px;
+}
+.bi-samples button {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.bi-samples .bi-link {
+  color: var(--bi-accent);
+}
+.bi-samples button:hover {
+  color: var(--bi-accent);
+}
+@media (max-width: 480px) {
+  .bi-samples > div + div {
+    gap: 6px;
+  }
+  .bi-samples button {
+    font-size: 13px;
+  }
+}

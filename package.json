@@ -1,0 +1,42 @@
+{
+  "name": "tastedna",
+  "version": "3.9.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run build:static && node scripts/pulse-build.mjs",
+    "build:static": "next build --webpack",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "reference": "node --import tsx scripts/reference.ts",
+    "icons": "node --import tsx scripts/icons.ts",
+    "audit:gallery": "node --import tsx scripts/audit-gallery.ts",
+    "evaluate:v3": "node --import tsx scripts/evaluate-v3.ts",
+    "evaluate:feedback": "node --import tsx scripts/evaluate-feedback.ts",
+    "evaluate:horizon": "node --import tsx scripts/evaluate-horizon.ts",
+    "evaluate:retrieval": "node --import tsx scripts/evaluate-retrieval.ts",
+    "evaluate:advisor": "node --import tsx scripts/evaluate-advisor.ts",
+    "evaluate": "node --import tsx scripts/evaluate.ts",
+    "evaluate:cohort": "node --import tsx scripts/evaluate-cohort.ts",
+    "bench:recommend": "node --import tsx scripts/bench-recommend.ts",
+    "offline": "node scripts/offline.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.5",
+    "@fontsource/cormorant-garamond": "^5.2.5",
+    "lucide-react": "^0.544.0",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "esbuild": "0.28.2",
+    "prettier": "^3.6.2",
+    "sharp": "0.35.6",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}

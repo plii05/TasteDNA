@@ -1,0 +1,282 @@
+.persona {
+  --ink-print: color-mix(in srgb, var(--taste-accent, var(--ink)) 76%, var(--ink));
+  --wash: color-mix(in srgb, var(--ink-print) 7%, var(--paper));
+  border-top: 1px solid var(--line);
+  margin-top: clamp(2.75rem, 5vw, 4rem);
+  padding-top: clamp(2.25rem, 4.4vw, 3.5rem);
+}
+
+.persona .persona-heading p,
+.persona .persona-trait p,
+.persona .persona-diagram p {
+  color: var(--muted);
+  margin: 0.5rem 0 0;
+  line-height: 1.6;
+}
+.persona-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'disc choices' 'disc detail';
+  grid-template-rows: auto auto;
+  gap: 1.375rem clamp(1.75rem, 5vw, 5rem);
+  margin-top: 1.75rem;
+}
+.persona-choices {
+  grid-area: choices;
+  align-self: end;
+}
+.persona-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.persona-buttons button {
+  border: 1px solid var(--line);
+  border-radius: 3rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.9375rem;
+}
+.persona-buttons button[aria-pressed='true'],
+.persona-radar button[aria-pressed='true'] span {
+  color: var(--paper);
+  background: var(--ink-print);
+  border-color: var(--ink-print);
+}
+.persona-buttons button:hover,
+.persona-radar button:hover span {
+  border-color: var(--ink-print);
+}
+.persona .persona-scene {
+  font: 550 clamp(1.45rem, 2.4vw, 2.125rem)/1.21 var(--serif);
+  color: var(--ink);
+  text-wrap: balance;
+  margin: 1.25rem 0 0;
+}
+.persona .persona-scene:lang(zh) {
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.persona-diagram {
+  grid-area: disc;
+  border-radius: 0.875rem;
+  background: var(--wash);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 1.25rem 0.25rem;
+}
+.persona-radar {
+  position: relative;
+  width: min(100%, 26.5rem);
+  aspect-ratio: 1;
+}
+.persona-radar svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ink-print);
+}
+.persona-ring {
+  stroke: color-mix(in srgb, var(--ink-print) 26%, transparent);
+  stroke-width: 0.9;
+}
+.persona-current {
+  stroke-width: 1.25;
+}
+.persona-profile {
+  stroke-width: 2;
+  fill: color-mix(in srgb, var(--ink-print) 18%, transparent);
+}
+.persona-template {
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+  fill: color-mix(in srgb, var(--red) 8%, transparent);
+}
+.persona-dot {
+  fill: var(--ink-print);
+  stroke: var(--wash);
+  stroke-width: 0.8;
+}
+.persona-reference {
+  stroke: var(--red);
+  stroke-width: 2;
+}
+.persona-radar button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.persona-radar button span {
+  border: 1px solid transparent;
+  padding: 0.25rem 0.5rem;
+  border-radius: 2rem;
+  line-height: 1.4;
+}
+.persona-radar button:nth-of-type(1) {
+  left: 50%;
+  top: 7%;
+}
+.persona-radar button:nth-of-type(2) {
+  left: 79%;
+  top: 20%;
+}
+.persona-radar button:nth-of-type(3) {
+  left: 88%;
+  top: 50%;
+}
+.persona-radar button:nth-of-type(4) {
+  left: 79%;
+  top: 80%;
+}
+.persona-radar button:nth-of-type(5) {
+  left: 50%;
+  top: 93%;
+}
+.persona-radar button:nth-of-type(6) {
+  left: 21%;
+  top: 80%;
+}
+.persona-radar button:nth-of-type(7) {
+  left: 13%;
+  top: 50%;
+}
+.persona-radar button:nth-of-type(8) {
+  left: 21%;
+  top: 20%;
+}
+.persona-key,
+.persona-key > span,
+.persona-actions,
+.persona-line,
+.persona-examples button > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+.persona-key {
+  margin-top: 0.875rem;
+  font-size: 0.9375rem;
+}
+.persona-key > span {
+  gap: 0.45rem;
+}
+.persona-key > span::before {
+  content: '';
+  width: 1.25rem;
+  border-top: 3px solid var(--ink-print);
+}
+.persona-key > span + span::before {
+  border-top: 3px dashed var(--red);
+}
+.persona-diagram .persona-key {
+  justify-content: center;
+}
+.persona .persona-diagram p {
+  font-size: 0.875rem;
+  text-align: center;
+  padding-inline: 0.75rem;
+}
+.persona-trait {
+  grid-area: detail;
+  align-self: start;
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+.persona-line {
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.persona-line h3 {
+  color: var(--ink);
+}
+.persona-key b,
+.persona-examples b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.persona-examples {
+  margin-block: 1rem 1.375rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+.persona-examples button {
+  min-width: 0;
+  text-align: left;
+}
+.persona-examples button:hover {
+  color: var(--ink-print);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.persona-examples img {
+  width: 100%;
+  height: clamp(7rem, 10vw, 10rem);
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+.persona-examples button > span {
+  margin-top: 0.45rem;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+}
+.persona-examples button span span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.persona-actions {
+  margin-top: 1.25rem;
+}
+@media (max-width: 55rem) {
+  .persona-compare {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'choices' 'disc' 'detail';
+    gap: 1.25rem;
+  }
+  .persona-diagram {
+    padding-block: 0.625rem 1.25rem;
+  }
+  .persona-diagram .persona-key {
+    margin-top: 0.4rem;
+  }
+  .persona-trait {
+    padding-top: 0;
+    border: 0;
+  }
+  .persona-buttons button {
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+  }
+  .persona-actions {
+    gap: 0.5rem 0.875rem;
+  }
+  .persona-actions button.primary {
+    padding-inline: 1rem;
+  }
+  .persona-examples img {
+    height: clamp(6rem, 28vw, 12rem);
+  }
+}
+@media (max-width: 25rem) {
+  .persona-buttons {
+    gap: 0.35rem;
+  }
+  .persona-buttons button {
+    padding-inline: 0.625rem;
+  }
+  .persona-radar button span {
+    padding-inline: 0.35rem;
+  }
+}

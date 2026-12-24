@@ -1,0 +1,398 @@
+.vw-main {
+  padding-block: clamp(20px, 3vw, 46px) 66px;
+  font-variant-numeric: tabular-nums;
+}
+.vw-top {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  margin-bottom: clamp(18px, 2.2vw, 34px);
+}
+.vw-main .vw-top h1 {
+  font-size: clamp(2.4rem, 4.2vw, 4.8rem);
+  letter-spacing: -0.038em;
+}
+.vw-top > .textBtn {
+  margin-left: auto;
+}
+.vw-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.82fr) minmax(330px, 1fr);
+  gap: clamp(28px, 4vw, 68px);
+  align-items: center;
+}
+.vw-stage {
+  position: relative;
+  height: clamp(380px, 37vw, 640px);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: background-color 0.32s;
+  touch-action: pan-y pinch-zoom;
+}
+.vw-open {
+  width: 100%;
+  height: 100%;
+  padding: clamp(14px, 2.3vw, 36px);
+  cursor: zoom-in;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.vw-open:focus-visible {
+  outline-offset: -4px;
+}
+.vw-open img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px #25150221);
+  user-select: none;
+}
+.vw-stage .round {
+  position: absolute;
+  inset-block-start: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  box-shadow: 0 1px 8px #0001;
+  width: 44px;
+  height: 44px;
+}
+.vw-stage .round:last-child {
+  left: auto;
+  right: 12px;
+}
+.vw-stage .round:disabled {
+  opacity: 0.28;
+}
+.vw-strip {
+  display: grid;
+  margin-top: 18px;
+  gap: clamp(7px, 0.8vw, 15px);
+}
+.vw-strip button {
+  display: grid;
+  overflow: hidden;
+  border-radius: 6px;
+  opacity: 0.75;
+}
+.vw-strip button[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  opacity: 1;
+}
+.vw-strip button:hover {
+  opacity: 1;
+}
+.vw-strip button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+.vw-strip img {
+  height: clamp(62px, 6.4vw, 110px);
+  width: 100%;
+  object-fit: cover;
+  min-width: 0;
+}
+.vw-strip span {
+  display: flex;
+  height: 8px;
+}
+.vw-strip i {
+  flex: 1;
+}
+.vw-text {
+  overflow-wrap: anywhere;
+}
+.vw-meta {
+  color: var(--muted);
+  font-size: 0.93rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vw-meta i {
+  width: 30px;
+  height: 2px;
+  background: var(--red);
+}
+.vw-meta span {
+  margin-left: auto;
+}
+.vw-text h2 {
+  font-size: clamp(2rem, 3.2vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 13px 0 7px;
+  text-wrap: balance;
+}
+.vw-text h2:lang(zh) {
+  font-size: clamp(1.7rem, 2.4vw, 2.7rem);
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+.vw-credit,
+.vw-right > small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.vw-text p {
+  line-height: 1.78;
+  margin-top: 18px;
+  min-height: 3.56em;
+}
+.vw-right .palette {
+  margin: 18px 0 24px;
+}
+.vw-right .palette span {
+  height: 36px;
+}
+.vw-stops {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.vw-stop {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  width: 100%;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.vw-stop img {
+  width: 66px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.vw-stop span {
+  flex: 1;
+  min-width: 0;
+}
+.vw-stop small {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.vw-stop strong {
+  font-weight: 500;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vw-stop svg {
+  width: 17px;
+  color: var(--muted);
+  margin-right: 6px;
+}
+.vw-stop:hover strong,
+.vw-stop:hover svg,
+.vw-flip:hover {
+  color: var(--red);
+}
+.vw-flip {
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+}
+.vw-flip svg {
+  width: 16px;
+  transform: rotate(90deg);
+}
+.vw-right .actions {
+  margin-top: 24px;
+  gap: 10px;
+}
+.vw-right .actions button {
+  flex: 1;
+  padding-inline: 10px;
+  min-height: 46px;
+}
+.vw-dialog {
+  width: min(810px, 94vw);
+}
+.vw-dialog .dialogBody {
+  padding: 28px;
+}
+.vw-dialog h2 {
+  font-size: 2rem;
+  margin-right: 40px;
+}
+.vw-find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-block: 12px;
+}
+.vw-find input {
+  width: 100%;
+  padding-block: 10px;
+  min-width: 0;
+}
+.vw-filters,
+.vw-pages {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vw-filters {
+  overflow-x: auto;
+  padding: 4px 3px 12px;
+  scrollbar-width: thin;
+}
+.vw-filters button {
+  border-radius: 24px;
+  white-space: nowrap;
+  padding: 7px 10px;
+  font-size: 0.9rem;
+}
+.vw-filters button:hover {
+  background: var(--soft);
+}
+.vw-filters button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.vw-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.vw-tiles img {
+  width: 100%;
+  height: clamp(76px, 14svh, 140px);
+  object-fit: cover;
+  border-radius: 5px;
+}
+.vw-tiles span {
+  font-size: 0.875rem;
+  text-align: left;
+  margin-top: 4px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vw-tiles button:hover {
+  color: var(--red);
+}
+.vw-pages {
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 0.875rem;
+}
+@media (max-width: 900px) {
+  .vw-spread {
+    grid-template-columns: minmax(0, 1fr) 308px;
+    gap: 24px;
+  }
+  .vw-stage {
+    height: 420px;
+  }
+  .vw-top {
+    gap: 12px;
+  }
+  .vw-right .actions button {
+    font-size: 0.875rem;
+    padding-inline: 8px;
+    gap: 6px;
+  }
+}
+@media (max-width: 740px) {
+  .vw-top {
+    flex-wrap: wrap;
+  }
+  .vw-mode {
+    order: 3;
+    width: 100%;
+  }
+  .vw-mode button {
+    flex: 1;
+  }
+  .vw-mode button {
+    padding-inline: 12px;
+  }
+  .vw-spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .vw-stage {
+    height: clamp(235px, 71vw, 415px);
+  }
+  .vw-stage .round {
+    left: 5px;
+    width: 36px;
+    height: 36px;
+  }
+  .vw-stage .round:last-child {
+    right: 5px;
+  }
+  .vw-strip {
+    margin-top: 13px;
+    gap: 9px;
+  }
+  .vw-strip img {
+    height: clamp(46px, 13vw, 78px);
+  }
+  .vw-strip span {
+    height: 5px;
+  }
+  .vw-text p {
+    min-height: 0;
+    margin-top: 12px;
+  }
+  .vw-dialog .dialogBody {
+    padding: 20px 16px;
+  }
+  .vw-dialog h2 {
+    font-size: 1.6rem;
+  }
+  .vw-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .vw-tiles img {
+    height: clamp(60px, 11svh, 90px);
+  }
+  .vw-pages {
+    gap: 4px;
+    font-size: 0.8rem;
+  }
+  .vw-pages .textBtn {
+    font-size: 0.82rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vw-open img {
+    animation: vw-in 0.28s ease-out;
+  }
+  .vw-strip button {
+    transition:
+      transform 0.22s,
+      opacity 0.22s;
+  }
+  .vw-strip button:hover {
+    transform: translateY(-3px);
+  }
+  @keyframes vw-in {
+    from {
+      opacity: 0.4;
+      transform: translateX(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vw-main button,
+  .vw-stage {
+    transition: none;
+  }
+}

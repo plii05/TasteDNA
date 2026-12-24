@@ -1,0 +1,470 @@
+.xh-page {
+  --xh-gutter: clamp(18px, 2.6vw, 46px);
+  padding-block: clamp(24px, 3.3vw, 54px) 78px;
+}
+.xh-page,
+.xh-modal {
+  overflow-wrap: anywhere;
+}
+.xh-heading,
+.xh-tools,
+.xh-intro,
+.xh-foot,
+.xh-caption,
+.xh-label,
+.xh-cta,
+.xh-modes,
+.xh-remix,
+.xh-total,
+.xh-sources,
+.xh-summary,
+.xh-prompts,
+.xh-summary button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.xh-heading,
+.xh-tools,
+.xh-intro,
+.xh-foot,
+.xh-caption,
+.xh-label {
+  justify-content: space-between;
+}
+.xh-heading {
+  padding-bottom: clamp(20px, 2.1vw, 38px);
+}
+.xh-heading h1 {
+  font-size: clamp(44px, 4.5vw, 76px);
+}
+.xh-heading h1:lang(en) {
+  font-size: clamp(48px, 5.5vw, 86px);
+}
+.xh-tools {
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  row-gap: 10px;
+}
+.xh-modes {
+  padding: 4px;
+  background: var(--soft);
+  border-radius: 28px;
+  gap: 0;
+}
+.xh-total {
+  gap: 5px;
+}
+.xh-total span {
+  font-size: 15px;
+  margin-right: 6px;
+  color: var(--muted);
+}
+.xh-total button,
+.xh-modes button {
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 40px;
+  border-radius: 24px;
+}
+.xh-total button {
+  min-width: 40px;
+}
+.xh-modes button {
+  padding: 7px clamp(12px, 1.4vw, 24px);
+}
+.xh-total button:hover:not(:disabled),
+.xh-prompts button:hover {
+  background: var(--soft);
+}
+.xh-modes button:hover {
+  color: var(--red);
+}
+.xh-tools button[aria-pressed='true'],
+.xh-tools button[aria-pressed='true']:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.xh-sources {
+  gap: 20px;
+}
+.xh-sources .textBtn,
+.xh-remix .textBtn {
+  font-size: 15px;
+}
+.xh-intro {
+  padding: clamp(22px, 2.4vw, 40px) 0 7px;
+  align-items: flex-start;
+}
+.xh-intro h2 {
+  font-size: clamp(36px, 3.4vw, 56px);
+}
+.xh-intro h2:lang(zh) {
+  font-size: clamp(26px, 2.4vw, 42px);
+}
+.xh-page p,
+.xh-modal p {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 7px;
+}
+.xh-remix {
+  gap: 18px;
+}
+.xh-summary {
+  font-size: 14px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  gap: 8px 16px;
+}
+.xh-summary button {
+  font-size: 14px;
+  min-height: 32px;
+  text-align: left;
+  gap: 6px;
+  flex-wrap: nowrap;
+  color: var(--ink);
+}
+.xh-summary button svg {
+  width: 16px;
+}
+.xh-summary button:hover {
+  color: var(--red);
+}
+.xh-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--xh-gutter);
+}
+.xh-chapters[data-size='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.xh-chapters[data-size='1'] {
+  grid-template-columns: minmax(0, 520px);
+}
+.xh-scene {
+  min-width: 0;
+}
+.xh-cover,
+.xh-strip button {
+  position: relative;
+}
+.xh-open,
+.xh-strip button {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.25;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--soft);
+}
+.xh-open img,
+.xh-strip img,
+.xh-trial img,
+.xh-alts img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xh-open img {
+    transition: transform 0.36s;
+  }
+  .xh-open:hover img {
+    transform: scale(1.025);
+  }
+}
+.xh-lock {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 6px #14141418;
+}
+.xh-lock[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.xh-lock:hover {
+  background: var(--red);
+  color: white;
+}
+.xh-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(6px, 0.66vw, 10px);
+  margin-top: 12px;
+}
+.xh-strip button {
+  aspect-ratio: 1.08;
+}
+.xh-strip svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+  background: #151515bc;
+  color: white;
+  border-bottom-left-radius: 5px;
+  padding: 3px;
+}
+.xh-strip button[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.xh-strip button:hover {
+  outline: 2px solid var(--red);
+  outline-offset: 1px;
+}
+.xh-caption {
+  flex-wrap: nowrap;
+  padding: 6px 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.xh-caption > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.xh-caption .textBtn {
+  color: var(--ink);
+  gap: 6px;
+}
+.xh-caption svg {
+  width: 16px;
+}
+.xh-label {
+  align-items: baseline;
+  gap: 3px 8px;
+}
+.xh-label h3 {
+  font: 500 clamp(25px, 2.25vw, 40px)/1.2 var(--serif);
+}
+.xh-label h3:lang(zh) {
+  font-size: clamp(21px, 1.6vw, 29px);
+}
+.xh-label span {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.xh-gauge {
+  height: 4px;
+  background: var(--line);
+  margin: 13px 0;
+}
+.xh-gauge i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+}
+.xh-empty {
+  padding-block: 60px;
+}
+.xh-foot {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+  gap: 18px;
+}
+.xh-foot p {
+  max-width: 48em;
+  flex: 1 1 360px;
+  font-size: 14px;
+  margin: 0;
+}
+dialog.xh-modal {
+  width: min(92vw, 630px);
+}
+.xh-modal .dialogBody {
+  padding: clamp(18px, 3vw, 36px);
+}
+.xh-modal h2 {
+  font-size: 30px;
+  margin-right: 26px;
+}
+.xh-modal form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.xh-modal input {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.xh-prompts {
+  gap: 8px;
+}
+.xh-prompts button {
+  font-size: 14px;
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+.xh-modal .xh-hint,
+.xh-modal p[role='status'] {
+  font-size: 14px;
+  margin: 0;
+}
+.xh-trial,
+.xh-alts .dialogBody > div {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.xh-trial img,
+.xh-alts img {
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 5px;
+}
+.xh-alts .dialogBody > div {
+  margin-top: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.xh-alts button:not(.close) {
+  text-align: left;
+  font-size: 15px;
+}
+.xh-alts button:hover img {
+  outline: 2px solid var(--red);
+}
+.xh-alts button span {
+  display: block;
+  margin-top: 5px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.xh-alts small {
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 980px) {
+  .xh-modes button {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .xh-tools {
+    justify-content: flex-start;
+    column-gap: 24px;
+  }
+  .xh-sources {
+    margin-left: auto;
+  }
+  .xh-chapters {
+    gap: 18px;
+  }
+  .xh-open {
+    aspect-ratio: 0.95;
+  }
+  .xh-strip button {
+    aspect-ratio: 0.82;
+  }
+}
+@media (max-width: 730px) {
+  .xh-chapters,
+  .xh-chapters[data-size='2'],
+  .xh-chapters[data-size='1'] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .xh-heading h1:lang(zh) {
+    font-size: 40px;
+  }
+  .xh-heading .xh-cta {
+    display: none;
+  }
+  .xh-modes {
+    width: 100%;
+  }
+  .xh-modes button {
+    flex: 1;
+    padding-inline: 5px;
+    line-height: 1.24;
+    min-height: 44px;
+  }
+  .xh-page .xh-tools {
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .xh-sources {
+    gap: 14px;
+    margin-left: 0;
+  }
+  .xh-total {
+    gap: 2px;
+  }
+  .xh-total span {
+    display: none;
+  }
+  .xh-total button {
+    min-width: 35px;
+  }
+  .xh-sources .textBtn,
+  .xh-remix .textBtn {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .xh-sources svg {
+    width: 17px;
+  }
+  .xh-intro {
+    gap: 8px;
+    align-items: center;
+  }
+  .xh-intro p {
+    font-size: 14px;
+  }
+  .xh-remix .outline {
+    min-height: 42px;
+    font-size: 14px;
+    padding: 8px 15px;
+  }
+  .xh-remix {
+    gap: 14px;
+  }
+  .xh-open {
+    aspect-ratio: 1.35;
+  }
+  .xh-strip button {
+    aspect-ratio: 1;
+  }
+  .xh-label h3:lang(zh) {
+    font-size: 23px;
+  }
+  .xh-label h3 {
+    font-size: 28px;
+  }
+  .xh-summary {
+    gap: 3px 12px;
+  }
+  .xh-cta .primary,
+  .xh-cta .outline {
+    padding: 10px 14px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .xh-alts .dialogBody > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

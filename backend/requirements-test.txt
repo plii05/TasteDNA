@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==9.2.0
+httpx2==2.18.1
+pgserver==0.1.4
+fakeredis==2.41.0
+moto[s3]==5.2.7

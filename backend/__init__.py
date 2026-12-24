@@ -1,0 +1,1 @@
+"""TasteDNA self-hosted service."""

@@ -1,0 +1,610 @@
+.sk {
+  --sk-space: clamp(24px, 3vw, 52px);
+}
+.sk-toolbar,
+.sk-toolbar > div,
+.sk-toolbar span,
+.sk-actions label,
+.sk-under,
+.sk-switch,
+.sk-switch button,
+.sk-buttons,
+.sk-words,
+.sk-chips,
+.sk-row,
+.sk-heading,
+.sk-controls,
+.sk-clues summary,
+.sk-compare,
+.sk-task,
+.sk-task > div,
+.sk-note {
+  display: flex;
+  align-items: center;
+}
+.sk-toolbar,
+.sk-under,
+.sk-row,
+.sk-heading,
+.sk-task {
+  justify-content: space-between;
+}
+.sk-toolbar,
+.sk-toolbar > div,
+.sk-heading,
+.sk-buttons,
+.sk-controls,
+.sk-task {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.sk-toolbar {
+  padding: 26px 0 28px;
+}
+.sk .sk-toolbar h1,
+.sk .sk-toolbar h1:lang(zh) {
+  font: 500 clamp(26px, 2.35vw, 39px)/1.23 var(--serif);
+  letter-spacing: -0.025em;
+}
+.sk .sk-toolbar h1:lang(en) {
+  font-size: clamp(32px, 3vw, 46px);
+}
+.sk-toolbar span,
+.sk-note,
+.sk-under > span,
+.sk-compare,
+.sk-controls button span,
+.sk-export p,
+.sk .sk-small,
+.sk-clues > p {
+  color: var(--muted);
+  font-size: 14px;
+  gap: 7px;
+}
+.sk-toolbar span svg,
+.sk-note svg,
+.sk-clues summary svg:first-child {
+  color: var(--red);
+}
+.sk-toolbar svg,
+.sk-switch svg,
+.sk-note svg,
+.sk-controls svg,
+.sk .textBtn svg,
+.sk-export .textBtn svg {
+  width: 17px;
+  height: 17px;
+}
+.sk .textBtn,
+.sk-export .textBtn {
+  font-size: 15px;
+  min-height: 40px;
+}
+.sk-actions label {
+  position: relative;
+  max-width: min(240px, 42vw);
+}
+.sk-actions label svg {
+  position: absolute;
+  left: 13px;
+  pointer-events: none;
+}
+.sk-actions label svg:last-child {
+  right: 13px;
+  left: auto;
+}
+.sk-actions select {
+  appearance: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  font-size: 14px;
+  min-height: 42px;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  padding: 8px 39px;
+}
+.sk-spread {
+  display: grid;
+  grid-template-columns: 1.24fr 1fr;
+  gap: clamp(28px, 5vw, 90px);
+  align-items: center;
+}
+.sk-cover > canvas,
+.sk-placeholder {
+  width: 100%;
+  aspect-ratio: 1.5;
+  display: block;
+  background: var(--soft);
+}
+.sk-cover > canvas[hidden] {
+  display: none;
+}
+.sk-placeholder {
+  display: flex;
+}
+.sk-placeholder span {
+  flex: 1;
+}
+.sk-under {
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.sk-switch {
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 40px;
+  max-width: 100%;
+}
+.sk-switch button {
+  gap: 6px;
+  padding: 6px 14px;
+  min-height: 34px;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+  border-radius: 30px;
+}
+.sk-switch button:hover {
+  color: var(--ink);
+}
+.sk-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.sk-switch i,
+.sk-compare i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid #83838365;
+  flex: none;
+}
+.sk-copy {
+  padding-bottom: clamp(0px, 2vw, 36px);
+}
+.sk-en {
+  font: italic 500 clamp(25px, 2.5vw, 40px)/1.15 var(--serif);
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+.sk-copy h2,
+.sk-copy h2:lang(zh) {
+  font-size: clamp(54px, 5.7vw, 94px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.sk-copy h2:lang(en) {
+  font-size: clamp(52px, 6.3vw, 103px);
+  line-height: 0.98;
+}
+.sk-copy > p {
+  font-size: clamp(16px, 1.36vw, 21px);
+  margin-block: 18px 16px;
+  line-height: 1.65;
+}
+.sk-words {
+  gap: 7px 18px;
+  flex-wrap: wrap;
+}
+.sk-words span {
+  font-size: 15px;
+  white-space: nowrap;
+}
+.sk-words span:before {
+  content: '#';
+  color: var(--red);
+  margin-right: 0.22em;
+}
+.sk-chips {
+  align-items: stretch;
+  margin-block: clamp(24px, 2.3vw, 40px);
+  gap: 4px;
+}
+.sk-chips > div {
+  flex: 1;
+}
+.sk-chips i {
+  display: block;
+  height: clamp(34px, 3.5vw, 57px);
+  box-shadow: inset 0 0 0 1px #8383834a;
+}
+.sk-chips b,
+.sk-chips span {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.23;
+  margin-top: 10px;
+}
+.sk-chips span {
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.sk-buttons {
+  gap: 12px;
+}
+.sk-clues {
+  margin-top: var(--sk-space);
+  border-block: 1px solid var(--line);
+}
+.sk-clues summary {
+  list-style: none;
+  cursor: pointer;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 500;
+  padding-block: 20px;
+}
+.sk-clues summary::-webkit-details-marker {
+  display: none;
+}
+.sk-clues summary svg:last-child {
+  margin-left: auto;
+}
+.sk-clues[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.sk-clues > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sk-space);
+  padding-block: 8px;
+}
+.sk-clues h3 {
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+.sk-clues span {
+  margin-left: 14px;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.sk-clues article p,
+.sk-picks > p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.sk-clues > p {
+  margin: 12px 0 24px;
+}
+.sk-picks {
+  padding-block: var(--sk-space);
+}
+.sk-heading h2,
+.sk-export h2 {
+  font-size: clamp(36px, 3vw, 52px);
+  line-height: 1.2;
+}
+.sk-heading h2:lang(zh),
+.sk-export h2:lang(zh) {
+  font-size: clamp(27px, 2.4vw, 40px);
+}
+.sk-picks > p {
+  margin: 14px 0 24px;
+}
+.sk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(15px, 1.7vw, 26px);
+}
+.sk-view {
+  display: block;
+  width: 100%;
+  background: var(--soft);
+  overflow: hidden;
+}
+.sk-view img {
+  aspect-ratio: 1.12;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sk-view:hover img {
+    transform: scale(1.04);
+  }
+}
+.sk-row {
+  gap: 5px;
+  margin-top: 9px;
+}
+.sk-row h3 {
+  font-size: 17px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.sk-row button {
+  flex: none;
+}
+.sk-row button[aria-pressed='true'] {
+  color: var(--red);
+}
+.sk-compare {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.sk-compare b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.sk-grid .textBtn {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.sk-task {
+  border-block: 1px solid var(--line);
+  padding: 25px 0;
+  gap: 14px 28px;
+}
+.sk-task > div {
+  gap: 12px;
+}
+.sk-task > div svg {
+  color: var(--red);
+}
+.sk-task h2,
+.sk-task h2:lang(zh) {
+  font-size: clamp(22px, 2vw, 33px);
+  letter-spacing: 0;
+}
+.sk-task p {
+  flex: 1 1 280px;
+  line-height: 1.8;
+}
+.sk-note {
+  padding-top: 24px;
+  align-items: flex-start;
+  gap: 10px;
+}
+.sk-note svg {
+  margin-top: 2px;
+}
+.sk-modal {
+  width: min(940px, 94vw);
+}
+.sk-modal .dialogBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.sk-paper {
+  background: var(--soft);
+  padding: 34px;
+  display: grid;
+  place-items: center;
+}
+.sk-preview {
+  width: 100%;
+  aspect-ratio: 0.75;
+  display: grid;
+  place-items: center;
+}
+.sk-paper img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.75;
+  box-shadow: 1px 7px 24px #15151021;
+}
+.sk-export {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  padding: 54px 7% 38px;
+}
+.sk-export p {
+  line-height: 1.65;
+}
+.sk-export .sk-switch {
+  width: 100%;
+}
+.sk-export .sk-switch button {
+  flex: 1;
+  min-height: 40px;
+}
+.sk-export .sk-buttons {
+  margin-top: 7px;
+}
+.sk-buttons a {
+  text-decoration: none;
+  display: flex;
+}
+.sk-manual {
+  width: 100%;
+  font-size: 14px;
+}
+.sk-manual textarea {
+  display: block;
+  width: 100%;
+  min-height: 105px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid var(--line);
+}
+@media (max-width: 985px) {
+  .sk-spread {
+    grid-template-columns: 1.04fr 1fr;
+    gap: 26px;
+  }
+  .sk-toolbar,
+  .sk-toolbar > div {
+    gap: 10px;
+  }
+  .sk-words {
+    gap: 7px 11px;
+  }
+  .sk-chips {
+    margin-block: 19px;
+  }
+  .sk-copy {
+    padding: 0;
+  }
+  .sk-copy h2:lang(zh) {
+    font-size: clamp(40px, 5.8vw, 60px);
+  }
+  .sk-copy > p {
+    margin: 14px 0;
+  }
+  .sk-under > span {
+    font-size: 13px;
+  }
+  .sk-buttons > * {
+    padding-inline: 15px;
+  }
+  .sk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sk-switch button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .sk-toolbar,
+  .sk-toolbar > div,
+  .sk-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .sk-toolbar {
+    padding-block: 19px;
+  }
+  .sk-toolbar span {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .sk-toolbar h1:lang(zh) {
+    font-size: 23px;
+  }
+  .sk-actions label {
+    max-width: 55%;
+    flex: 1;
+  }
+  .sk-actions select {
+    width: 100%;
+    padding-inline: 34px;
+  }
+  .sk-spread {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .sk-copy h2:lang(zh) {
+    font-size: clamp(43px, 10vw, 62px);
+  }
+  .sk-copy h2:lang(en) {
+    font-size: clamp(48px, 11vw, 77px);
+  }
+  .sk-cover canvas {
+    max-height: 55vh;
+    object-fit: contain;
+  }
+  .sk-en {
+    font-size: 26px;
+  }
+  .sk-words span {
+    font-size: 14px;
+  }
+  .sk-under {
+    margin-top: 9px;
+  }
+  .sk-buttons {
+    gap: 8px;
+  }
+  .sk-copy .sk-buttons button {
+    flex: auto;
+    min-height: 46px;
+  }
+  .sk-chips b,
+  .sk-chips span {
+    font-size: 13px;
+  }
+  .sk-clues > div {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .sk-controls {
+    gap: 10px;
+  }
+  .sk-row h3 {
+    font-size: 16px;
+  }
+  .sk-clues summary {
+    font-size: 16px;
+  }
+  .sk-task {
+    gap: 12px;
+  }
+  .sk-task .textBtn {
+    min-height: 31px;
+  }
+  .sk-modal {
+    width: min(440px, 94vw);
+  }
+  .sk-modal .dialogBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sk-export {
+    padding: 20px 6%;
+    gap: 12px;
+  }
+  .sk-export h2,
+  .sk-export h2:lang(zh) {
+    font-size: 25px;
+  }
+  .sk-paper {
+    padding: 20px 16px 16px;
+  }
+  .sk-preview {
+    width: min(30vh, 78%);
+  }
+  .sk-export .sk-buttons {
+    margin: 2px 0;
+  }
+  .sk-export .sk-buttons > * {
+    font-size: 14px;
+  }
+  .sk-export .sk-buttons .primary {
+    min-height: 42px;
+  }
+  .sk-export .sk-switch button {
+    min-height: 34px;
+  }
+}
+@media (max-width: 390px) {
+  .sk .sk-toolbar h1:lang(zh) {
+    font-size: 21px;
+  }
+  .sk-toolbar span svg,
+  .sk-under svg,
+  .sk-controls .textBtn svg {
+    display: none;
+  }
+  .sk-controls {
+    gap: 6px;
+  }
+  .sk-controls .textBtn {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .sk-words {
+    column-gap: 9px;
+  }
+  .sk-chips b {
+    font-size: 13px;
+  }
+  .sk-copy .sk-buttons button {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+  .sk .sk-actions button,
+  .sk-actions select {
+    font-size: 14px;
+  }
+}

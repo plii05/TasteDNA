@@ -1,0 +1,228 @@
+.mw-files {
+  width: 680px;
+  font-size: 14px;
+  text-align: left;
+  background: var(--paper);
+}
+.mw-files .dialogBody {
+  padding: clamp(18px, 4vw, 32px);
+}
+.mw-files .dialogBody h2 {
+  font-size: 34px;
+  line-height: 1.3;
+  margin: 0 38px 6px 0;
+}
+.mw-files .dialogBody h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin: 22px 0 10px;
+}
+.mw-files .dialogBody p,
+.mw-files small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.mw-files .dialogBody .mw-files-alert {
+  color: var(--ink);
+  border-inline-start: 3px solid var(--red);
+  padding: 10px 12px;
+  margin: 14px 0 0;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+.mw-files-actions,
+.mw-files-footer,
+.mw-files-confirm,
+.mw-files-list li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mw-files-actions {
+  margin-top: 18px;
+}
+.mw-files-btn,
+.mw-files-trash {
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 15px;
+  font-size: 13px;
+  font-weight: 550;
+  border: 1px solid var(--line);
+  background: var(--card);
+  white-space: nowrap;
+}
+.mw-files-btn .lucide,
+.mw-files-trash .lucide {
+  width: 16px;
+  height: 16px;
+}
+.mw-files-trash {
+  width: 38px;
+  padding: 0;
+  background: none;
+  border-color: transparent;
+  color: var(--muted);
+}
+.mw-files-btn:not(:disabled):hover {
+  border-color: var(--ink);
+}
+.mw-files-trash:not(:disabled):hover {
+  background: var(--soft);
+  color: var(--red);
+}
+.mw-files-primary {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.mw-files-primary:not(:disabled):hover {
+  opacity: 0.85;
+}
+.mw-files-series {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.mw-files-series button {
+  text-align: left;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.mw-files-series button:not(:disabled):hover {
+  transform: translateY(-2px);
+  border-color: var(--muted);
+}
+.mw-files-mosaic {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 2px;
+  aspect-ratio: 2/1;
+  background: var(--soft);
+}
+.mw-files-mosaic:has(img:nth-child(3)) {
+  grid-template-columns: 1.4fr 1fr 1fr;
+}
+.mw-files img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mw-files strong {
+  display: block;
+  font-weight: 600;
+}
+.mw-files-series strong {
+  padding: 8px 10px;
+}
+.mw-files-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mw-files-list li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.mw-files-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.mw-files-meta {
+  flex: 1;
+  min-width: 0;
+  margin-inline-start: 4px;
+}
+.mw-files-meta strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mw-files-meta small {
+  display: block;
+  font-size: 12px;
+}
+.mw-files-current {
+  background: var(--soft);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 5px 12px;
+}
+.mw-files-confirm {
+  flex-basis: 100%;
+  justify-content: flex-end;
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 13px;
+}
+.mw-files-confirm span {
+  margin-inline-end: auto;
+}
+.mw-files-danger {
+  background: #ae321c;
+  border-color: #ae321c;
+  color: white;
+}
+.mw-files-footer {
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.mw-files-footer p {
+  flex: 1 1 230px;
+}
+@media (max-width: 540px) {
+  .mw-files .dialogBody h2 {
+    font-size: 28px;
+  }
+  .mw-files .mw-files-btn {
+    padding: 6px 12px;
+    min-height: 40px;
+  }
+  .mw-files-actions .mw-files-primary {
+    width: 100%;
+  }
+  .mw-files-actions .mw-files-btn:not(.mw-files-primary) {
+    flex: auto;
+  }
+  .mw-files-series {
+    gap: 6px;
+  }
+  .mw-files-series strong {
+    font-size: 12px;
+    text-align: center;
+    padding: 8px 2px;
+  }
+  .mw-files-mosaic {
+    aspect-ratio: 1.25;
+  }
+  .mw-files-list li {
+    gap: 5px;
+  }
+  .mw-files-thumb {
+    width: 36px;
+    height: 40px;
+  }
+  .mw-files-footer .mw-files-btn {
+    width: 100%;
+  }
+  .mw-files-confirm span {
+    flex-basis: 100%;
+  }
+}

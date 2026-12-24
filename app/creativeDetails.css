@@ -1,0 +1,350 @@
+.cd-modal .cd-head,
+.cd-tools,
+.cd-switch,
+.cd-switch button,
+.cd-row,
+.cd-caption,
+.cd-save,
+.cd-versions button,
+.cd-findings li,
+.cd-diff li,
+.cd-done,
+.cd-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cd-modal .cd-head,
+.cd-row,
+.cd-caption,
+.cd-versions button {
+  justify-content: space-between;
+}
+.cd-modal .cd-head {
+  padding-right: 32px;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.cd-modal .cd-head h2 {
+  margin: 2px 0 0;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.cd-modal small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.cd-modal h3 {
+  line-height: 1.45;
+  font-size: 16px;
+  font-weight: 600;
+}
+.cd-head > div:first-child {
+  min-width: 0;
+}
+.cd-tools {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.cd-switch {
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 22px;
+}
+.cd-switch button {
+  position: relative;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.cd-switch button[aria-pressed='true'],
+.cd-switch button:hover {
+  color: var(--ink);
+}
+.cd-switch button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--ink);
+}
+.cd-switch button span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background: var(--soft);
+  border-radius: 20px;
+  padding: 1px 7px;
+}
+.cd-switch svg,
+.cd-modal .cd-row svg,
+.cd-modal .cd-grid li svg {
+  width: 17px;
+  height: 17px;
+}
+.cd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(324px, 1fr);
+  gap: 28px;
+  align-items: start;
+  font-size: 14px;
+}
+.cd-grid > div,
+.cd-art > div,
+.cd-grid li > div {
+  min-width: 0;
+}
+.cd-caption {
+  margin-bottom: 9px;
+  font-size: 13px;
+  min-height: 21px;
+}
+.cd-caption b {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.cd-caption small {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.cd-modal .cd-art .cc-surface {
+  height: clamp(300px, 48dvh, 510px);
+  aspect-ratio: auto;
+}
+.cd-art .cc-surface canvas {
+  max-height: 91%;
+  max-width: 93%;
+}
+.cd-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cd-modal .cd-compare .cc-surface {
+  height: clamp(220px, 32dvh, 340px);
+}
+.cd-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+.cd-panel label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 9px;
+}
+.cd-panel select,
+.cd-panel input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  font-size: 14px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-overflow: ellipsis;
+}
+.cd-panel select:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.cd-save button {
+  flex-shrink: 0;
+}
+.cd-panel small,
+.cd-diff small {
+  margin-top: 7px;
+}
+.cd-palette {
+  margin-top: 10px;
+  display: flex;
+  height: 9px;
+  border-radius: 8px;
+  overflow: hidden;
+  outline: 1px solid var(--line);
+}
+.cd-palette span {
+  flex: 1;
+}
+.cd-row {
+  flex-wrap: wrap;
+}
+.cd-empty {
+  text-align: center;
+  padding: clamp(26px, 6vh, 65px) 16px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.cd-empty > svg {
+  height: 32px;
+  width: 32px;
+  margin: 0 auto 12px;
+  stroke-width: 1.4;
+}
+.cd-empty p,
+.cd-findings p {
+  margin-top: 5px;
+  line-height: 1.65;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cd-grid ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.cd-findings,
+.cd-versions {
+  max-height: clamp(220px, 39dvh, 420px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.cd-findings li,
+.cd-diff li {
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.cd-findings li {
+  padding: 14px 2px;
+  border-top: 1px solid var(--line);
+}
+.cd-findings li > svg,
+.cd-diff li svg {
+  margin-top: 2px;
+  color: var(--muted);
+}
+.cd-findings li[data-level='warning'] > svg,
+.cd-error {
+  color: var(--red);
+}
+.cd-findings em {
+  font: inherit;
+  font-size: 11px;
+  margin-left: 8px;
+  display: inline-block;
+  border-radius: 5px;
+  background: var(--soft);
+  padding: 2px 6px;
+}
+.cd-versions {
+  display: grid;
+  gap: 7px;
+  padding: 5px;
+  margin: -5px;
+  max-height: clamp(240px, 43dvh, 460px);
+}
+.cd-versions button {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.cd-versions button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--soft);
+}
+.cd-versions button:hover {
+  border-color: var(--muted);
+}
+.cd-versions small {
+  margin-top: 3px;
+}
+.cd-diff {
+  margin-top: 18px;
+}
+.cd-diff li {
+  font-size: 13px;
+  line-height: 1.6;
+  padding-block: 3px;
+}
+.cd-done,
+.cd-error {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--soft);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+@media (max-width: 850px) {
+  .cd-grid {
+    gap: 18px;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+  }
+  .cd-compare .cd-caption {
+    display: block;
+  }
+}
+@media (max-width: 730px) {
+  .cd-modal .cd-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-right: 0;
+    margin-bottom: 10px;
+  }
+  .cd-head > div:first-child {
+    padding-right: 30px;
+  }
+  .cd-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .cd-modal .cd-art .cc-surface {
+    height: clamp(208px, 35dvh, 350px);
+  }
+  .cd-modal .cd-compare .cc-surface {
+    height: clamp(150px, 25dvh, 255px);
+  }
+  .cd-switch {
+    margin-bottom: 14px;
+    gap: 16px;
+  }
+  .cd-panel {
+    gap: 17px;
+  }
+  .cd-panel input,
+  .cd-panel select {
+    font-size: 16px;
+  }
+  .cd-findings,
+  .cd-versions {
+    max-height: none;
+    overflow: visible;
+  }
+  .cd-empty {
+    padding: 25px 12px;
+  }
+  .cd-diff {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 440px) {
+  .cd-modal .cd-tools button,
+  .cd-modal .cd-save button {
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+  .cd-switch button {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .cd-compare {
+    gap: 8px;
+  }
+  .cd-compare .cd-caption small {
+    font-size: 11px;
+  }
+}

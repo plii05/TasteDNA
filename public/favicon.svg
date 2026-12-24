@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="512" height="512">
+  <title>TasteDNA</title>
+  <style>@media(prefers-color-scheme:dark){path{stroke:#ff745b}}</style><path d="M13.05 13.53 A15.15 15.15 0 0 1 24 8.85 A4.4 4.4 0 0 1 24 17.65 A17.1 17.1 0 0 0 7.09 37.27 M2.5 23.79 A21.5 21.5 0 0 1 24 2.5 A10.75 10.75 0 0 1 24 24 A10.75 10.75 0 0 0 24 45.5 A21.5 21.5 0 0 0 45.5 24.21 M40.91 10.73 A17.1 17.1 0 0 1 24 30.35 A4.4 4.4 0 0 0 24 39.15 A15.15 15.15 0 0 0 34.95 34.47" transform="rotate(-16 24 24)" fill="none" stroke="#e2472a" stroke-width="4.1" stroke-linecap="round"/>
+</svg>

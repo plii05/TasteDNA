@@ -1,0 +1,45 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: tastedna
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${TD_ADMIN_PASSWORD:?Run python3 scripts/init_env.py}"
+      TD_DB_PASSWORD: "${TD_DB_PASSWORD:?Run python3 scripts/init_env.py}"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./deploy/10-app.sh:/docker-entrypoint-initdb.d/10-app.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d tastedna"]
+      interval: 4s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  app:
+    image: tastedna:3.9.0
+    pull_policy: build
+    build: .
+    ports:
+      - "127.0.0.1:${TD_PORT:-8000}:8000"
+    environment:
+      TD_DB_HOST: db
+      TD_DB_NAME: tastedna
+      TD_DB_USER: tastedna_app
+      TD_DB_PASSWORD: "${TD_DB_PASSWORD:?Run python3 scripts/init_env.py}"
+      TD_COOKIE_SECURE: "${TD_COOKIE_SECURE:-false}"
+      TD_ALLOW_REGISTRATION: "${TD_ALLOW_REGISTRATION:-true}"
+      TD_ACTIVITY_LOGS: "${TD_ACTIVITY_LOGS:-false}"
+      TD_ADVISOR_ENABLED: "${TD_ADVISOR_ENABLED:-false}"
+      TD_ADVISOR_MODEL: "${TD_ADVISOR_MODEL:-}"
+      TD_OPENAI_API_KEY: "${TD_OPENAI_API_KEY:-}"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=4).read()"]
+      interval: 6s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+volumes:
+  db-data:

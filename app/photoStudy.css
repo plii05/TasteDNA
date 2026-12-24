@@ -1,0 +1,563 @@
+dialog.ps20-dialog {
+  width: min(1120px, 94vw);
+  --study-pad: clamp(20px, 2.4vw, 34px);
+  --study-tint: color-mix(in srgb, var(--red) 12%, var(--paper));
+  --study-rule: color-mix(in srgb, var(--ink) 28%, var(--paper));
+  overflow: auto;
+}
+.ps20-dialog .dialogBody {
+  padding: 0 var(--study-pad);
+}
+.ps20-head,
+.ps20-row,
+.ps20-actions,
+.ps20-compare-ops,
+.ps20-color-ops,
+.ps20-tags,
+.ps20-modes,
+.ps20-inks,
+.ps20-key,
+.ps20-tabs,
+.ps20-edit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ps20-dialog h2 {
+  font-size: clamp(26px, 2.4vw, 35px);
+  margin-right: auto;
+  line-height: 1.25;
+}
+.ps20-dialog h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.ps20-head {
+  min-height: 74px;
+  border-bottom: 1px solid var(--line);
+  padding-right: 39px;
+  gap: 18px;
+}
+.ps20-dialog .round.close {
+  top: 18px;
+  right: var(--study-pad);
+  background: var(--soft);
+}
+.ps20-dialog .lucide {
+  width: 18px;
+  height: 18px;
+}
+.ps20-head .ps20-fave[aria-pressed='true'],
+.ps20-head .ps20-fave:hover {
+  color: var(--red);
+}
+.ps20-edit {
+  align-items: end;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.ps20-edit label {
+  display: grid;
+  flex: 1 1 150px;
+  min-width: 0;
+  gap: 6px;
+  font-size: 14px;
+}
+.ps20-edit input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  min-height: 44px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 16px;
+}
+.ps20-edit .primary {
+  min-height: 44px;
+}
+.ps20-message:not(:empty) {
+  margin-top: 13px;
+  font-size: 14px;
+}
+.ps20-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr);
+  gap: var(--study-pad);
+  padding-block: 20px;
+}
+.ps20-view,
+.ps20-report {
+  min-width: 0;
+}
+.ps20-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: clamp(260px, 54dvh, 500px);
+  position: relative;
+  background: var(--soft);
+  overflow: hidden;
+  border-radius: 8px;
+}
+.ps20-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  background: var(--paper);
+}
+.ps20-image {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--soft);
+}
+.ps20-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.ps20-image b {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--paper);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+}
+.ps20-image:nth-child(2) b {
+  background: var(--red);
+  color: white;
+  right: 10px;
+  left: auto;
+}
+.ps20-stack .ps20-image {
+  position: absolute;
+  inset: 0;
+}
+.ps20-stack i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid white;
+  box-shadow: 0 0 2px #0007;
+  pointer-events: none;
+}
+.ps20-stack input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  appearance: none;
+}
+.ps20-stack input::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 36px;
+  border: 2px solid white;
+  background: var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #0004;
+}
+.ps20-stack input::-moz-range-thumb {
+  width: 24px;
+  height: 32px;
+  background: var(--ink);
+  border-radius: 8px;
+  border: 2px solid white;
+}
+.ps20-stack input:focus-visible {
+  outline-offset: -3px;
+}
+.ps20-legends {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 46%), 1fr));
+  gap: 12px;
+  margin-top: 9px;
+}
+.ps20-legends > div {
+  min-width: 0;
+}
+.ps20-legends strong,
+.ps20-legends > div > span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ps20-legends strong {
+  font-size: 16px;
+  font-weight: 550;
+}
+.ps20-legends > div > span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.ps20-inks {
+  gap: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  height: 8px;
+  margin-bottom: 9px;
+}
+.ps20-inks span {
+  height: 100%;
+}
+.ps20-compare-ops,
+.ps20-row,
+.ps20-color-ops {
+  justify-content: space-between;
+}
+.ps20-compare-ops {
+  margin-top: 7px;
+  flex-wrap: wrap;
+  gap: 0 9px;
+}
+.ps20-tabs {
+  border-bottom: 1px solid var(--line);
+  gap: clamp(12px, 2vw, 29px);
+}
+.ps20-tabs button {
+  min-height: 42px;
+  line-height: 1.2;
+  color: var(--muted);
+  font-size: 15px;
+  border-bottom: 2px solid transparent;
+}
+.ps20-tabs button[aria-pressed='true'] {
+  border-color: var(--red);
+  font-weight: 600;
+  color: var(--ink);
+}
+.ps20-tags {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+.ps20-tags span {
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--soft);
+}
+.ps20-palette {
+  margin-top: 18px;
+}
+.ps20-swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+.ps20-swatches button {
+  flex: 1;
+  min-width: 0;
+  border-radius: 5px;
+}
+.ps20-swatches button span {
+  display: block;
+  border-radius: 5px;
+  height: 40px;
+  border: 1px solid #8882;
+}
+.ps20-swatches button[aria-pressed='true'] span {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+.ps20-swatches small {
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.ps20-color-ops {
+  color: var(--muted);
+}
+.ps20-color-ops button:first-child span {
+  user-select: text;
+  font-variant-numeric: tabular-nums;
+}
+.ps20-modes {
+  gap: 4px;
+  margin-top: 16px;
+}
+.ps20-modes button {
+  flex: 1;
+  background: var(--soft);
+  border-radius: 30px;
+  min-height: 36px;
+  font-size: 14px;
+}
+.ps20-modes button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.ps20-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.ps20-strip button {
+  aspect-ratio: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--soft);
+}
+.ps20-strip button[aria-pressed='true'] {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.ps20-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ps20-axes {
+  border-top: 1px solid var(--line);
+  margin-top: 13px;
+  padding-top: 12px;
+}
+.ps20-axes .ps20-row {
+  margin-bottom: 6px;
+}
+.ps20-key {
+  color: var(--muted);
+  font-size: 14px;
+  gap: 6px;
+  padding-right: 8px;
+}
+.ps20-key b {
+  width: 25px;
+  text-align: right;
+}
+.ps20-key b:last-child {
+  color: var(--red);
+}
+.ps20-axes > button {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  width: 100%;
+  font-size: 14px;
+  border-radius: 6px;
+  gap: 6px;
+  padding: 5px 8px;
+}
+.ps20-axes > button[aria-pressed='true'] {
+  background: var(--soft);
+}
+.ps20-axes > button:hover {
+  background: var(--study-tint);
+}
+.ps20-axes > button > span:first-child {
+  text-align: left;
+  min-width: 5em;
+}
+.ps20-axes > button > span:nth-child(3) {
+  text-align: right;
+  min-width: 5.15em;
+}
+.ps20-axes > button > strong {
+  width: 25px;
+  text-align: right;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.ps20-axes > button > strong + strong {
+  color: var(--red);
+}
+.ps20-track {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--study-rule);
+  margin-inline: 4px;
+}
+.ps20-track i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: 50%;
+  background: var(--ink);
+  border: 1px solid var(--paper);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.ps20-track i + i {
+  background: var(--red);
+}
+.ps20-track:has(i + i) i:first-child {
+  top: -3px;
+}
+.ps20-track i + i {
+  top: 5px;
+}
+.ps20-note {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+.ps20-note b {
+  color: var(--ink);
+  font-weight: 500;
+}
+.ps20-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.ps20-actions .textBtn {
+  margin-right: auto;
+}
+.ps20-actions .outline,
+.ps20-actions .primary {
+  font-size: 15px;
+  min-height: 44px;
+}
+.ps20-actions .outline[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+@media (max-width: 860px) {
+  .ps20-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 16px;
+  }
+  .ps20-stage {
+    height: clamp(190px, 37dvh, 360px);
+  }
+  .ps20-pair {
+    height: clamp(150px, 27dvh, 285px);
+  }
+  .ps20-tabs {
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .ps20-compare-ops {
+    margin-top: 0;
+  }
+  .ps20-axes > button {
+    min-height: 40px;
+  }
+}
+@media (max-width: 520px) {
+  dialog.ps20-dialog {
+    --study-pad: 14px;
+  }
+  .ps20-head {
+    min-height: 60px;
+    gap: 5px;
+    padding-right: 43px;
+  }
+  .ps20-dialog h2 {
+    font-size: 23px;
+    letter-spacing: -0.02em;
+  }
+  .ps20-head .textBtn {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .ps20-dialog .round.close {
+    top: 11px;
+  }
+  .ps20-dialog .ps20-head .round {
+    flex: none;
+  }
+  .ps20-dialog .lucide {
+    width: 17px;
+    height: 17px;
+  }
+  .ps20-tags span {
+    padding-inline: 9px;
+  }
+  .ps20-strip {
+    gap: 7px;
+  }
+  .ps20-edit {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .ps20-axes > button > span:first-child,
+  .ps20-axes > button > span:nth-child(3) {
+    min-width: 0;
+  }
+  .ps20-tabs button {
+    font-size: 14px;
+  }
+  .ps20-actions {
+    gap: 8px;
+    padding: 10px 0;
+  }
+  .ps20-actions .primary,
+  .ps20-actions .outline {
+    padding: 6px 12px;
+    font-size: 14px;
+    gap: 5px;
+  }
+  .ps20-actions .textBtn {
+    font-size: 14px;
+    white-space: normal;
+    text-align: left;
+    justify-content: start;
+    line-height: 1.15;
+  }
+  .ps20-stage {
+    height: clamp(180px, 32dvh, 310px);
+  }
+  .ps20-stage.ps20-pair {
+    height: clamp(160px, 24dvh, 270px);
+  }
+}
+@media (max-width: 385px) {
+  .ps20-actions .primary,
+  .ps20-actions .outline {
+    padding: 7px 10px;
+  }
+  .ps20-actions .lucide,
+  .ps20-head .textBtn .lucide {
+    display: none;
+  }
+  .ps20-axes > button {
+    padding-inline: 3px;
+  }
+  .ps20-key {
+    padding-right: 3px;
+  }
+}
+.ps20-guide {
+  margin-top: 10px;
+}
+.ps20-guide summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ps20-guide summary:hover {
+  color: var(--ink);
+}
+.ps20-guide summary:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}

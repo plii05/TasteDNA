@@ -1,0 +1,617 @@
+{
+  "version": "3.3.0",
+  "format": "TasteDNA/retrieval-extra",
+  "design": "Separately written lookup checks for the same 608-work gallery. Twelve pairs ordered Chinese then English. Selected from original captions without seeing the retrieval implementation or primary queries. One pair shares a target with the main checks. First is the first target rank within the first 24, null for a miss. No personalization or reference photo.",
+  "summary": {
+    "v32": {
+      "top5": 8,
+      "top24": 11,
+      "first": 4
+    },
+    "v33": {
+      "top5": 13,
+      "top24": 14,
+      "first": 13
+    }
+  },
+  "cases": [
+    {
+      "key": "street-denim",
+      "query": "想找牛仔裤搭配靴子的穿搭照",
+      "targets": [
+        "f8997"
+      ],
+      "v32": {
+        "first": 22,
+        "top5": false,
+        "top24": true,
+        "unknown": [
+          "想找牛仔裤搭配靴子的",
+          "照"
+        ]
+      },
+      "v33": {
+        "first": 22,
+        "top5": false,
+        "top24": true,
+        "unknown": [
+          "想找牛仔裤搭配靴子的",
+          "照"
+        ]
+      }
+    },
+    {
+      "key": "street-denim",
+      "query": "Show me a street outfit with jeans and a pair of boots",
+      "targets": [
+        "f8997"
+      ],
+      "v32": {
+        "first": 3,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "jeans",
+          "pair",
+          "boots"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "pair"
+        ]
+      }
+    },
+    {
+      "key": "lantern-shop",
+      "query": "店铺门口挂着中式灯笼的街景",
+      "targets": [
+        "a10855"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "店铺门口挂着中式灯笼的"
+        ]
+      },
+      "v33": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "店铺门口挂着中式灯笼的"
+        ]
+      }
+    },
+    {
+      "key": "lantern-shop",
+      "query": "Find a shop with Chinese lanterns hanging outside",
+      "targets": [
+        "a10855"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "shop",
+          "chinese",
+          "lanterns",
+          "hanging",
+          "outside"
+        ]
+      },
+      "v33": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "hanging",
+          "outside"
+        ]
+      }
+    },
+    {
+      "key": "paris-landmark",
+      "query": "想看白天拍到的巴黎埃菲尔铁塔",
+      "targets": [
+        "a16482"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "想看白天拍到的巴黎埃菲尔铁塔"
+        ]
+      },
+      "v33": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "想看白天拍到的巴黎埃菲尔铁塔"
+        ]
+      }
+    },
+    {
+      "key": "paris-landmark",
+      "query": "A daytime photo of the Eiffel Tower in Paris",
+      "targets": [
+        "a16482"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "daytime",
+          "eiffel",
+          "tower",
+          "paris"
+        ]
+      },
+      "v33": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "daytime"
+        ]
+      }
+    },
+    {
+      "key": "plane-flowers",
+      "query": "帮我找一架飞机藏在向日葵丛里的照片",
+      "targets": [
+        "p19890"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "帮我找一架飞机藏在向日葵丛里的"
+        ]
+      },
+      "v33": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "帮我找一架飞机藏在向日葵丛里的"
+        ]
+      }
+    },
+    {
+      "key": "plane-flowers",
+      "query": "An old plane in a field of sunflowers",
+      "targets": [
+        "p19890"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "old",
+          "plane",
+          "field",
+          "sunflowers"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "old"
+        ]
+      }
+    },
+    {
+      "key": "desert-highway",
+      "query": "穿过沙漠的公路，有远方的地平线",
+      "targets": [
+        "p22000",
+        "p7249",
+        "n61019"
+      ],
+      "v32": {
+        "first": 2,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "穿过",
+          "的公路",
+          "有远方的地平线"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "穿过",
+          "有远方的地平线"
+        ]
+      }
+    },
+    {
+      "key": "desert-highway",
+      "query": "A road stretching into the distance through the desert",
+      "targets": [
+        "p22000",
+        "p7249",
+        "n61019"
+      ],
+      "v32": {
+        "first": 2,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "road",
+          "stretching",
+          "into",
+          "distance",
+          "through"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "stretching",
+          "into",
+          "distance",
+          "through"
+        ]
+      }
+    },
+    {
+      "key": "living-room-wall",
+      "query": "用白色砖墙装饰的客厅",
+      "targets": [
+        "s1190"
+      ],
+      "v32": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "砖墙装饰的"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "砖墙装饰的"
+        ]
+      }
+    },
+    {
+      "key": "living-room-wall",
+      "query": "A living room with a white brick wall",
+      "targets": [
+        "s1190"
+      ],
+      "v32": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "brick",
+          "wall"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": []
+      }
+    },
+    {
+      "key": "white-kitchen",
+      "query": "白色为主、带窗户的厨房装修参考",
+      "targets": [
+        "s50053",
+        "s12566"
+      ],
+      "v32": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "为主",
+          "装修参考"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "为主",
+          "装修参考"
+        ]
+      }
+    },
+    {
+      "key": "white-kitchen",
+      "query": "Bright kitchen interiors with white cabinets and a window",
+      "targets": [
+        "s50053",
+        "s12566"
+      ],
+      "v32": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "cabinets"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "cabinets"
+        ]
+      }
+    },
+    {
+      "key": "cat-butterfly",
+      "query": "一幅画着猫和蝴蝶的中国画",
+      "targets": [
+        "r152829"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "一幅画着猫和蝴蝶的中国画"
+        ]
+      },
+      "v33": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "一幅画着猫和蝴蝶的中国画"
+        ]
+      }
+    },
+    {
+      "key": "cat-butterfly",
+      "query": "Chinese painting of a cat looking at a butterfly",
+      "targets": [
+        "r152829"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "chinese",
+          "cat",
+          "butterfly"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": []
+      }
+    },
+    {
+      "key": "insect-print",
+      "query": "有昆虫图案的壁纸设计稿",
+      "targets": [
+        "g141152"
+      ],
+      "v32": {
+        "first": 7,
+        "top5": false,
+        "top24": true,
+        "unknown": [
+          "有昆虫",
+          "稿"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "稿"
+        ]
+      }
+    },
+    {
+      "key": "insect-print",
+      "query": "A decorative wallpaper design with drawings of insects",
+      "targets": [
+        "g141152"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "decorative",
+          "drawings",
+          "insects"
+        ]
+      },
+      "v33": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "drawings"
+        ]
+      }
+    },
+    {
+      "key": "ice-lagoon",
+      "query": "冰岛水面上漂着蓝色浮冰的风景",
+      "targets": [
+        "n61007"
+      ],
+      "v32": {
+        "first": 7,
+        "top5": false,
+        "top24": true,
+        "unknown": [
+          "冰岛水面上漂着",
+          "浮冰的"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "冰岛水面上漂着"
+        ]
+      }
+    },
+    {
+      "key": "ice-lagoon",
+      "query": "Blue icebergs floating on water in Iceland",
+      "targets": [
+        "n61007"
+      ],
+      "v32": {
+        "first": 2,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "floating",
+          "on",
+          "water",
+          "iceland"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "floating"
+        ]
+      }
+    },
+    {
+      "key": "recording-desk",
+      "query": "桌上同时放着老相机和麦克风",
+      "targets": [
+        "l21205"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "桌上同时放着老相机和麦克风"
+        ]
+      },
+      "v33": {
+        "first": 1,
+        "top5": true,
+        "top24": true,
+        "unknown": [
+          "桌上同时放着老相机和"
+        ]
+      }
+    },
+    {
+      "key": "recording-desk",
+      "query": "A vintage camera and microphone together on a desk",
+      "targets": [
+        "l21205"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "camera",
+          "microphone",
+          "together",
+          "on",
+          "desk"
+        ]
+      },
+      "v33": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": []
+      }
+    },
+    {
+      "key": "pool-fruit",
+      "query": "想找菠萝摆在泳池旁边的夏日照片",
+      "targets": [
+        "l2014"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "想找菠萝摆在泳池旁边的夏日"
+        ]
+      },
+      "v33": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "想找菠萝摆在泳池旁边的"
+        ]
+      }
+    },
+    {
+      "key": "pool-fruit",
+      "query": "A summer shot of a pineapple next to the swimming pool",
+      "targets": [
+        "l2014"
+      ],
+      "v32": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "summer",
+          "pineapple",
+          "next",
+          "swimming",
+          "pool"
+        ]
+      },
+      "v33": {
+        "first": null,
+        "top5": false,
+        "top24": false,
+        "unknown": [
+          "next",
+          "swimming"
+        ]
+      }
+    }
+  ]
+}

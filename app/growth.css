@@ -1,0 +1,581 @@
+.gr15 {
+  --gr-ink: color-mix(in srgb, var(--red) 75%, var(--ink));
+  --gr-pad: clamp(14px, 1.5vw, 24px);
+  padding-block: clamp(20px, 3vw, 46px) 62px;
+}
+.gr15 h1,
+.gr15 h1:lang(zh) {
+  font: 500 clamp(2.2rem, 4vw, 4.3rem)/1.16 var(--serif);
+  letter-spacing: -0.04em;
+}
+.gr15-intro,
+.gr15-key,
+.gr15-caption,
+.gr15-step,
+.gr15-marker,
+.gr15-kicker,
+.gr15-select,
+.gr15-zoom,
+.gr15-save,
+.gr15-gauge > div:first-child,
+.gr15-step > div,
+.gr15-domains button > span:last-child,
+.gr15-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gr15-intro,
+.gr15-step,
+.gr15-caption,
+.gr15-key,
+.gr15-domains button > span:last-child,
+.gr15-gauge > div:first-child {
+  justify-content: space-between;
+}
+.gr15-intro {
+  gap: 16px 32px;
+  align-items: flex-end;
+}
+.gr15-intro p,
+.gr15-message p,
+.gr15-steps p,
+.gr15-foot,
+.gr15-key,
+.gr15-message small {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.gr15-intro p {
+  margin-top: 10px;
+}
+.gr15-record {
+  display: grid;
+  gap: 9px;
+  padding: 5px 0;
+  min-width: 150px;
+  text-align: start;
+  flex: none;
+}
+.gr15-record:hover,
+.gr15-save[aria-pressed='true'],
+.gr15-save:hover,
+.gr15-zoom:hover {
+  color: var(--gr-ink);
+}
+.gr15-marks {
+  display: flex;
+  gap: 4px;
+}
+.gr15-marks i {
+  background: var(--line);
+  height: 4px;
+  flex: 1;
+  border-radius: 4px;
+}
+.gr15-marks i[data-done='true'] {
+  background: var(--red);
+}
+.gr15-domains {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 18px);
+  margin-top: 26px;
+}
+.gr15-domains button {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 0 10px;
+  border-bottom: 2px solid transparent;
+  position: relative;
+  text-align: start;
+}
+.gr15-domains button[aria-pressed='true'] {
+  border-color: var(--red);
+}
+.gr15-domains button[aria-pressed='true'] .gr15-print {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.gr15-domains button[aria-pressed='true'],
+.gr15-domains button:hover {
+  color: var(--gr-ink);
+}
+.gr15-print {
+  width: 100%;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  aspect-ratio: 1.65;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--soft);
+  border-radius: 6px;
+}
+.gr15-print img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+  min-height: 0;
+}
+.gr15-domains button:hover img {
+  transform: scale(1.04);
+}
+.gr15-domains button > span:last-child {
+  font-size: 0.95rem;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.gr15-domains b {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-weight: 450;
+}
+.gr15-key,
+.gr15-foot,
+.gr15-message small {
+  font-size: 0.89rem;
+}
+.gr15-key {
+  padding: 10px 0;
+  min-height: 54px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.gr15-key .textBtn {
+  font-size: 0.89rem;
+}
+.gr15-key svg,
+.gr15-save svg,
+.gr15-zoom svg,
+.gr15-step .textBtn svg {
+  width: 17px;
+  height: 17px;
+}
+.gr15-practice {
+  display: grid;
+  grid-template-columns: minmax(235px, 0.83fr) minmax(0, 2fr);
+  gap: clamp(26px, 4vw, 64px);
+  align-items: center;
+  margin-block: 24px 50px;
+  scroll-margin-block: 28px;
+}
+.gr15-message {
+  display: grid;
+  gap: 16px;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.gr15-kicker {
+  font-size: 0.95rem;
+  color: var(--gr-ink);
+  font-weight: 500;
+}
+.gr15-message h2,
+.gr15-message h2:lang(zh),
+.gr15-trail h2,
+.gr15-trail h2:lang(zh) {
+  font: 500 clamp(2.1rem, 3.1vw, 3.4rem)/1.15 var(--serif);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.gr15-message h2:lang(zh),
+.gr15-trail h2:lang(zh) {
+  font-size: clamp(1.55rem, 2.25vw, 2.3rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.gr15-select {
+  position: relative;
+}
+.gr15-select select {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding-inline: 14px 40px;
+  font-size: 0.94rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  background: var(--card);
+}
+.gr15-select svg {
+  margin-right: 12px;
+  right: 0;
+  position: absolute;
+  pointer-events: none;
+}
+.gr15-message p {
+  min-height: 3.3em;
+}
+.gr15-step > div {
+  gap: 7px;
+}
+.gr15-step > div button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+}
+.gr15-step > div button[data-complete='true'] {
+  border-color: var(--gr-ink);
+  color: var(--gr-ink);
+}
+.gr15-step > div button[aria-current='step'] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.gr15-step .textBtn {
+  gap: 6px;
+}
+.gr15-step > div svg {
+  width: 17px;
+  height: 17px;
+}
+.gr15-message > .primary,
+.gr15-actions .primary {
+  min-height: 46px;
+  width: 100%;
+  padding-inline: 12px;
+}
+.gr15-actions {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.gr15-none,
+.gr15-pair,
+.gr15-final {
+  display: grid;
+  gap: var(--gr-pad);
+}
+.gr15-none {
+  background: var(--soft);
+  min-height: 300px;
+  justify-items: center;
+  align-content: center;
+  border-radius: 12px;
+  text-align: center;
+  padding: var(--gr-pad);
+}
+.gr15-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.gr15-pair > div,
+.gr15-final > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+}
+.gr15-choose,
+.gr15-recap-photo {
+  position: relative;
+  width: 100%;
+  display: block;
+  height: clamp(280px, 28vw, 430px);
+  border-radius: 9px;
+  background: var(--soft);
+  overflow: hidden;
+}
+.gr15-choose img,
+.gr15-recap-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.gr15-choose[aria-pressed='true'] {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+.gr15-choose:hover:not([aria-pressed='true']) {
+  outline: 2px solid var(--muted);
+  outline-offset: 3px;
+}
+.gr15-choose > span {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.gr15-choose:focus-visible {
+  box-shadow: inset 0 0 0 4px var(--card);
+}
+.gr15-caption {
+  padding-block: 10px 4px;
+}
+.gr15-zoom,
+.gr15-save {
+  min-width: 0;
+  min-height: 36px;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+.gr15-zoom span,
+.gr15-final p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gr15-save {
+  flex: none;
+}
+.gr15-gauge {
+  padding: 6px 4px 5px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.gr15-gauge b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.gr15-track {
+  height: 3px;
+  background: var(--line);
+  margin-block: 8px 6px;
+  position: relative;
+}
+.gr15-track i {
+  display: block;
+  position: absolute;
+  height: 11px;
+  width: 11px;
+  background: var(--ink);
+  border-radius: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.gr15-pair [data-on='true'] .gr15-track i {
+  background: var(--red);
+}
+.gr15-pair [data-on='true'] .gr15-gauge b {
+  color: var(--gr-ink);
+}
+.gr15-final p {
+  padding-top: 12px;
+}
+.gr15-panel > .gr15-foot {
+  margin-top: 12px;
+}
+.gr15-trail {
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 32px;
+  padding-top: 38px;
+}
+.gr15-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 70px);
+  margin-block: 25px;
+}
+.gr15-steps > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.gr15-marker {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  width: 100%;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.gr15-marker[data-done='true'] {
+  color: var(--gr-ink);
+}
+.gr15-marker b {
+  margin-left: auto;
+  font-weight: 500;
+  color: var(--ink);
+}
+.gr15-steps h3 {
+  font: 500 1.7rem/1.25 var(--serif);
+  letter-spacing: -0.03em;
+}
+.gr15-steps h3:lang(zh) {
+  font-size: 1.35rem;
+}
+.gr15-steps button {
+  color: var(--gr-ink);
+  margin-top: auto;
+  font-size: 1rem;
+  padding-block: 8px;
+}
+@media (max-width: 1060px) {
+  .gr15-domains {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .gr15-print {
+    aspect-ratio: 2.4;
+  }
+
+  .gr15-choose,
+  .gr15-recap-photo {
+    height: 30vw;
+  }
+  .gr15-zoom span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .gr15-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .gr15-record {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    font-size: 0.91rem;
+  }
+  .gr15-marks {
+    flex: 1;
+  }
+  .gr15-domains {
+    margin-top: 16px;
+    gap: 11px;
+  }
+  .gr15-print {
+    aspect-ratio: 1.6;
+  }
+  .gr15-domains button {
+    gap: 5px;
+    padding-bottom: 4px;
+  }
+  .gr15-domains button > span:last-child {
+    font-size: 0.875rem;
+  }
+  .gr15-practice {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    margin-top: 18px;
+  }
+  .gr15-message {
+    display: contents;
+  }
+  .gr15-kicker {
+    grid-row: 1;
+  }
+  .gr15-message h2 {
+    grid-row: 2;
+  }
+  .gr15-select {
+    grid-row: 3;
+  }
+  .gr15-message p {
+    grid-row: 4;
+    min-height: auto;
+  }
+  .gr15-panel,
+  .gr15-none {
+    grid-row: 5;
+  }
+  .gr15-step {
+    grid-row: 6;
+  }
+  .gr15-actions,
+  .gr15-message > .primary {
+    grid-row: 7;
+  }
+  .gr15-message small {
+    grid-row: 8;
+  }
+  .gr15-choose,
+  .gr15-recap-photo {
+    height: clamp(164px, 49vw, 323px);
+  }
+  .gr15-zoom,
+  .gr15-save {
+    min-height: 40px;
+  }
+  .gr15-zoom {
+    width: 40px;
+  }
+  .gr15-caption {
+    gap: 3px;
+    padding-top: 5px;
+  }
+  .gr15-gauge {
+    font-size: 0.875rem;
+    padding-top: 0;
+  }
+  .gr15-gauge > div:first-child {
+    gap: 2px;
+  }
+  .gr15-panel > .gr15-foot {
+    margin-top: 6px;
+  }
+  .gr15-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .gr15-steps > div {
+    gap: 7px;
+  }
+  .gr15-steps button {
+    padding-block: 5px;
+  }
+  .gr15-step > div button {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 480px) {
+  .gr15-domains:lang(en) button > span:last-child {
+    align-items: flex-start;
+    gap: 2px;
+    overflow-wrap: anywhere;
+  }
+  .gr15-domains:lang(en) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gr15-gauge:lang(en) > div:first-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .gr15-gauge:lang(en) b {
+    grid-column: 1/-1;
+    grid-row: 1;
+    text-align: center;
+  }
+  .gr15-gauge:lang(en) span:last-child {
+    text-align: end;
+  }
+}
+@media (max-width: 390px) {
+  .gr15-domains button > span:last-child {
+    display: grid;
+    text-align: center;
+    justify-items: center;
+    justify-content: center;
+  }
+  .gr15-final .gr15-save {
+    gap: 3px;
+    font-size: 0.875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gr15-print img {
+    transition: none;
+  }
+}

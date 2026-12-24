@@ -1,0 +1,374 @@
+.dt-section {
+  --dt-coral: #b6351b;
+  --dt-teal: #176b72;
+  margin-block: clamp(38px, 4vw, 64px);
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+[data-theme='night'] .dt-section {
+  --dt-coral: #ff906f;
+  --dt-teal: #78d0d0;
+}
+.dt-0 {
+  --dt-mark: var(--dt-coral);
+}
+.dt-1 {
+  --dt-mark: var(--dt-teal);
+}
+.dt-head,
+.dt-key,
+.dt-key span,
+.dt-actions,
+.dt-scores,
+.dt-scores > span,
+.dt-more {
+  display: flex;
+  align-items: center;
+}
+.dt-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.dt-head > span,
+.dt-key,
+.dt-view p,
+.dt-details,
+.dt-labels {
+  font-size: 0.9rem;
+}
+.dt-section p,
+.dt-section .dt-lead {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.dt-section .dt-lead {
+  margin-block: 10px 25px;
+  max-width: 52em;
+}
+.dt-head > span {
+  color: var(--muted);
+}
+.dt-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.96fr) minmax(0, 1fr);
+  gap: clamp(22px, 3vw, 50px);
+  align-items: start;
+}
+.dt-view {
+  min-width: 0;
+}
+.dt-select {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.dt-select select {
+  appearance: none;
+  font-weight: 550;
+  font-size: 1.05rem;
+  padding: 10px 36px;
+  min-height: 46px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  width: 100%;
+}
+.dt-select select:hover {
+  background: var(--soft);
+}
+.dt-select option {
+  background: var(--paper);
+  color: var(--ink);
+}
+.dt-select svg,
+.dt-select i {
+  position: absolute;
+  pointer-events: none;
+}
+.dt-select svg {
+  right: 14px;
+  width: 17px;
+}
+.dt-select i {
+  left: 16px;
+}
+.dt-select i,
+.dt-key i,
+.dt-scores i,
+.dt-scale i {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--dt-mark);
+}
+.dt-section .dt-1 i,
+.dt-scale .dt-1 {
+  border-radius: 2px;
+}
+.dt-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  aspect-ratio: 1.62;
+  border-radius: 9px;
+}
+.dt-tiles button {
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 8px;
+  background: var(--soft);
+}
+.dt-tiles button:first-child,
+.dt-tiles[data-count='2'] button {
+  grid-row: span 2;
+}
+.dt-tiles[data-count='1'] button {
+  grid-column: span 2;
+}
+.dt-tiles img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dt-tiles button:hover img {
+    transform: scale(1.05);
+  }
+}
+.dt-view .palette {
+  margin: 8px 0 16px;
+}
+.dt-view .palette span {
+  height: 34px;
+}
+.dt-view .palette small {
+  display: none;
+}
+.dt-view .palette .lucide-check,
+.dt-view .palette button:focus-visible svg {
+  opacity: 1;
+}
+.dt-view h3 {
+  font-size: clamp(1.12rem, 1.5vw, 1.6rem);
+  letter-spacing: -0.025em;
+}
+.dt-view .dt-count {
+  margin: 3px 0;
+}
+.dt-actions {
+  gap: 6px 20px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.dt-actions svg,
+.dt-more svg {
+  width: 17px;
+  height: 17px;
+}
+.dt-actions button {
+  gap: 6px;
+}
+.dt-empty {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 9px;
+  padding: 24px;
+  text-align: center;
+  border-radius: 10px;
+  background: var(--soft);
+  min-height: clamp(230px, 24vw, 350px);
+}
+.dt-empty svg {
+  width: 34px;
+  height: 34px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.dt-empty p {
+  max-width: 22em;
+}
+.dt-chart {
+  align-self: center;
+  min-width: 0;
+  padding-block: 10px;
+}
+.dt-chart h3 {
+  font-size: 1.25rem;
+}
+.dt-chart p {
+  margin-top: 8px;
+}
+.dt-key {
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 20px 0;
+}
+.dt-key span,
+.dt-scores > span {
+  gap: 6px;
+}
+.dt-measures {
+  display: grid;
+  gap: 22px;
+}
+.dt-labels {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 6px;
+  align-items: center;
+}
+.dt-labels > span:last-child {
+  text-align: right;
+}
+.dt-scores {
+  gap: 14px;
+}
+.dt-scores > span {
+  color: var(--dt-mark);
+  font-weight: 600;
+}
+.dt-scores i {
+  height: 7px;
+  width: 7px;
+}
+.dt-scale {
+  height: 3px;
+  background: var(--line);
+  position: relative;
+  margin: 12px 6px 4px;
+}
+.dt-scale:before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  height: 9px;
+  top: -3px;
+  border-left: 1px solid var(--muted);
+}
+.dt-scale b {
+  height: 100%;
+  background: var(--muted);
+  position: absolute;
+}
+.dt-scale i {
+  position: absolute;
+  transform: translate(-50%, -36%);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.dt-more {
+  gap: 5px;
+  margin-top: 16px;
+}
+.dt-more[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.dt-details {
+  margin-top: 14px;
+}
+.dt-details summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--muted);
+  padding-block: 8px;
+}
+.dt-details summary:hover {
+  color: var(--ink);
+}
+.dt-details p {
+  max-width: 62em;
+  margin: 8px 0;
+}
+.dt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 1020px) {
+  .dt-spread {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 22px;
+  }
+  .dt-view {
+    grid-row: 1;
+  }
+  .dt-chart {
+    grid-column: 1/-1;
+    border-top: 1px solid var(--line);
+    padding: 20px 0 0;
+  }
+  .dt-measures {
+    gap: 17px;
+  }
+}
+@media (max-width: 640px) {
+  .dt-spread {
+    column-gap: 12px;
+  }
+  .dt-select select {
+    font-size: 0.9rem;
+    padding: 9px 23px 9px 22px;
+  }
+  .dt-select svg {
+    right: 6px;
+    width: 14px;
+  }
+  .dt-select i {
+    left: 9px;
+    width: 8px;
+    height: 8px;
+  }
+  .dt-tiles {
+    aspect-ratio: 1/1.1;
+    gap: 4px;
+  }
+  .dt-tiles button {
+    border-radius: 6px;
+  }
+  .dt-view .palette {
+    margin: 6px 0 12px;
+  }
+  .dt-view .palette span {
+    height: 30px;
+  }
+  .dt-actions {
+    gap: 0 12px;
+  }
+  .dt-actions svg {
+    display: none;
+  }
+  .dt-view h3 {
+    font-size: 1rem;
+  }
+  .dt-view .dt-count {
+    font-size: 0.875rem;
+  }
+  .dt-empty {
+    padding: 16px 9px;
+    min-height: 230px;
+  }
+  .dt-chart h3 {
+    font-size: 1.1rem;
+  }
+}
+@media (max-width: 425px) {
+  .dt-select select {
+    padding: 9px 21px 9px 10px;
+  }
+  .dt-select i {
+    display: none;
+  }
+  .dt-select select {
+    box-shadow: inset 0 -2px var(--dt-mark);
+  }
+}

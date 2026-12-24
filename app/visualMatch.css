@@ -1,0 +1,335 @@
+.as-find {
+  scroll-margin-top: 26px;
+}
+.vm33-row,
+.vm33-row > span,
+.vm33-row > div,
+.vm33-item,
+.vm33-item button,
+.vm33-status,
+.vm33-status > div,
+.vm33-readout,
+.vm33-controls,
+.vm33-relax,
+.vm33-colors,
+.vm33-reasons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vm33-row,
+.vm33-status,
+.vm33-status > div,
+.vm33-readout,
+.vm33-controls,
+.vm33-relax,
+.vm33-item {
+  flex-wrap: wrap;
+}
+.as-find .vm33-readout {
+  gap: 10px 23px;
+  margin: 13px 0 9px;
+}
+.as-find .vm33-readout .as-cues,
+.as-find .vm33-readout .as-note {
+  margin: 0;
+}
+.as-find .vm33-readout button {
+  border-radius: 22px;
+  min-height: 34px;
+}
+.as-find .vm33-readout button span {
+  font-size: 1.04rem;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.82;
+}
+.as-find .vm33-readout [data-soft='true'] button {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.as-find .vm33-readout [data-soft='true'] button:hover {
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+.as-find .vm33-readout [data-soft='true'] button[data-exclude='true'] {
+  color: #a6371f;
+}
+:root[data-theme='night'] .as-find .vm33-readout [data-soft='true'] button[data-exclude='true'] {
+  color: #ffa693;
+}
+.vm33-readout .as-note {
+  width: 100%;
+}
+.vm33-status {
+  font-size: 0.88rem;
+  color: var(--muted);
+  justify-content: space-between;
+  gap: 5px 18px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 11px;
+}
+.vm33-status > div {
+  gap: 2px 1em;
+}
+.vm33-status > div span {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+}
+.vm33-status > div span + span:before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.vm33-status > .textBtn {
+  font-size: 0.89rem;
+  min-height: 34px;
+}
+.vm33-controls {
+  gap: 9px 25px;
+  border-radius: 14px;
+  background: var(--soft);
+  padding: 12px 18px;
+  margin: 8px 0 18px;
+}
+.vm33-row {
+  font-size: 0.9rem;
+  gap: 6px 12px;
+}
+.vm33-row > div {
+  gap: 3px;
+  padding: 3px;
+  background: var(--card);
+  border-radius: 40px;
+}
+.vm33-row button {
+  min-height: 35px;
+  padding: 4px 14px;
+  border-radius: 30px;
+}
+.vm33-row button:hover {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.vm33-row button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.vm33-controls > .textBtn {
+  margin-left: auto;
+  font-size: 0.9rem;
+  min-height: 36px;
+}
+.as-find .as-toolbar {
+  margin-top: 20px;
+}
+.vm33-item {
+  gap: 2px 18px;
+  margin-top: 6px;
+  align-self: end;
+}
+.vm33-item button {
+  padding: 4px 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  min-height: 34px;
+  gap: 5px;
+}
+.vm33-item button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.vm33-item button svg {
+  flex-shrink: 0;
+}
+.vm33-relax {
+  justify-content: center;
+  margin-top: 20px;
+}
+.vm33-relax .outline {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.vm33-dialog {
+  width: 600px;
+}
+.vm33-dialog .dialogBody {
+  padding: clamp(22px, 3vw, 35px);
+}
+.vm33-dialog h2,
+.as-room .vm33-dialog h2:lang(zh) {
+  font: 500 2rem/1.25 var(--serif);
+  letter-spacing: -0.035em;
+  margin: 0 35px 0 0;
+}
+.vm33-dialog p {
+  font-size: 0.92rem;
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+}
+.vm33-dialog .primary {
+  margin-top: 20px;
+}
+.vm33-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(46%, 215px), 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.vm33-pair > div {
+  min-width: 0;
+}
+.vm33-pair img {
+  width: 100%;
+  height: clamp(116px, 23vh, 210px);
+  object-fit: contain;
+  background: var(--soft);
+  border-radius: 9px;
+}
+.vm33-pair strong {
+  font-size: 0.93rem;
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.vm33-colors {
+  width: 100%;
+  gap: 0;
+  height: 12px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 7px 0;
+}
+.vm33-colors i {
+  height: 100%;
+}
+.vm33-reasons {
+  margin: 15px 0;
+  padding: 16px 0;
+  align-items: stretch;
+  border-block: 1px solid var(--line);
+}
+.vm33-reasons > div {
+  display: grid;
+  font-size: 0.91rem;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.vm33-reasons > div + div {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.vm33-reasons strong {
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+.vm33-reasons small {
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .vm33-item {
+    gap: 2px 12px;
+  }
+  .vm33-controls {
+    padding: 12px;
+  }
+  .vm33-row {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .vm33-row button {
+    font-size: 0.875rem;
+    padding: 3px 10px;
+  }
+  .vm33-row > span svg {
+    display: none;
+  }
+  .vm33-readout .as-cues > span {
+    flex: 0 0 100%;
+  }
+  .as-find .vm33-readout {
+    gap: 10px 16px;
+  }
+  .as-find .vm33-status {
+    display: grid;
+    justify-content: start;
+    padding-bottom: 7px;
+  }
+  .vm33-status .textBtn {
+    justify-self: start;
+  }
+  .vm33-status > div {
+    gap: 4px 9px;
+  }
+  .vm33-status > div span {
+    gap: 8px;
+  }
+  .vm33-status > div span + span:before {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .vm33-reasons > div + div {
+    padding-left: 6px;
+  }
+  .vm33-reasons {
+    gap: 5px;
+  }
+  .vm33-pair {
+    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vm33-pair > div:only-child {
+    grid-column: 1/-1;
+  }
+  .vm33-item {
+    gap: 0 12px;
+  }
+  .vm33-item button {
+    font-size: 0.875rem;
+    min-height: 38px;
+  }
+  .vm33-item button svg {
+    display: none;
+  }
+  .as-find .as-presets > div {
+    justify-content: flex-start;
+  }
+  .as-find .vm33-readout .as-cues {
+    width: 100%;
+  }
+  .as-find .vm33-readout button {
+    padding: 5px 11px;
+  }
+  .as-find .vm33-readout button span {
+    font-size: 1rem;
+  }
+  .vm33-row:lang(en) > div {
+    width: 100%;
+    gap: 2px;
+  }
+  .vm33-row:lang(en) button {
+    flex: 1;
+    white-space: normal;
+    padding: 4px;
+  }
+}
+@media (max-width: 370px) {
+  .vm33-row button {
+    padding: 3px 8px;
+  }
+  .vm33-dialog .dialogBody {
+    padding: 16px;
+  }
+  .vm33-reasons small {
+    font-size: 0.8rem;
+  }
+}

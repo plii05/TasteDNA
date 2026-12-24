@@ -1,0 +1,336 @@
+.duo-heading,
+.duo-tools,
+.duo-mix,
+.duo-pages,
+.duo-caption,
+.duo-detail,
+.duo-values,
+.duo-filter,
+.duo-values span,
+.duo-actions,
+.duo-save label {
+  display: flex;
+  align-items: center;
+}
+.duo-tools,
+.duo-actions,
+.duo-heading {
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+.duo-sample {
+  padding: 4px 10px;
+  background: var(--soft);
+  border-radius: 50px;
+  font-size: 0.875rem;
+}
+.duo-intro {
+  color: var(--muted);
+  margin: 10px 0 22px;
+  max-width: 62ch;
+  line-height: 1.7;
+}
+.duo-mix {
+  gap: 3px;
+  padding: 4px;
+  background: var(--soft);
+  border-radius: 30px;
+  font-size: 0.9375rem;
+}
+.duo-mix button {
+  flex: 1;
+  white-space: nowrap;
+  padding: 8px 16px;
+  min-height: 40px;
+  border-radius: 26px;
+}
+.duo-mix button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+}
+.duo-mix button:not([aria-pressed='true']):hover,
+.duo-filter:hover,
+.duo-pages button:not(:disabled):hover {
+  background: var(--card);
+}
+.duo-field {
+  position: relative;
+}
+.duo-field select,
+.duo-filter {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 9px 16px;
+  font-size: 0.9375rem;
+  min-height: 44px;
+  max-width: 100%;
+}
+.duo-filter {
+  gap: 10px;
+}
+.duo-filter svg,
+.duo-field svg {
+  width: 17px;
+  height: 17px;
+}
+.duo-field select {
+  appearance: none;
+  padding-right: 38px;
+  background: var(--paper);
+}
+.duo-field svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.duo-pages {
+  margin-left: auto;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.duo-pages span {
+  color: var(--muted);
+}
+.duo-pages button {
+  min-height: 44px;
+  padding: 6px 11px;
+  font-weight: 550;
+  border-radius: 24px;
+}
+.duo-basis,
+.duo-empty {
+  margin: 14px 0 22px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.duo-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px clamp(14px, 2vw, 28px);
+}
+.duo-gallery figure {
+  margin: 0;
+  min-width: 0;
+}
+.duo-frame {
+  position: relative;
+  background: var(--soft);
+  border-radius: 10px;
+  aspect-ratio: 1.15;
+}
+.duo-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.duo-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.duo-whole img {
+  object-fit: contain;
+}
+.duo-frame .round {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 39px;
+  height: 39px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 2px 6px #0002;
+}
+.duo-frame .peg {
+  right: auto;
+  left: 10px;
+}
+.duo-frame .round[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.duo-like[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+.duo-frame .round svg {
+  width: 18px;
+  height: 18px;
+}
+.duo-caption {
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9375rem;
+  padding-top: 10px;
+}
+.duo-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.duo-values {
+  flex: none;
+  font-size: 0.875rem;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.duo-values span {
+  gap: 5px;
+}
+.duo-values b,
+.duo-detail b {
+  font-weight: 600;
+}
+.duo-values span::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.duo-values span:last-child::before {
+  border-radius: 1px;
+  background: var(--ink);
+}
+.duo-detail {
+  font-size: 0.875rem;
+  gap: 10px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.duo-detail div {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+}
+.duo-detail i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.duo-detail b {
+  color: var(--ink);
+}
+.duo-actions {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  margin-top: 30px;
+}
+.duo-save label {
+  gap: 10px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  font-weight: 500;
+  min-height: 32px;
+}
+.duo-save label input[type='checkbox'] {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.duo-save .note {
+  margin: 5px 0 0;
+  font-size: 0.875rem;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .duo-art img {
+    transition: transform 320ms ease;
+  }
+  .duo-frame:not(.duo-whole) .duo-art:hover img {
+    transform: scale(1.04);
+  }
+}
+@media (max-width: 950px) {
+  .duo-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .duo-caption {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .duo-mix {
+    width: 100%;
+  }
+  .duo-mix button {
+    font-size: 0.875rem;
+    padding-inline: 4px;
+  }
+  .duo-pages {
+    margin-left: 0;
+    gap: 2px;
+  }
+  .duo-frame {
+    aspect-ratio: 0.84;
+  }
+  .duo-tools {
+    gap: 8px 12px;
+  }
+  .duo-heading {
+    gap: 6px 10px;
+  }
+  .duo-gallery {
+    gap: 20px 12px;
+  }
+  .duo-tools select {
+    font-size: 1rem;
+  }
+  .duo-actions .actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .duo-actions button {
+    flex: auto;
+    padding-inline: 12px;
+  }
+  .duo-detail {
+    gap: 7px;
+  }
+  .duo-detail:not(:lang(zh)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 2px 6px;
+  }
+  .duo-detail:not(:lang(zh)) div {
+    grid-row: 1;
+    grid-column: 1/-1;
+    margin: 6px 2px;
+  }
+}
+@media (max-width: 400px) {
+  .duo-mix:not(:lang(zh)) {
+    border-radius: 15px;
+  }
+  .duo-mix button {
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .duo-gallery:not(:lang(zh)) {
+    grid-template-columns: 1fr;
+  }
+  .duo-frame:not(:lang(zh)) {
+    aspect-ratio: 1.13;
+  }
+}
+@media (max-width: 335px) {
+  .duo-gallery {
+    grid-template-columns: 1fr;
+  }
+}

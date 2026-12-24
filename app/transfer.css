@@ -1,0 +1,65 @@
+.td-transfer {
+  width: 540px;
+}
+.td-transfer .dialogBody {
+  padding: 48px 38px 36px;
+}
+.td-transfer h2 {
+  font-size: 36px;
+}
+.td-transfer p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.75;
+  margin: 14px 0;
+}
+.td-transfer table {
+  width: 100%;
+  font-size: 14px;
+  border-collapse: collapse;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.td-transfer th,
+.td-transfer td {
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  padding: 6px 0;
+}
+.td-transfer thead th {
+  color: var(--muted);
+  font-size: 13px;
+}
+.td-transfer th:first-child {
+  text-align: left;
+}
+.td-transfer .actions {
+  margin-top: 20px;
+}
+.td-transfer .textBtn {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.td-transfer .lucide {
+  width: 17px;
+  height: 17px;
+}
+.td-transfer p.td-transfer-error {
+  color: var(--ink);
+  border-left: 2px solid var(--red);
+  padding-left: 12px;
+}
+@media (max-width: 530px) {
+  .td-transfer .dialogBody {
+    padding: 41px 21px 26px;
+  }
+  .td-transfer h2 {
+    font-size: 30px;
+  }
+  .td-transfer .actions button {
+    padding: 9px 12px;
+    min-height: 42px;
+    font-size: 14px;
+    flex: 1;
+  }
+}

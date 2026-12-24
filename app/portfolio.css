@@ -1,0 +1,811 @@
+.pf-tabs,
+.pf-line,
+.pf-heading,
+.pf-end,
+.pf-caption,
+.pf-copy,
+.pf-chapterline,
+.pf-tray {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pf-tabs {
+  border-bottom: 1px solid var(--line);
+  gap: clamp(12px, 2.5vw, 44px);
+  flex-wrap: wrap;
+}
+.pf-tabs button {
+  font-size: 15px;
+  white-space: nowrap;
+  min-height: 53px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.pf-tabs button[aria-current] {
+  color: var(--ink);
+  border-color: var(--red);
+  font-weight: 600;
+}
+.pf-tabs button:hover,
+.pf-sequence button:hover {
+  color: var(--red);
+}
+.pf-heading,
+.pf-caption,
+.pf-end {
+  justify-content: space-between;
+}
+.pf-heading,
+.pf-end,
+.pf-line,
+.pf-caption {
+  flex-wrap: wrap;
+}
+.pf-page,
+.pf-editor,
+.pf-reader,
+.pf-missing,
+.pf-modal {
+  overflow-wrap: anywhere;
+}
+.pf-page,
+.pf-editor,
+.pf-reader {
+  padding-bottom: 76px;
+}
+.pf-page .textBtn,
+.pf-reader .textBtn,
+.pf-editor .textBtn,
+.pf-modal .textBtn {
+  font-size: 15px;
+  min-height: 42px;
+}
+.pf-feature {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 6vw;
+  align-items: center;
+  padding-block: clamp(30px, 4vw, 68px);
+}
+.pf-overline {
+  font-size: 15px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.04em;
+}
+.pf-overline span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.pf-about h1 {
+  margin: 18px 0 16px;
+  line-height: 1.1;
+  font-size: clamp(52px, 5.6vw, 91px);
+}
+.pf-about p,
+.pf-note {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.pf-about p {
+  max-width: 30em;
+  font-size: clamp(16px, 1.3vw, 21px);
+}
+.pf-note {
+  font-size: 14px;
+}
+.pf-stats {
+  display: flex;
+  gap: clamp(24px, 4vw, 66px);
+  margin: 30px 0 36px;
+}
+.pf-stats div {
+  font-size: 14px;
+  color: var(--muted);
+}
+.pf-stats b {
+  display: block;
+  font: 500 clamp(36px, 3.5vw, 56px)/1 var(--serif);
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.pf-line.pf-related {
+  margin-top: 18px;
+  gap: 22px;
+}
+.pf-line.pf-related button {
+  color: var(--muted);
+}
+.pf-line.pf-related button:hover {
+  color: var(--red);
+}
+.pf-artboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12%;
+  gap: 12px;
+  aspect-ratio: 1.27;
+  min-height: 0;
+}
+.pf-artboard:has(.pf-thumbs button:only-child) {
+  grid-template-columns: 1fr;
+}
+.pf-thumbs:has(button:only-child) {
+  display: none;
+}
+.pf-artboard button,
+.pf-thumbs {
+  min-height: 0;
+  min-width: 0;
+}
+.pf-artboard img,
+.pf-cover img,
+.pf-pool img,
+.pf-tray img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-width: 0;
+}
+.pf-mainwork,
+.pf-thumbs button {
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+.pf-mainwork img,
+.pf-thumbs img {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.35s;
+}
+.pf-mainwork:hover img {
+  transform: scale(1.025);
+}
+.pf-thumbs {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 8px;
+}
+.pf-thumbs button[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.pf-thumbs button[aria-pressed='false']:not(:hover) {
+  opacity: 0.76;
+}
+.pf-caption {
+  margin: 14px 0 3px;
+  font-size: 15px;
+  gap: 6px;
+}
+.pf-palette {
+  display: flex;
+  overflow: hidden;
+  border-radius: 3px;
+}
+.pf-palette button {
+  width: 28px;
+  height: 22px;
+}
+.pf-palette button:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.pf-saved {
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+}
+.pf-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  background: var(--soft);
+  padding: clamp(20px, 3vw, 42px);
+  border-radius: 12px;
+  margin-top: 24px;
+}
+.pf-start h3 {
+  margin-bottom: 8px;
+}
+.pf-start .outline {
+  background: var(--paper);
+}
+.pf-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 24px;
+  margin-top: 28px;
+}
+.pf-cover {
+  display: flex;
+  gap: 5px;
+  padding: 6%;
+  width: 100%;
+  aspect-ratio: 1.6;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.pf-cover > span {
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.pf-cover > span:first-child {
+  flex: 1.8;
+}
+@media (max-width: 560px) {
+  .pf-tabs button {
+    font-size: 14px;
+    line-height: 1.15;
+    flex: none;
+  }
+}
+.pf-shelf h3 {
+  font-size: 21px;
+  margin: 14px 0 5px;
+}
+.pf-shelf .round {
+  margin-left: auto;
+}
+.pf-shelf .pf-line {
+  margin-top: 8px;
+}
+.pf-editor > .pf-heading,
+.pf-reader > .pf-heading {
+  padding-top: clamp(22px, 3vw, 50px);
+}
+.pf-editor h1 {
+  font-size: clamp(40px, 4.8vw, 72px);
+}
+main.pf-reader > .pf-heading h1:lang(zh),
+main.pf-reader > .pf-heading h1:lang(en) {
+  font-size: clamp(24px, 2.6vw, 42px);
+  letter-spacing: 0;
+}
+.pf-desk {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.76fr) minmax(0, 1.65fr);
+  gap: clamp(28px, 4vw, 68px);
+  align-items: start;
+  margin-top: clamp(22px, 2.6vw, 40px);
+}
+.pf-settings {
+  background: var(--soft);
+  border-radius: 14px;
+  padding: clamp(18px, 2vw, 36px);
+}
+.pf-settings,
+.pf-byline {
+  display: grid;
+  gap: 21px;
+}
+.pf-settings label,
+.pf-modal label,
+.pf-settings legend {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+}
+.pf-settings input:not([type='checkbox']),
+.pf-editor .pf-chapterline input,
+.pf-modal input,
+.pf-modal select,
+.pf-copy input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 16px;
+  min-height: 46px;
+  background: var(--card);
+  font-weight: 400;
+}
+.pf-settings label input:not([type='checkbox']),
+.pf-modal label input {
+  margin-top: 7px;
+}
+.pf-settings fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.pf-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 9px;
+}
+.pf-choices button {
+  border-radius: 8px;
+  min-height: 48px;
+  background: var(--paper);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 9px 3px;
+  border: 1px solid var(--line);
+}
+.pf-choices button[aria-pressed='true'] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.pf-choices span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #8886;
+}
+.pf-choices [data-paper='white'],
+.pf-cover[data-paper='white'] {
+  background: #fffefa;
+}
+.pf-choices [data-paper='sand'],
+.pf-cover[data-paper='sand'] {
+  background: #f0e4ce;
+}
+.pf-choices [data-paper='ink'],
+.pf-cover[data-paper='ink'] {
+  background: #191b1b;
+}
+.pf-shape {
+  display: grid;
+  gap: 2px;
+  width: 27px;
+  height: 20px;
+  grid-template-columns: 1fr 1fr;
+}
+.pf-shape b {
+  background: currentColor;
+  border-radius: 1px;
+}
+.pf-shape.story b:first-child {
+  grid-row: 1/4;
+}
+.pf-shape.film {
+  grid-template-columns: repeat(4, 1fr);
+  height: 16px;
+}
+.pf-settings .pf-check {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  cursor: pointer;
+}
+.pf-check input {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.pf-settings .pf-note {
+  margin-top: -10px;
+}
+.pf-chapter {
+  border-block-start: 1px solid var(--line);
+  padding: 18px 0 8px;
+  margin-top: 12px;
+}
+.pf-chapterline {
+  gap: 7px;
+}
+.pf-editor .pf-chapterline input {
+  max-width: 400px;
+  margin-right: auto;
+  background: var(--paper);
+  font-size: 18px;
+}
+.pf-chapterline .round {
+  flex-shrink: 0;
+}
+.pf-chapter .pf-heading {
+  margin-top: 8px;
+  gap: 6px;
+}
+.pf-sequence {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 16px;
+}
+.pf-sequence > div {
+  position: relative;
+}
+.pf-sequence img {
+  width: 100%;
+  aspect-ratio: 0.8;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.pf-sequence > div > div {
+  display: flex;
+}
+.pf-sequence button {
+  width: 50%;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+.pf-sequence .pf-remove {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 32px;
+  height: 32px;
+  background: #141411ad;
+  color: white;
+  border-radius: 50%;
+}
+.pf-sequence button svg {
+  width: 17px;
+}
+.pf-add {
+  margin-bottom: 10px;
+}
+.pf-end {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 14px;
+}
+.pf-chapters .pf-end .pf-line {
+  margin-left: auto;
+}
+.pf-share {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 22px 28px;
+  margin: 20px 0 32px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+}
+.pf-share h3 {
+  margin-bottom: 5px;
+}
+.pf-copy {
+  gap: 8px;
+}
+.pf-copy input {
+  font-size: 14px;
+}
+.pf-share .pf-note[role='status']:not(:empty) {
+  padding-top: 7px;
+}
+.pf-missing {
+  padding-top: 60px;
+}
+.pf-missing p {
+  margin: 20px 0;
+}
+dialog.pf-modal {
+  width: 650px;
+}
+.pf-modal h2 {
+  padding-right: 26px;
+  font-size: 26px;
+}
+.pf-modal .dialogBody {
+  padding: 30px;
+  display: grid;
+  gap: 16px;
+}
+.pf-modal .pf-sequence,
+.pf-modal .pf-end {
+  margin-top: 0;
+}
+dialog.pf-picker {
+  width: 850px;
+  overflow: hidden;
+}
+.pf-picker .dialogBody {
+  height: min(88dvh, 850px);
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.pf-search {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  gap: 7px;
+}
+.pf-tray {
+  gap: 7px;
+  min-height: 46px;
+}
+.pf-tray button:not(.textBtn) {
+  position: relative;
+  width: 46px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.pf-tray svg {
+  width: 16px;
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: #111b;
+  color: white;
+  height: 16px;
+}
+.pf-tray .textBtn {
+  margin-left: auto;
+}
+.pf-pool {
+  grid-auto-rows: max-content;
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: 4px;
+}
+.pf-pool p,
+.pf-pool .outline {
+  grid-column: 1/-1;
+}
+.pf-pool button[aria-pressed] {
+  width: 100%;
+  align-self: start;
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.pf-pool button[aria-pressed='true'] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.pf-pool b {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+}
+@media (max-width: 1030px) {
+  .pf-feature {
+    gap: 3vw;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pf-about .pf-line {
+    gap: 9px;
+  }
+  .pf-about .outline,
+  .pf-about .primary {
+    padding-inline: 16px;
+  }
+  .pf-desk .pf-sequence {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pf-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-artboard {
+    aspect-ratio: 0.97;
+  }
+}
+@media (max-width: 780px) {
+  .pf-feature,
+  .pf-desk,
+  .pf-share {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .pf-about h1 {
+    font-size: 44px;
+    margin: 12px 0;
+  }
+  .pf-artboard {
+    aspect-ratio: 1.28;
+  }
+  .pf-stats {
+    margin: 16px 0 20px;
+  }
+  .pf-stats b {
+    font-size: 35px;
+  }
+  .pf-line.pf-related {
+    margin-top: 10px;
+    gap: 16px;
+  }
+  .pf-about .pf-line button {
+    font-size: 14px;
+  }
+  .pf-about .pf-line svg {
+    width: 17px;
+  }
+  .pf-heading,
+  .pf-line {
+    gap: 10px;
+  }
+  .pf-share,
+  .pf-modal .dialogBody {
+    padding: 18px;
+  }
+  .pf-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-search input {
+    grid-column: 1/-1;
+  }
+  .pf-pool {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pf-sequence {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pf-tray button:not(.textBtn) {
+    width: 11%;
+  }
+  .pf-tray {
+    gap: 4px;
+    min-height: 32px;
+  }
+  .pf-saved {
+    padding-top: 20px;
+  }
+  .pf-settings {
+    gap: 16px;
+  }
+  .pf-editor .outline,
+  .pf-reader .outline,
+  .pf-editor .primary,
+  .pf-reader .primary,
+  .pf-modal .primary,
+  .pf-modal .outline {
+    padding-inline: 15px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .pf-share {
+    gap: 8px;
+  }
+}
+@media (max-width: 560px) {
+  .pf-shelf {
+    grid-template-columns: 1fr;
+  }
+  .pf-pool {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pf-artboard {
+    gap: 9px;
+    grid-template-columns: minmax(0, 1fr) 14%;
+  }
+  .pf-line.pf-related {
+    gap: 12px;
+  }
+  .pf-editor .textBtn,
+  .pf-reader .textBtn,
+  .pf-page .textBtn,
+  .pf-modal .textBtn {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .pf-heading .pf-line {
+    gap: 12px;
+  }
+  .pf-chapters .pf-end .pf-line {
+    justify-content: flex-end;
+  }
+  .pf-chapter .pf-heading {
+    flex-wrap: wrap;
+  }
+  .pf-chapter .pf-heading .pf-note {
+    font-size: 13px;
+  }
+  .pf-chapter .pf-heading .textBtn {
+    margin-left: auto;
+  }
+}
+@media (max-height: 570px) {
+  dialog.pf-picker {
+    overflow: auto;
+  }
+  .pf-picker .dialogBody {
+    height: auto;
+    grid-template-rows: auto;
+  }
+  .pf-picker .pf-pool {
+    max-height: 48dvh;
+  }
+}
+
+.pf-reader > .pf-heading {
+  margin-bottom: 22px;
+}
+.pf-saved .pf-heading .pf-line,
+.pf-start .pf-line {
+  gap: 24px;
+}
+.pf-chapterline input {
+  flex: 1;
+}
+.pf-missing h1 {
+  font-size: clamp(32px, 4vw, 54px);
+}
+@media (max-width: 600px) {
+  .pf-editor > .pf-heading {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+  }
+  .pf-editor > .pf-heading > .pf-line {
+    display: contents;
+  }
+  .pf-editor > .pf-heading > .pf-line > .outline {
+    grid-area: 1/2;
+    justify-self: end;
+    min-height: 40px;
+  }
+  .pf-editor > .pf-heading > .pf-line > .textBtn:first-child {
+    justify-self: start;
+  }
+  .pf-editor > .pf-heading > .pf-line > .textBtn:nth-child(2) {
+    justify-self: end;
+  }
+  .pf-editor > .pf-heading > .pf-line > .textBtn:lang(en) {
+    white-space: normal;
+    line-height: 1.2;
+    text-align: left;
+    max-width: 140px;
+  }
+  .pf-desk {
+    margin-top: 12px;
+  }
+  .pf-saved .pf-heading .pf-line {
+    gap: 12px;
+  }
+  main.pf-reader > .pf-heading h1:lang(zh),
+  main.pf-reader > .pf-heading h1:lang(en) {
+    font-size: 26px;
+  }
+  .pf-artboard:has(.pf-thumbs button:nth-child(6)) {
+    aspect-ratio: 1.14;
+  }
+}
+
+.pf-tabs button span + span {
+  display: none;
+}
+@media (max-width: 830px) {
+  .wrap .pf-tabs {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .pf-tabs button span:first-child {
+    display: none;
+  }
+  .pf-tabs button span + span {
+    display: inline;
+  }
+}
+@media (max-width: 499px) {
+  .wrap .pf-tabs:lang(en) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px 6px;
+  }
+  .wrap .pf-tabs:lang(en) button {
+    min-height: 39px;
+  }
+}

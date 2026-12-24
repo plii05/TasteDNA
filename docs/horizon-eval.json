@@ -1,0 +1,128 @@
+{
+  "format": "TasteDNA/horizon-evaluation",
+  "version": "3.2.0",
+  "simulated": true,
+  "design": {
+    "profiles": 64,
+    "candidates": 304,
+    "relevant": 38,
+    "depth": 10,
+    "feedback": 6,
+    "seedBase": 310123,
+    "seedStride": 101,
+    "fixedTime": "2026-12-23T00:00:00.000Z",
+    "diversity": 0.35,
+    "bootstrapSeed": 310133,
+    "openedRanks": [
+      1,
+      4,
+      7
+    ],
+    "baseline": "v3.1 feedbackFixture and learnFeed after six ratings. Same held-out works for both rankings.",
+    "adaptive": "v3.2 with automatic exploration, repeat suppression on, no domain focus and no opens in the held-out set.",
+    "labels": "Top eighth by independent simulated utility from two latent directed attributes plus item noise. Uses shared visual features, not ranking outputs.",
+    "steady": "Same preference as the past history and browsing.",
+    "shift": "Fresh preference after the last eight opens.",
+    "noisy": "Same shift with exactly two of six directions flipped at random per profile.",
+    "metrics": "Means over profiles. Hit rate counts lists with a match, precision counts the share of matches and domains counts distinct categories in the top ten.",
+    "changed": "New works in the top ten compared with v3.1. Quota and inserted count planned and actual exploration slots.",
+    "ndcgChange": "v3.2 minus v3.1, paired 95% percentile bootstrap with 2000 profile resamples. Counts compare unrounded NDCG@10.",
+    "revisit": "Separate repeat test. Mark v3.1 ranks 1, 4 and 7 as opened, keep the learned order fixed, and compare the fraction of top-ten slots with those IDs.",
+    "limitations": "Synthetic ratings and shared visual features. Fixed opens do not model natural browsing. Results cannot establish user satisfaction."
+  },
+  "scenarios": {
+    "steady": {
+      "baseline": {
+        "ndcg": 0.527914,
+        "hitRate": 0.984375,
+        "precision": 0.5125,
+        "domains": 5.3125
+      },
+      "adaptive": {
+        "ndcg": 0.488453,
+        "hitRate": 0.96875,
+        "precision": 0.459375,
+        "domains": 7.421875
+      },
+      "changed": 2.21875,
+      "quota": 2.09375,
+      "inserted": 2.09375,
+      "ndcgChange": {
+        "delta": -0.039462,
+        "low": -0.055754,
+        "high": -0.023152
+      },
+      "counts": {
+        "better": 13,
+        "tied": 2,
+        "worse": 49
+      },
+      "revisit": {
+        "before": 0.3,
+        "after": 0
+      }
+    },
+    "shift": {
+      "baseline": {
+        "ndcg": 0.15887,
+        "hitRate": 0.65625,
+        "precision": 0.142187,
+        "domains": 5.25
+      },
+      "adaptive": {
+        "ndcg": 0.141708,
+        "hitRate": 0.5625,
+        "precision": 0.117187,
+        "domains": 7.5
+      },
+      "changed": 2.25,
+      "quota": 2.09375,
+      "inserted": 2.09375,
+      "ndcgChange": {
+        "delta": -0.017162,
+        "low": -0.027878,
+        "high": -0.007448
+      },
+      "counts": {
+        "better": 6,
+        "tied": 31,
+        "worse": 27
+      },
+      "revisit": {
+        "before": 0.3,
+        "after": 0
+      }
+    },
+    "noisy": {
+      "baseline": {
+        "ndcg": 0.10391,
+        "hitRate": 0.5,
+        "precision": 0.104688,
+        "domains": 5.5
+      },
+      "adaptive": {
+        "ndcg": 0.094085,
+        "hitRate": 0.453125,
+        "precision": 0.092187,
+        "domains": 7.53125
+      },
+      "changed": 2.109375,
+      "quota": 2.015625,
+      "inserted": 2.015625,
+      "ndcgChange": {
+        "delta": -0.009825,
+        "low": -0.01905,
+        "high": -0.001187
+      },
+      "counts": {
+        "better": 7,
+        "tied": 35,
+        "worse": 22
+      },
+      "revisit": {
+        "before": 0.3,
+        "after": 0
+      }
+    }
+  }
+}

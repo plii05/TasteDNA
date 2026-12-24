@@ -1,0 +1,135 @@
+.color-toggle,
+.color-toggle button,
+.color-controls,
+.color-custom {
+  display: flex;
+  align-items: center;
+}
+.color-toggle button {
+  gap: 6px;
+  white-space: nowrap;
+}
+.color-toggle button[aria-expanded='true'] {
+  color: var(--ink);
+  border-color: currentColor;
+}
+.color-toggle button.color-clear {
+  padding-inline: 6px;
+}
+.color-toggle b {
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.color-toggle .lucide,
+.color-toggle i {
+  width: 16px;
+  height: 16px;
+}
+.color-toggle i,
+.color-swatches i {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #0002;
+}
+.color-panel {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding-block: 10px 5px;
+}
+.color-controls {
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.color-swatches {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  width: min(100%, 504px);
+}
+.color-swatches button,
+.color-custom label {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+}
+.color-swatches i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+}
+.color-swatches button:hover i,
+.color-swatches button[aria-pressed='true'] i {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+.color-swatches .lucide {
+  background: var(--paper);
+  color: var(--ink);
+  height: 16px;
+  width: 16px;
+  padding: 2px;
+  border-radius: 50%;
+  stroke-width: 3;
+}
+.color-custom {
+  border-radius: 9px;
+  background: var(--soft);
+  max-width: 100%;
+  padding: 2px;
+  gap: 4px;
+}
+.color-custom label {
+  position: relative;
+  width: 40px;
+}
+.color-custom label:focus-within {
+  outline: 2px solid var(--red);
+}
+.color-custom input[type='color'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.color-custom input[type='text'] {
+  width: 6em;
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.color-panel .color-custom button {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.color-panel .color-custom button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.color-panel p {
+  font-size: 14px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.color-panel p[role='alert'] {
+  color: var(--ink);
+  font-weight: 550;
+}
+@media (max-width: 530px) {
+  .color-swatches {
+    grid-template-columns: repeat(6, 1fr);
+    row-gap: 5px;
+  }
+  .color-custom {
+    width: 100%;
+  }
+}

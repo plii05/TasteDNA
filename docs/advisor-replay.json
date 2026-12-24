@@ -1,0 +1,916 @@
+{
+  "format": "TasteDNA/advisor-replay",
+  "version": "3.4.0",
+  "design": {
+    "gallery": 608,
+    "depth": 5,
+    "method": "Fixed bilingual conversations replayed without a profile. Check requested controls, retained filters, references, candidate eligibility and safe rejection.",
+    "movement": "Mean of up to five leading works, rounded to six decimals. Axes 0, 1, 2, 3 and 7 measure saturation, warmth, brightness, complexity and energy. Positive sign requests an increase. Compare each turn with the immediately preceding result.",
+    "scope": "Selected local regression cases. No judgments of visual quality or user satisfaction."
+  },
+  "summary": {
+    "dialogues": 10,
+    "turns": {
+      "total": 24,
+      "passed": 24,
+      "rate": 1
+    },
+    "refinements": {
+      "total": 22,
+      "passed": 22,
+      "rate": 1
+    },
+    "rejections": {
+      "total": 2,
+      "passed": 2,
+      "rate": 1
+    },
+    "direction": {
+      "total": 12,
+      "requested": 11,
+      "unchanged": 1,
+      "opposite": 0,
+      "unavailable": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "rain-cool",
+      "language": "zh",
+      "query": "低饱和、清冷、有电影感的城市雨夜",
+      "initial": {
+        "candidates": 14,
+        "top": [
+          "a14802",
+          "p4572",
+          "a14854",
+          "p20508",
+          "a4304"
+        ]
+      },
+      "turns": [
+        {
+          "message": "再冷一点",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "低饱和、清冷、有电影感的城市雨夜",
+          "candidates": 14,
+          "top": [
+            "p4572",
+            "a14802",
+            "a14854",
+            "p20508",
+            "a4072"
+          ],
+          "entered": [
+            "a4072"
+          ],
+          "left": [
+            "a4304"
+          ],
+          "reference": null,
+          "focus": null,
+          "movement": {
+            "axis": 1,
+            "sign": -1,
+            "from": 0.08042,
+            "to": 0.062,
+            "direction": "requested"
+          }
+        },
+        {
+          "message": "不要人物",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "低饱和、清冷、有电影感的城市雨夜，不要 人物",
+          "candidates": 7,
+          "top": [
+            "p4572",
+            "a14854",
+            "p20508",
+            "a4072",
+            "a4304"
+          ],
+          "entered": [
+            "a4304"
+          ],
+          "left": [
+            "a14802"
+          ],
+          "reference": null,
+          "focus": null
+        },
+        {
+          "message": "再冷些",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "低饱和、清冷、有电影感的城市雨夜，不要 人物",
+          "candidates": 7,
+          "top": [
+            "p4572",
+            "a14854",
+            "p20508",
+            "a4072",
+            "a2575"
+          ],
+          "entered": [
+            "a2575"
+          ],
+          "left": [
+            "a4304"
+          ],
+          "reference": null,
+          "focus": null,
+          "movement": {
+            "axis": 1,
+            "sign": -1,
+            "from": 0.07482,
+            "to": 0.0666,
+            "direction": "requested"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cinema-layout",
+      "language": "zh",
+      "query": "电影感的照片",
+      "initial": {
+        "candidates": 432,
+        "top": [
+          "a14854",
+          "a12342",
+          "p9408",
+          "p20508",
+          "n61000"
+        ]
+      },
+      "turns": [
+        {
+          "message": "以第 2 张为参考",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "电影感的照片",
+          "candidates": 431,
+          "top": [
+            "n61183",
+            "p11090",
+            "a14854",
+            "n61000",
+            "f22312"
+          ],
+          "entered": [
+            "n61183",
+            "p11090",
+            "f22312"
+          ],
+          "left": [
+            "a12342",
+            "p9408",
+            "p20508"
+          ],
+          "reference": "a12342",
+          "focus": "balanced"
+        },
+        {
+          "message": "保留构图，换成暖色",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "电影感的照片",
+          "candidates": 431,
+          "top": [
+            "n61021",
+            "p6676",
+            "l7757",
+            "n61071",
+            "f3992"
+          ],
+          "entered": [
+            "n61021",
+            "p6676",
+            "l7757",
+            "n61071",
+            "f3992"
+          ],
+          "left": [
+            "n61183",
+            "p11090",
+            "a14854",
+            "n61000",
+            "f22312"
+          ],
+          "reference": "a12342",
+          "focus": "layout",
+          "movement": {
+            "axis": 1,
+            "sign": 1,
+            "from": 0.13798,
+            "to": 0.99358,
+            "direction": "requested"
+          }
+        }
+      ]
+    },
+    {
+      "id": "forest-phone",
+      "language": "zh",
+      "query": "横图，森林",
+      "initial": {
+        "candidates": 28,
+        "top": [
+          "p4199",
+          "n61035",
+          "n61038",
+          "n61042",
+          "n61055"
+        ]
+      },
+      "turns": [
+        {
+          "message": "更适合做手机壁纸",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "森林，手机壁纸",
+          "candidates": 10,
+          "top": [
+            "p1984",
+            "p1973",
+            "n61045",
+            "g9171310",
+            "r149658"
+          ],
+          "entered": [
+            "p1984",
+            "p1973",
+            "n61045",
+            "g9171310",
+            "r149658"
+          ],
+          "left": [
+            "p4199",
+            "n61035",
+            "n61038",
+            "n61042",
+            "n61055"
+          ],
+          "reference": null,
+          "focus": null
+        },
+        {
+          "message": "不要有行人",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "森林，手机壁纸，不要 人物",
+          "candidates": 6,
+          "top": [
+            "p1984",
+            "n61045",
+            "r149658",
+            "n61044",
+            "g9193322"
+          ],
+          "entered": [
+            "n61044",
+            "g9193322"
+          ],
+          "left": [
+            "p1973",
+            "g9171310"
+          ],
+          "reference": null,
+          "focus": null
+        }
+      ]
+    },
+    {
+      "id": "architecture-palette",
+      "language": "zh",
+      "query": "建筑，不要人物",
+      "initial": {
+        "candidates": 41,
+        "top": [
+          "a24917",
+          "a7345",
+          "a24919",
+          "a834",
+          "a6481"
+        ]
+      },
+      "turns": [
+        {
+          "message": "低饱和一点",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "建筑，不要人物",
+          "candidates": 41,
+          "top": [
+            "a7345",
+            "a23378",
+            "a6481",
+            "a10461",
+            "a834"
+          ],
+          "entered": [
+            "a23378",
+            "a10461"
+          ],
+          "left": [
+            "a24917",
+            "a24919"
+          ],
+          "reference": null,
+          "focus": null,
+          "movement": {
+            "axis": 0,
+            "sign": -1,
+            "from": 0.45608,
+            "to": 0.09162,
+            "direction": "requested"
+          }
+        },
+        {
+          "message": "保留配色",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "建筑，不要人物",
+          "candidates": 40,
+          "top": [
+            "a10461",
+            "a4108",
+            "a23378",
+            "a9046",
+            "a2347"
+          ],
+          "entered": [
+            "a4108",
+            "a9046",
+            "a2347"
+          ],
+          "left": [
+            "a7345",
+            "a6481",
+            "a834"
+          ],
+          "reference": "a7345",
+          "focus": "color"
+        }
+      ]
+    },
+    {
+      "id": "coast-recovery",
+      "language": "zh",
+      "query": "海边照片，不要人物",
+      "initial": {
+        "candidates": 23,
+        "top": [
+          "p7523",
+          "p6061",
+          "p19970",
+          "p870",
+          "p3422"
+        ]
+      },
+      "turns": [
+        {
+          "message": "以第99张为参考",
+          "expectedRejection": true,
+          "issue": "index",
+          "passed": true,
+          "errors": [],
+          "query": "海边照片，不要人物",
+          "candidates": 23,
+          "top": [
+            "p7523",
+            "p6061",
+            "p19970",
+            "p870",
+            "p3422"
+          ],
+          "entered": [],
+          "left": [],
+          "reference": null,
+          "focus": null
+        },
+        {
+          "message": "亮一点",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "海边照片，不要人物",
+          "candidates": 23,
+          "top": [
+            "p3422",
+            "p870",
+            "p1198",
+            "p7523",
+            "p19970"
+          ],
+          "entered": [
+            "p1198"
+          ],
+          "left": [
+            "p6061"
+          ],
+          "reference": null,
+          "focus": null,
+          "movement": {
+            "axis": 2,
+            "sign": 1,
+            "from": 0.56204,
+            "to": 0.68144,
+            "direction": "requested"
+          }
+        },
+        {
+          "message": "再简洁一点",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "海边照片，不要人物",
+          "candidates": 23,
+          "top": [
+            "p3422",
+            "p870",
+            "p1198",
+            "p7523",
+            "p19970"
+          ],
+          "entered": [],
+          "left": [],
+          "reference": null,
+          "focus": null,
+          "movement": {
+            "axis": 3,
+            "sign": -1,
+            "from": 0.1291,
+            "to": 0.1291,
+            "direction": "unchanged"
+          }
+        }
+      ]
+    },
+    {
+      "id": "city-night",
+      "language": "en",
+      "query": "City at night",
+      "initial": {
+        "candidates": 14,
+        "top": [
+          "a14802",
+          "a4072",
+          "p4572",
+          "a2575",
+          "a11893"
+        ]
+      },
+      "turns": [
+        {
+          "message": "Without people",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "City at night, without People",
+          "candidates": 7,
+          "top": [
+            "a4072",
+            "p4572",
+            "a2575",
+            "a14854",
+            "a4304"
+          ],
+          "entered": [
+            "a14854",
+            "a4304"
+          ],
+          "left": [
+            "a14802",
+            "a11893"
+          ],
+          "reference": null,
+          "focus": null
+        },
+        {
+          "message": "Make it a little cooler",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "City at night, without People",
+          "candidates": 7,
+          "top": [
+            "p4572",
+            "a4072",
+            "a14854",
+            "a2575",
+            "p20508"
+          ],
+          "entered": [
+            "p20508"
+          ],
+          "left": [
+            "a4304"
+          ],
+          "reference": null,
+          "focus": null,
+          "movement": {
+            "axis": 1,
+            "sign": -1,
+            "from": 0.07646,
+            "to": 0.0666,
+            "direction": "requested"
+          }
+        }
+      ]
+    },
+    {
+      "id": "forest-crop",
+      "language": "en",
+      "query": "Landscape orientation, forest",
+      "initial": {
+        "candidates": 28,
+        "top": [
+          "p4199",
+          "n61035",
+          "n61038",
+          "n61042",
+          "n61055"
+        ]
+      },
+      "turns": [
+        {
+          "message": "Make it a phone wallpaper",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "Forest, Phone wallpaper",
+          "candidates": 10,
+          "top": [
+            "p1984",
+            "p1973",
+            "n61045",
+            "g9171310",
+            "r149658"
+          ],
+          "entered": [
+            "p1984",
+            "p1973",
+            "n61045",
+            "g9171310",
+            "r149658"
+          ],
+          "left": [
+            "p4199",
+            "n61035",
+            "n61038",
+            "n61042",
+            "n61055"
+          ],
+          "reference": null,
+          "focus": null
+        },
+        {
+          "message": "A bit more vivid",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "Forest, Phone wallpaper",
+          "candidates": 10,
+          "top": [
+            "n61045",
+            "p1984",
+            "g9171310",
+            "g9193322",
+            "p1973"
+          ],
+          "entered": [
+            "g9193322"
+          ],
+          "left": [
+            "r149658"
+          ],
+          "reference": null,
+          "focus": null,
+          "movement": {
+            "axis": 0,
+            "sign": 1,
+            "from": 0.51992,
+            "to": 0.63406,
+            "direction": "requested"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference-switch",
+      "language": "en",
+      "query": "Photos without red",
+      "initial": {
+        "candidates": 365,
+        "top": [
+          "p11927",
+          "l5974",
+          "s50113",
+          "p18478",
+          "s50045"
+        ]
+      },
+      "turns": [
+        {
+          "message": "Use the third image as a reference",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "Photos without red",
+          "candidates": 364,
+          "top": [
+            "p18478",
+            "s50021",
+            "p11927",
+            "s50120",
+            "l5974"
+          ],
+          "entered": [
+            "s50021",
+            "s50120"
+          ],
+          "left": [
+            "s50113",
+            "s50045"
+          ],
+          "reference": "s50113",
+          "focus": "balanced"
+        },
+        {
+          "message": "Keep the composition, make it warmer",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "Photos without red",
+          "candidates": 364,
+          "top": [
+            "f3992",
+            "l7594",
+            "p6676",
+            "l7757",
+            "f23676"
+          ],
+          "entered": [
+            "f3992",
+            "l7594",
+            "p6676",
+            "l7757",
+            "f23676"
+          ],
+          "left": [
+            "p18478",
+            "s50021",
+            "p11927",
+            "s50120",
+            "l5974"
+          ],
+          "reference": "s50113",
+          "focus": "layout",
+          "movement": {
+            "axis": 1,
+            "sign": 1,
+            "from": 0.5755,
+            "to": 0.98634,
+            "direction": "requested"
+          }
+        },
+        {
+          "message": "A bit darker",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "Photos without red",
+          "candidates": 364,
+          "top": [
+            "f3992",
+            "s16062",
+            "a11887",
+            "p6676",
+            "l7594"
+          ],
+          "entered": [
+            "s16062",
+            "a11887"
+          ],
+          "left": [
+            "l7757",
+            "f23676"
+          ],
+          "reference": "s50113",
+          "focus": "layout",
+          "movement": {
+            "axis": 2,
+            "sign": -1,
+            "from": 0.48436,
+            "to": 0.27714,
+            "direction": "requested"
+          }
+        }
+      ]
+    },
+    {
+      "id": "architecture-simple",
+      "language": "en",
+      "query": "Architecture",
+      "initial": {
+        "candidates": 64,
+        "top": [
+          "a24917",
+          "a11893",
+          "a24439",
+          "a7345",
+          "a11887"
+        ]
+      },
+      "turns": [
+        {
+          "message": "Make it simpler",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "Architecture",
+          "candidates": 64,
+          "top": [
+            "a24917",
+            "a24919",
+            "a14854",
+            "a24439",
+            "a10254"
+          ],
+          "entered": [
+            "a24919",
+            "a14854",
+            "a10254"
+          ],
+          "left": [
+            "a11893",
+            "a7345",
+            "a11887"
+          ],
+          "reference": null,
+          "focus": null,
+          "movement": {
+            "axis": 3,
+            "sign": -1,
+            "from": 0.6423,
+            "to": 0.1811,
+            "direction": "requested"
+          }
+        },
+        {
+          "message": "No people",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "Architecture, without People",
+          "candidates": 41,
+          "top": [
+            "a24917",
+            "a24919",
+            "a14854",
+            "a6481",
+            "a10254"
+          ],
+          "entered": [
+            "a6481"
+          ],
+          "left": [
+            "a24439"
+          ],
+          "reference": null,
+          "focus": null
+        }
+      ]
+    },
+    {
+      "id": "beach-recovery",
+      "language": "en",
+      "query": "Beach photos without people",
+      "initial": {
+        "candidates": 23,
+        "top": [
+          "p7523",
+          "p6061",
+          "p19970",
+          "p870",
+          "p3422"
+        ]
+      },
+      "turns": [
+        {
+          "message": "qzxvklmn",
+          "expectedRejection": true,
+          "issue": "unknown",
+          "passed": true,
+          "errors": [],
+          "query": "Beach photos without people",
+          "candidates": 23,
+          "top": [
+            "p7523",
+            "p6061",
+            "p19970",
+            "p870",
+            "p3422"
+          ],
+          "entered": [],
+          "left": [],
+          "reference": null,
+          "focus": null
+        },
+        {
+          "message": "More muted",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "Beach photos without people",
+          "candidates": 23,
+          "top": [
+            "p3422",
+            "p1198",
+            "p6061",
+            "p7523",
+            "p19970"
+          ],
+          "entered": [
+            "p1198"
+          ],
+          "left": [
+            "p870"
+          ],
+          "reference": null,
+          "focus": null,
+          "movement": {
+            "axis": 0,
+            "sign": -1,
+            "from": 0.57616,
+            "to": 0.4538,
+            "direction": "requested"
+          }
+        },
+        {
+          "message": "Keep the colors",
+          "expectedRejection": false,
+          "issue": null,
+          "passed": true,
+          "errors": [],
+          "query": "Beach photos without people",
+          "candidates": 22,
+          "top": [
+            "p1198",
+            "n61033",
+            "n61152",
+            "n61123",
+            "n61031"
+          ],
+          "entered": [
+            "n61033",
+            "n61152",
+            "n61123",
+            "n61031"
+          ],
+          "left": [
+            "p3422",
+            "p6061",
+            "p7523",
+            "p19970"
+          ],
+          "reference": "p3422",
+          "focus": "color"
+        }
+      ]
+    }
+  ]
+}
