@@ -40,7 +40,7 @@ services:
     restart: unless-stopped
 
   media-worker:
-    image: tastedna:5.0.0-rc.1
+    image: tastedna:5.0.0-rc.2
     pull_policy: never
     entrypoint: ["python", "-m", "backend.media"]
     command: []
