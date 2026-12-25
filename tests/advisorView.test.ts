@@ -81,3 +81,21 @@ test('Framing stays within landscape, portrait, square and extreme image bounds'
       }
   assert.deepEqual(cropArea(800, 534, '1:1', 50), { x: 133, y: 0, width: 534, height: 534 })
 })
+
+test('Vision lab retains local comparisons offline and asks for provider-specific consent only when configured', () => {
+  const offline = render()
+  assert.match(offline, /多模态视觉分析/)
+  assert.match(offline, /本机图像比较/)
+  assert.match(offline, /本版本继续提供本机比较/)
+  assert.doesNotMatch(offline, /发送并生成报告|Anthropic/)
+  const guest = render({ vision: 'anthropic' })
+  assert.match(guest, /登录后使用.*Anthropic/)
+  assert.doesNotMatch(guest, /发送并生成报告/)
+  const member = render({ vision: 'anthropic', owner: 'private-owner', target: Array(8).fill(0.5) })
+  assert.match(member, /附上我的八维审美偏好/)
+  assert.match(member, /允许服务端将本次报告缓存/)
+  assert.match(member, /我有权提交这些图片/)
+  assert.match(member, /disabled="".*发送并生成报告/)
+  assert.doesNotMatch(member, /private-owner|checked=""/)
+  assert.match(render({ tools: { ...basic.tools, zh: false } }), /Multimodal vision lab/)
+})

@@ -2,7 +2,9 @@ import '@fontsource-variable/dm-sans/wght.css'
 import '@fontsource/cormorant-garamond/latin-500.css'
 import '@fontsource/cormorant-garamond/latin-500-italic.css'
 import './globals.css'
+export const viewport = { themeColor: '#faf9f6', viewportFit: 'cover' }
 export const metadata = {
+  manifest: '/manifest.webmanifest',
   icons: {
     icon: { url: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
     apple: { url: '/apple-touch-icon.png', sizes: '180x180' },

@@ -1,4 +1,4 @@
-import { byId } from './gallery'
+import { byId } from './studioGallery'
 import {
   size,
   type Layer,

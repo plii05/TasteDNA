@@ -1,3 +1,4 @@
+import { textOrder, type Method } from './hybrid'
 import type { Art } from './engine'
 import { all, proto, vectors, tags, terms } from './gallery'
 import { oklab } from './colorMatch'
@@ -7,7 +8,13 @@ import { titleTerms, type TitleTerms } from './titleIntent'
 import { catalogNames, normalize } from './searchCatalog'
 import { briefCandidates, buildBriefReader, hasColor } from './briefSearch'
 
-export type VisualQuery = { query: string; hidden: string[]; muted: string[]; zh: boolean }
+export type VisualQuery = {
+  method?: Method
+  query: string
+  hidden: string[]
+  muted: string[]
+  zh: boolean
+}
 
 // These terms use measured properties rather than fabricated CLIP vectors.
 const labels: Record<string, [string, string]> = {
@@ -431,7 +438,7 @@ const nonTopics = new Set([
   'warm',
   'cool',
 ])
-export function visualIntent({ query, hidden, muted, zh }: VisualQuery) {
+export function visualIntent({ query, hidden, muted, zh, method }: VisualQuery) {
   const { parts, titles } = parse(query)
   const names = { ...labels }
   for (const [id, { word }] of titles) names[id] = [word, word]
@@ -463,8 +470,22 @@ export function visualIntent({ query, hidden, muted, zh }: VisualQuery) {
           .sort((a, b) => b.score - a.score)
           .map((x) => x.a)
       : acceptable
+  const order =
+    method && method !== 'original' && chips.length
+      ? textOrder(
+          items,
+          method,
+          want,
+          avoid,
+          (id, a) => !!titles.get(id)?.ids.has(a.id),
+          semantic,
+          (id, a) =>
+            axes[id]?.(a) ?? Number(extraHue.has(id) ? measured(a).hues.has(id) : hasColor(a, id)),
+        )
+      : undefined
   return {
-    items,
+    items: order?.items ?? items,
+    breakdown: order?.breakdown,
     chips: chips.map((c) => ({
       ...c,
       soft: titles.has(c.id)

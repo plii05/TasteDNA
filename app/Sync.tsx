@@ -559,8 +559,8 @@ export default function Sync({ state, close, onRestore, onSynced }: Props) {
                   <p>
                     {remote.state && t('两端记录不同。', 'Your copies differ. ')}
                     {t(
-                      '同步会替换目标端的记录，包含主页资料、作品集及历史版本、日历选图和随笔、灵感夹、灵感板备注、画册草稿、布局和实验配方，不含个人图库、混合展览、参考图、好友码和本机风格筛选。退出登录后，本机记录仍会保留。',
-                      'Sync includes your profile, portfolios and their previous versions, calendar entries and notes, shortlist, board notes, photo books, layouts and studio recipes. Personal photos, mixed shows, reference images, friend codes and style filters stay local. Signing out keeps local records.',
+                      '同步会替换目标端的记录，包含主页资料、作品集及历史版本、日历选图和随笔、灵感夹、灵感板备注、画册草稿、布局和实验配方，不含个人图库、混合展览、参考图、好友码和本机风格筛选。创作工程请前往创作中心单独同步。退出登录后，本机记录仍会保留。',
+                      'Sync includes your profile, portfolios and their previous versions, calendar entries and notes, shortlist, board notes, photo books, layouts and studio recipes. Personal photos, mixed shows, reference images, friend codes and style filters stay local. Sync design projects separately in Creative studio. Signing out keeps local records.',
                     )}
                   </p>
                   <div className="actions">

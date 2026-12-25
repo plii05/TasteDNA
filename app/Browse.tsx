@@ -10,6 +10,7 @@ import { RankGuide, RankWhy } from './RankGuide'
 import { trialArm, activePulse, subscribePulse } from '../lib/pulseRecorder'
 import { usePulseGrid } from './usePulseGrid'
 import { PulseStrip } from './Pulse'
+import SessionLab from './SessionLab'
 import Persona from './Persona'
 import Tuning from './Tuning'
 import { eligible } from '../lib/recipes'
@@ -683,6 +684,11 @@ export function Feed({
     )
     return () => cancelAnimationFrame(tick)
   }, [tuneJump])
+  const [session, startSession] = useState<{ pool: Art[]; scope: string }>()
+  const sessionScope = JSON.stringify([hidden, muted, tools.synced?.owner])
+  useEffect(() => {
+    if (session && session.scope !== sessionScope) startSession(undefined)
+  }, [session, sessionScope])
   const [manual, set] = useState<number>()
   // Keep the list in place when returning from a lightbox. New views only
   // enter the order on a fresh visit or when explicitly applied.
@@ -869,6 +875,9 @@ export function Feed({
       body: JSON.stringify({ recommendation_id: remote.logId, image_id: art.id, action }),
     }).catch(() => {})
   }
+  if (session && session.scope === sessionScope)
+    return <SessionLab pool={session.pool} tools={tools} exit={() => startSession(undefined)} />
+  const sessionPool = result?.items.filter((a) => !tools.saved.includes(a.id)) ?? []
   return (
     <main className="wrap inner">
       <div className="between intro">
@@ -918,6 +927,31 @@ export function Feed({
           )}
         </div>
       </div>
+      {sessionPool.length > 6 && (
+        <section className="td43">
+          <header>
+            <strong>{t('即时推荐实验', 'Live recommendations')}</strong>
+            <button
+              className="session-start"
+              onClick={() => startSession({ pool: sessionPool, scope: sessionScope })}
+            >
+              {t('开始体验', 'Start session')}
+            </button>
+          </header>
+          <p>
+            {t(
+              '每轮 6 张，先预热，再交替体验本机基础排序与即时学习。最多 7 轮，可随时结束。',
+              'Six works per batch. Warm up, then compare local base and adaptive rankings for up to seven batches.',
+            )}
+          </p>
+          <small>
+            {t(
+              '记录本页曝光、打开、收藏与反馈，退出即清空。收藏照常保留。实验不写入推荐研究。',
+              'Views, opens, saves and feedback stay in this page until exit. Saves persist. This session is separate from the study.',
+            )}
+          </small>
+        </section>
+      )}
       {study && <PulseStrip zh={z} show={study} eligible={eligibleStudy} />}
       {exploration && (
         <div className="hz32-strip">

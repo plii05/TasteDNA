@@ -1,5 +1,5 @@
 import { type Mood, size } from './moodTypes'
-import { byId } from './gallery'
+import { byId } from './studioGallery'
 import { boardColors } from './poster'
 import { brandZip } from './brandZip'
 import { loadImages, exportBoard } from './moodRender'

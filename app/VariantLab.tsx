@@ -18,7 +18,7 @@ import {
   Palette,
   Type,
 } from 'lucide-react'
-import { byId, workTitle, path } from '../lib/gallery'
+import { byId, workTitle, path } from '../lib/studioGallery'
 import { size, type Mood } from '../lib/moodTypes'
 import { idsOf } from '../lib/moodProject'
 import { drawBoard, clippedNotes } from '../lib/moodRender'

@@ -5,7 +5,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY app ./app
 COPY lib ./lib
-COPY scripts/simulate.ts ./scripts/simulate.ts
+COPY scripts/simulate.ts scripts/pwa.mjs ./scripts/
 COPY public ./public
 COPY tsconfig.json next-env.d.ts next.config.mjs ./
 COPY docs/gallery-audit.json docs/performance.json docs/rank-v3.json docs/feedback-eval.json docs/horizon-eval.json docs/retrieval-eval.json docs/advisor-replay.json ./docs/

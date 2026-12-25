@@ -1,6 +1,6 @@
 import { contrast, readable } from './brandEngine'
 import { titleSerif, type Kit } from './brandTypes'
-import { byId } from './gallery'
+import { byId } from './studioGallery'
 import { noteLines } from './moodRender'
 import { size, type Mood, type Note, type Rect } from './moodTypes'
 

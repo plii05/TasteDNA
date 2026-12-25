@@ -35,6 +35,8 @@ import AdvisorPrint from './AdvisorPrint'
 import { StudyPair } from './PhotoStudy'
 import { Columns2 } from 'lucide-react'
 import './advisor.css'
+import VisionLab from './VisionLab'
+import type { VisionProvider } from '../lib/vision'
 
 export type SessionPhoto = {
   id?: string
@@ -51,6 +53,7 @@ type Props = Pick<AdvisorInput, 'items' | 'likes' | 'target' | 'history' | 'jour
   session: SessionPhoto
   update: (s: SessionPhoto) => void
   cloud?: boolean
+  vision?: VisionProvider
   owner?: string
   login: () => void
   visit: (p: 'photos' | 'camp' | 'test') => void
@@ -407,6 +410,15 @@ export default function Advisor(props: Props) {
           {t('放下照片，开始点评', 'Drop a photo for a critique')}
         </div>
       )}
+      <VisionLab
+        key={JSON.stringify([p?.id, !!cropped, edition, zh, props.owner, props.vision])}
+        zh={zh}
+        current={p}
+        target={target}
+        provider={props.vision}
+        owner={props.owner}
+        login={props.login}
+      />
       {p && advice && original && style ? (
         <>
           <div className="av-spread">

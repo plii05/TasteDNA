@@ -131,7 +131,7 @@ def test_frontend_capabilities_and_health(clients, monkeypatch):
         report = health.json()
         assert report["status"] == "ok" and report["images"] == GALLERY_SIZE
         assert report["categories"] == Counter(item["cat"] for item in ART)
-        assert client.get("/api/openapi.json").json()["info"]["version"] == "3.9.0"
+        assert client.get("/api/openapi.json").json()["info"]["version"] == "5.0.0-rc.1"
         assert (
             report["pgvector"] and not report["activity"] and not report["thumbnails"]
         )
@@ -1195,3 +1195,72 @@ def test_folio_versions_survive_sync_without_changing_taste(clients, data):
         data["showcase"]["folios"] = [restored]
         assert upload(first, data, 2).json()["data"] == data
         assert second.get(API + "/profile").json()["data"] == data
+
+
+def test_separate_studio_vault_cas_ownership_rollback_and_clear(clients):
+    connect, users, _ = clients
+    route = API + "/studio"
+    with connect() as a, connect() as b, connect() as other:
+        error(a.get(route), 401, "login_required")
+        user = authenticate(a, users[0])
+        authenticate(b, users[0], login=True)
+        authenticate(other, users[1])
+        assert a.get(route).json()["revision"] == 0
+        canvas = {"title": "Cover", "bg": "#ffffff", "paper": "portrait",
+                  "layout": "grid", "layers": []}
+        shelf = {"active": "p", "list": [{"key": "p", "doc": canvas, "at": 1}]}
+        payload = {"data": shelf, "expected_revision": 0}
+        first = a.put(route, json=payload)
+        assert first.status_code == 200 and first.json()["revision"] == 1
+        assert first.headers["cache-control"] == "no-store"
+        assert b.get(route).json()["current"] == shelf
+        assert other.get(route).json()["current"] is None
+        error(other.get(route, headers={"X-Profile-Owner": user["id"]}), 403, "account_changed")
+        error(b.put(route, json=payload), 409, "revision_conflict")
+        payload["expected_revision"] = 1
+        assert b.put(route, json=payload).json()["revision"] == 1
+        canvas["title"] = "Updated"
+        result = b.put(route, json=payload).json()
+        assert result["revision"] == 2 and result["previous"] == first.json()["current"]
+        assert a.get(route).json()["current"] == shelf
+        canvas["layers"] = [{"kind": "image", "id": "unlisted"}]
+        error(b.put(route, json=payload), 422, "invalid_input")
+        erase = {"current_password": users[0]["password"], "expected_revision": 2}
+        error(a.request("DELETE", route, json={**erase, "current_password": "wrong-password"}),
+              403, "invalid_password")
+        cleared = a.request("DELETE", route, json=erase).json()
+        assert cleared["revision"] == 3
+        assert cleared["current"] is None and cleared["previous"] is None
+        error(b.put(route, json={"expected_revision": 2, "data": first.json()["current"]}),
+              409, "revision_conflict")
+        assert other.get(route).json()["revision"] == 0
+
+
+def test_community_member_boundary_and_shared_edit(clients):
+    connect, users, _ = clients
+    url = API + "/community"
+    with connect() as a, connect() as b:
+        error(a.get(url), 401, "login_required")
+        u = authenticate(a, users[0])
+        authenticate(b, users[1])
+        error(b.get(url, headers={"X-Profile-Owner": u["id"]}), 403, "account_changed")
+        profile = dict(action="profile", alias="Coast", bio="", visible=True, revision=0)
+        me = a.post(url, json=profile)
+        assert me.status_code == 200 and me.headers["cache-control"] == "no-store"
+        assert u["id"] not in me.text and u["username"] not in me.text
+        peer = b.post(url, json={**profile, "alias": "Dawn"}).json()["me"]
+        images = ["f3992","f4419","f13795"]
+        bad = dict(action="create", title="Gallery", theme="forms", picks=images, visible=False)
+        error(b.post(url, json={**bad, "picks": images*2}), 422, "invalid_input")
+        key = a.post(url, json=bad).json()["rooms"][0]["id"]
+        assert not any(r["id"] == key for r in b.get(url).json()["rooms"])
+        change = dict(action="edit", room=key, picks=images[::-1], revision=1)
+        error(b.post(url, json=change), 404, "not_found")
+        a.post(url, json=dict(action="visibility", visible=True, room=key, revision=1)).raise_for_status()
+        a.post(url, json=dict(action="editor", member=peer["handle"], add=True,
+                              room=key, revision=2)).raise_for_status()
+        updated = b.post(url, json={**change, "revision": 3}).json()
+        assert next(r for r in updated["rooms"] if r["id"] == key)["picks"] == images[::-1]
+        error(a.post(url, json=change), 409, "revision_conflict")
+        a.post(url, json=dict(action="block", member=peer["handle"], add=True)).raise_for_status()
+        assert not any(r["id"] == key for r in b.get(url).json()["rooms"])

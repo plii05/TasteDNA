@@ -120,3 +120,25 @@ def test_queue_failure_does_not_break_gallery(client, services, monkeypatch):
     response = client.get(URL)
     assert response.status_code == 200
     assert response.headers["X-TasteDNA-Image"] == "original"
+
+
+def test_quarantine_and_replay(services, monkeypatch):
+    _, redis = services
+    from backend.jobs import LIMIT, Jobs
+    jobs = Jobs(redis, media.QUEUE)
+    def fail(_):
+        raise OSError("unavailable")
+    monkeypatch.setattr(media, "render", fail)
+    jobs.enqueue(ID)
+    for _ in range(LIMIT):
+        with pytest.raises(OSError):
+            media.process_one()
+    jobs.warm([ID])
+    jobs.enqueue(ID)
+    assert jobs.status() == {"failed": 1, "pending": 0}
+    assert jobs.replay(media.IDS) == 1
+    assert jobs.replay(media.IDS) == 0
+    monkeypatch.setattr(media, "render", lambda _: True)
+    assert media.process_one()
+    assert jobs.status() == {"failed": 0, "pending": 0}
+    assert not redis.hlen(jobs.attempts)

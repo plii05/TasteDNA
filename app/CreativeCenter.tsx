@@ -1,6 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import {
+  Info,
   Check,
   Heart,
   PanelsRightBottom,
@@ -12,7 +13,8 @@ import {
   CheckCheck,
   SwatchBook,
 } from 'lucide-react'
-import { byId, category, desc, path, workTitle } from '../lib/gallery'
+import AssetDesk, { AssetInfo } from './AssetDesk'
+import { byId, category, desc, path, workTitle, extension, categories } from '../lib/studioGallery'
 import type { Art } from '../lib/engine'
 import type { Mood } from '../lib/moodTypes'
 import { suggestKit } from '../lib/brandEngine'
@@ -25,9 +27,13 @@ import { useBrands } from './useBrands'
 import CreativeBatch, { type Recipe } from './CreativeBatch'
 import CreativeDetails from './CreativeDetails'
 import { CreativeCanvas, kinds, ratio, ZipButton } from './CreativeShared'
+import CreativePilot, { type CreativeContext } from './CreativePilot'
+import StudioSync from './StudioSync'
 import './creative.css'
 
-type Props = {
+type Props = CreativeContext & {
+  server?: boolean
+  name?: string
   zh: boolean
   pool: Art[]
   boards: Board[]
@@ -53,6 +59,13 @@ function match(query: string, ...fields: string[]) {
 
 export default function CreativeCenter({
   zh,
+  server,
+  name,
+  profile,
+  provider,
+  owner,
+  login,
+  use,
   pool,
   boards,
   saved,
@@ -74,6 +87,9 @@ export default function CreativeCenter({
     [images, collect] = useState<string[]>([])
   const [batch, prepare] = useState<Recipe>(),
     [key, inspect] = useState(initial)
+  const [info, inspectAsset] = useState<Art>()
+  const [syncing, sync] = useState(false)
+  const [pilot, assist] = useState(!!profile)
   const [problem, warn] = useState('')
   const importer = useRef<HTMLInputElement>(null)
   const allowed = new Set(pool.map((a) => a.id))
@@ -101,13 +117,24 @@ export default function CreativeCenter({
     ['', t('全部模板', 'All templates')],
     ...Object.entries(kinds).map(([k, n]) => [k, n[l]]),
   ]
-  const sources = filter ? (boards.find((b) => b.id === filter)?.ids ?? []) : null
+  const base = pool.filter((a) => !extension(a.id))
+  const sources =
+    filter === ':studio'
+      ? pool.filter((a) => extension(a.id)).map((a) => a.id)
+      : filter === ':base'
+        ? base.map((a) => a.id)
+        : filter.startsWith(':cat/')
+          ? pool.filter((a) => a.cat === filter.slice(5)).map((a) => a.id)
+          : filter
+            ? (boards.find((b) => b.id === filter)?.ids ?? [])
+            : null
+  const selectedSource = sources ? new Set(sources) : null
   const assets =
     tab !== 2
       ? []
       : pool.filter(
           (a) =>
-            (!sources || sources.includes(a.id)) &&
+            (!selectedSource || selectedSource.has(a.id)) &&
             (!query ||
               match(
                 query,
@@ -116,6 +143,9 @@ export default function CreativeCenter({
                 desc(a, false),
                 category(a.cat, zh),
                 a.credit,
+                a.id,
+                a.source ?? 'Burst',
+                a.license ?? '',
               )),
         )
   const looks =
@@ -128,8 +158,8 @@ export default function CreativeCenter({
             ids,
             caption: copy.title,
           })),
-          ...Array.from({ length: pool.length ? 4 : 0 }, (_, round) => {
-            const { kit, ids } = suggestKit({ pool, positive: [], zh, round })
+          ...Array.from({ length: base.length ? 4 : 0 }, (_, round) => {
+            const { kit, ids } = suggestKit({ pool: base, positive: [], zh, round })
             return { id: '', kit, ids, caption: kit.name }
           }),
         ]
@@ -152,9 +182,16 @@ export default function CreativeCenter({
     if (!refs.length) refs = [pool[0].id]
     prepare({ selected, ids: refs })
   }
-  function store(name: string, docs: Mood[]) {
+  function store(name: string, docs: Mood[], originals?: Mood[]) {
     const next = addSeries(shelf, name, docs, allowed)
+    originals?.forEach((doc, i) => {
+      if (JSON.stringify(doc) !== JSON.stringify(docs[i]))
+        next.list[i].versions = [
+          { doc, label: t('生成原稿', 'Generated draft'), at: next.list[i].at },
+        ]
+    })
     if (!save(next)) return
+    assist(false)
     change(1)
     show(next.list[0].group || '')
     inspect(undefined)
@@ -211,9 +248,23 @@ export default function CreativeCenter({
   )
   return (
     <main className="wrap cc-main">
+      {info && <AssetInfo zh={zh} art={info} close={() => inspectAsset(undefined)} />}
+      {syncing && (
+        <StudioSync
+          key={owner ?? 'guest'}
+          {...{ zh, owner, name, server, login, shelf, save }}
+          close={() => sync(false)}
+        />
+      )}
       <div className="cc-head">
         <h1>{t('创作中心', 'Creative studio')}</h1>
         <div className="cc-actions">
+          <button className="cc-button" disabled={!!message} onClick={() => sync(true)}>
+            {t('作品同步与备份', 'Design sync & backup')}
+          </button>
+          <button className="cc-button" disabled={!pool.length} onClick={() => assist(true)}>
+            {t('AI 辅助创作', 'AI design assistant')}
+          </button>
           <button className="cc-button" onClick={() => visit('moodboard')}>
             <PanelsRightBottom />
             {t('灵感工作台', 'Moodboard')}
@@ -469,6 +520,17 @@ export default function CreativeCenter({
                 }}
               >
                 <option value="">{t('全部素材', 'All images')}</option>
+                <option value=":studio">
+                  {t('扩展素材', 'Studio additions')} · {pool.length - base.length}
+                </option>
+                <option value=":base">
+                  {t('基础图库', 'Core gallery')} · {base.length}
+                </option>
+                {categories.map((c) => (
+                  <option value={':cat/' + c} key={c}>
+                    {category(c, zh)}
+                  </option>
+                ))}
                 {boards.map((b) => (
                   <option key={b.id} value={b.id}>
                     {b.id === 'main' ? t('我的收藏', 'Favorites') : b.name} ·{' '}
@@ -491,6 +553,14 @@ export default function CreativeCenter({
               </button>
             </div>
           </div>
+          <AssetDesk
+            pool={assets}
+            zh={zh}
+            select={(c) => {
+              show(':cat/' + c)
+              more(24)
+            }}
+          />
           <div className="cc-assets">
             {assets.slice(0, limit).map((a) => {
               const on = images.includes(a.id),
@@ -505,17 +575,26 @@ export default function CreativeCenter({
                       collect(on ? images.filter((id) => id !== a.id) : [...images, a.id])
                     }
                   >
-                    <img alt={workTitle(a, zh)} loading="lazy" src={path(a)} />
+                    <img alt={workTitle(a, zh)} loading="lazy" src={path(a, true)} />
                     {on && <b>{images.indexOf(a.id) + 1}</b>}
                   </button>
                   <button
-                    className="cc-mark"
-                    aria-pressed={fav}
-                    aria-label={t('收藏', 'Favorite') + ' · ' + workTitle(a, zh)}
-                    onClick={() => toggle(a)}
+                    className="cc-mark cc-information"
+                    aria-label={t('素材详情', 'Asset info') + ' · ' + workTitle(a, zh)}
+                    onClick={() => inspectAsset(a)}
                   >
-                    <Heart fill={fav ? 'currentColor' : 'none'} />
+                    <Info />
                   </button>
+                  {!extension(a.id) && (
+                    <button
+                      className="cc-mark"
+                      aria-pressed={fav}
+                      aria-label={t('收藏', 'Favorite') + ' · ' + workTitle(a, zh)}
+                      onClick={() => toggle(a)}
+                    >
+                      <Heart fill={fav ? 'currentColor' : 'none'} />
+                    </button>
+                  )}
                 </article>
               )
             })}
@@ -585,6 +664,13 @@ export default function CreativeCenter({
             ))}
           </div>
         </>
+      )}
+      {pilot && (
+        <CreativePilot
+          key={JSON.stringify([owner, provider, zh])}
+          {...{ zh, pool, images, allowed, profile, provider, owner, login, use, message, store }}
+          close={() => assist(false)}
+        />
       )}
       {batch && (
         <CreativeBatch

@@ -1,12 +1,17 @@
 'use client'
 import { useEffect, useState, useRef, useMemo } from 'react'
-import { Globe2, Fingerprint, Menu, X, Check, Sun, Moon, Cloud, CloudCheck } from 'lucide-react'
+import { Globe2, UsersRound, Menu, X, Check, Sun, Moon, Cloud, CloudCheck } from 'lucide-react'
 import { type Art, type Cat } from '../lib/engine'
 import { byId, all } from '../lib/gallery'
 import BrandStudio from './BrandStudio'
 import { brandKey } from '../lib/brandStore'
 import { matchRoute, matchFragment } from '../lib/friends'
 import './renew.css'
+import Community from './Community'
+import Trial from './Trial'
+import { coreSection, destinations } from '../lib/coreNav'
+import './shell49.css'
+import './trial.css'
 import Horizon from './Horizon'
 import { useHorizon } from './useHorizon'
 import { standard } from '../lib/horizonSettings'
@@ -55,7 +60,10 @@ import Friends from './Friends'
 import History from './History'
 import Reference from './Reference'
 import Studio from './Studio'
+import { studioPool } from '../lib/studioGallery'
 import CreativeCenter from './CreativeCenter'
+import PortraitLab from './PortraitLab'
+import { initialLab, type Use } from '../lib/portraitLab'
 import MoodStudio from './MoodStudio'
 import { learningKey } from '../lib/variantLearning'
 import { moodKey, type Seed } from '../lib/moodProject'
@@ -111,6 +119,8 @@ import IdeasNav, { isIdea } from './IdeasNav'
 
 const pages = [
   'home',
+  'trial',
+  'community',
   'explore',
   'feed',
   'feed/picks',
@@ -252,10 +262,15 @@ export default function App() {
   const [review, askReview] = useState(false)
   // A shortlist can start another analysis or studio session without changing routes.
   const [sessionId, newSession] = useState(0)
+  const [profileLab, changeLab] = useState(initialLab)
+  const [creativeProfile, sendProfile] = useState<{ values: number[]; use: Use }>()
   const [centerKey, inspectProject] = useState<string>()
   const [openBrand, chooseBrand] = useState<string>()
   useEffect(() => {
-    if (page !== 'creative') inspectProject(undefined)
+    if (page !== 'creative') {
+      inspectProject(undefined)
+      sendProfile(undefined)
+    }
     if (page !== 'brand') chooseBrand(undefined)
   }, [page])
   const [brandRefs, referenceBrand] = useState<string[]>()
@@ -429,6 +444,12 @@ export default function App() {
       }
     }
   }, [state, loaded])
+  useEffect(() => {
+    if (!loaded) return
+    const item = destinations.find(([id]) => id === coreSection(page))
+    const title = page === 'community' ? (z ? '审美社区' : 'Community') : item?.[z ? 2 : 3]
+    document.title = title ? 'TasteDNA · ' + title : 'TasteDNA · 审美基因'
+  }, [loaded, page, z])
   useEffect(() => {
     if (!loaded || !routeTouched) return
     try {
@@ -711,7 +732,7 @@ export default function App() {
     zh: z,
     open: inspectArt,
     saved,
-    toggle: (a: Art, afterSave?: () => void) => {
+    toggle: (a: Art, afterSave?: () => void, afterRemove?: () => void) => {
       const ok = change(
         boards.map((b) =>
           b.id !== 'main'
@@ -723,6 +744,7 @@ export default function App() {
         ),
       )
       if (ok && !saved.includes(a.id)) afterSave?.()
+      if (ok && saved.includes(a.id)) afterRemove?.()
       if (ok && !detail)
         toast(
           saved.includes(a.id)
@@ -853,9 +875,6 @@ export default function App() {
       ? t('重新测试', 'Retake test')
       : t('开始审美测试', 'Discover my DNA')
   const testing = page === 'test' && !!draft
-  const labels = z
-    ? ['首页', '风格探索', '为你推荐', '风格实验室', '灵感板']
-    : ['Home', 'Explore', 'For you', 'Studio', 'Moodboards']
   const hasDNA = !!current || positive.length > 0
   const feedReady = positive.length > 0
   const needsProfile = page === 'history' || page === 'friends'
@@ -893,6 +912,8 @@ export default function App() {
     write(undefined)
     replaceWith(undefined)
     clearIdeas()
+    changeLab(initialLab())
+    sendProfile(undefined)
     setState(restored)
     showTransfer(false)
     showSync(false)
@@ -926,66 +947,37 @@ export default function App() {
   }
   return (
     <>
-      <header>
+      <button
+        className="skip49"
+        onClick={() => {
+          const main =
+            document.querySelector<HTMLElement>('main') ?? document.getElementById('content49')
+          if (main) {
+            main.tabIndex = -1
+            main.focus()
+            main.scrollIntoView()
+          }
+        }}
+      >
+        {t('跳到主要内容', 'Skip to main content')}
+      </button>
+      <header className="shell49">
         <div className="bar">
           <button className="brand" aria-label="TasteDNA" onClick={() => go('home')}>
             <Mark />
             TasteDNA
           </button>
-          <nav className={menu ? 'mobile' : ''}>
-            {pages.slice(0, 5).map((p, i) =>
-              p === 'studio' ? (
-                <CreativeNav
-                  key={'nav' + page}
-                  zh={z}
-                  page={page}
-                  visit={(dest) => {
-                    if (dest === 'curate' || dest === 'walk') begin(dest)
-                    else if (dest === 'immersive') tools.immerse()
-                    else if (dest === 'studio') studio()
-                    else if (dest === 'colors') colors()
-                    else if (dest === 'assistant') assist()
-                    else if (dest === 'together') invite()
-                    else go(dest)
-                  }}
-                />
-              ) : (
-                <button
-                  key={p}
-                  aria-current={
-                    page === p || (p === 'explore' && (page === 'reference' || page === 'edits'))
-                      ? 'page'
-                      : undefined
-                  }
-                  onClick={() => {
-                    if (p === 'explore') browse()
-                    else go(p)
-                  }}
-                >
-                  {labels[i]}
-                </button>
-              ),
-            )}
-            <button
-              aria-current={page === 'scenes' ? 'page' : undefined}
-              onClick={() => viewScene(page === 'scenes' ? sceneId : undefined)}
-            >
-              {t('场景推荐', 'Scene picks')}
-            </button>
-            <button aria-current={page === 'books' ? 'page' : undefined} onClick={() => books()}>
-              {t('灵感画册', 'Books')}
-            </button>
-            <button
-              aria-current={page === 'space' ? 'page' : undefined}
-              onClick={() => go('space')}
-            >
-              {t('我的空间', 'My space')}
-            </button>
-            {loaded && (
-              <button className="account-mobile" onClick={manageAccount}>
-                {syncLabel}
+          <nav aria-label={t('主导航', 'Main navigation')}>
+            {destinations.map(([dest, Icon, cn, en]) => (
+              <button
+                key={dest}
+                aria-current={coreSection(page) === dest ? 'page' : undefined}
+                onClick={() => (dest === 'explore' ? browse() : go(dest))}
+              >
+                <Icon aria-hidden="true" />
+                {z ? cn : en}
               </button>
-            )}
+            ))}
           </nav>
           <div className="utils">
             <button
@@ -1010,18 +1002,19 @@ export default function App() {
               </button>
             )}
             <button
-              aria-label={t('我的 DNA', 'My DNA')}
-              className="profile"
-              aria-current={isProfile ? 'page' : undefined}
-              onClick={() => go('dna')}
+              className="circle49"
+              aria-label={t('审美社区', 'Community')}
+              title={t('审美社区', 'Community')}
+              onClick={() => go('community')}
             >
-              <Fingerprint />
-              <span>{t('我的 DNA', 'My DNA')}</span>
+              <UsersRound />
+              <span>{t('社区', 'Community')}</span>
             </button>
             <button
               aria-label={menu ? t('收起菜单', 'Close menu') : t('打开菜单', 'Open menu')}
               aria-expanded={menu}
-              className="menu icon"
+              className="tools49 icon"
+              aria-haspopup="dialog"
               onClick={() => showMenu(!menu)}
             >
               {menu ? <X /> : <Menu />}
@@ -1029,6 +1022,29 @@ export default function App() {
           </div>
         </div>
       </header>
+      {menu && (
+        <CreativeNav
+          page={page}
+          zh={z}
+          close={() => showMenu(false)}
+          account={manageAccount}
+          visit={(dest) => {
+            if (dest === 'curate' || dest === 'walk') begin(dest)
+            else if (dest === 'immersive') tools.immerse()
+            else if (dest === 'studio') studio()
+            else if (dest === 'colors') colors()
+            else if (dest === 'assistant') assist()
+            else if (dest === 'together') invite()
+            else if (dest === 'explore') browse()
+            else if (dest === 'books') books()
+            else if (dest === 'scenes') viewScene()
+            else go(dest)
+          }}
+        />
+      )}
+      <div id="content49" tabIndex={-1} />
+      <Trial page={page} zh={z} go={go} />
+
       {staleProfile && (
         <div className="warning" role="alert">
           {t(
@@ -1069,7 +1085,7 @@ export default function App() {
         'year',
       ].includes(page) && <PersonalNav page={page} zh={z} visit={(p) => go(p)} />}
       {isIdea(page) && <IdeasNav page={page} zh={z} visit={(dest) => go(dest)} />}
-      {page === 'photos' || page === 'insights' || page === 'stylebook' || page === 'evolution' ? (
+      {page === 'trial' ? null : page === 'photos' || page === 'insights' || page === 'stylebook' || page === 'evolution' ? (
         <Photos
           zh={z}
           index={index}
@@ -1159,6 +1175,26 @@ export default function App() {
           back={() => go('portfolio')}
           copy={(value) => compose([], undefined, value)}
         />
+      ) : page === 'community' ? (
+        loaded && (
+          <Community
+            zh={z}
+            pool={eligible(all, hidden, state.muted ?? [])}
+            saved={saved}
+            owner={account?.owner}
+            server={!!server?.available}
+            login={manageAccount}
+            target={feedReady ? target : undefined}
+            save={(ids, title) => makeBoard(ids, 'project', title)}
+            match={(code) => {
+              if (code) {
+                setGuest(code)
+                location.hash = 'taste=' + code
+              } else go('friends')
+            }}
+            together={invite}
+          />
+        )
       ) : page === 'home' ? (
         <Home
           assistant={askAssistant}
@@ -1438,8 +1474,15 @@ export default function App() {
       ) : page === 'creative' ? (
         loaded && (
           <CreativeCenter
+            name={account?.name}
+            server={server?.available}
+            profile={creativeProfile?.values}
+            use={creativeProfile?.use}
+            provider={server?.vision}
+            owner={account?.owner}
+            login={manageAccount}
             zh={z}
-            pool={eligible(all, hidden, state.muted ?? [])}
+            pool={studioPool(hidden, state.muted ?? [])}
             key={JSON.stringify([hidden, state.muted])}
             boards={boards}
             saved={saved}
@@ -1551,6 +1594,7 @@ export default function App() {
           update={reviewPhoto}
           visit={(p) => go(p)}
           cloud={server?.advisor}
+          vision={server?.vision}
           owner={account?.owner}
           login={manageAccount}
           save={saveExhibition}
@@ -1758,7 +1802,29 @@ export default function App() {
           personaCard={() => showCard('persona')}
           tune={() => fineTune()}
           domains={
-            <DomainTaste state={state} explore={browse} open={inspectArt} start={startDomain} />
+            <>
+              <PortraitLab
+                state={state}
+                opened={opened}
+                lab={profileLab}
+                set={changeLab}
+                open={(a, list) => {
+                  pulseSave.current = undefined
+                  setDeck(list)
+                  open(a)
+                }}
+                apply={(values) => {
+                  setTuning({ axes: values.map((v) => Math.round(v * 100)), anchor: '' })
+                  fineTune()
+                }}
+                create={(values, use) => {
+                  sendProfile({ values, use })
+                  inspectProject(undefined)
+                  go('creative')
+                }}
+              />
+              <DomainTaste state={state} explore={browse} open={inspectArt} start={startDomain} />
+            </>
           }
           evaluate={() => go('evaluation/me')}
           studio={() => studio()}
@@ -1836,7 +1902,7 @@ export default function App() {
           !sync &&
           !['books', 'read', 'folio'].includes(page)
         }
-        visit={(p) => (p === 'assistant' ? assist() : go(p))}
+        visit={(p) => (p === 'explore' ? browse() : go(p))}
       />
       {replaceFolio && (
         <Dialog
@@ -1881,6 +1947,7 @@ export default function App() {
           {server?.available && (
             <button onClick={() => go('sync')}>{t('跨设备备份', 'Transfer records')}</button>
           )}
+          <button onClick={() => go('community')}>{t('审美社区', 'Community')}</button>
           <button onClick={() => go('evaluation')}>{t('推荐评测', 'Evaluation')}</button>
           <button onClick={() => assist()}>{t('图文找图', 'Visual search')}</button>
           <button onClick={() => go('creative')}>{t('创作中心', 'Creative studio')}</button>
@@ -2040,6 +2107,10 @@ export default function App() {
           close={() => showSync(false)}
           onRestore={(value) => restore(value, true)}
           onSynced={(name, revision, owner) => {
+            if ((account?.owner ?? '') !== (owner ?? '')) {
+              changeLab(initialLab())
+              sendProfile(undefined)
+            }
             setAccount(
               name && owner
                 ? {
@@ -2201,6 +2272,9 @@ export default function App() {
                 write(undefined)
                 replaceWith(undefined)
                 clearIdeas()
+                changeLab(initialLab())
+                sendProfile(undefined)
+                remember([])
                 setState({ ...clean, zh: z, night })
                 reset(false)
                 setFilter(initial)

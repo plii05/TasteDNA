@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { Check, ImagePlus, ListChecks, Layers } from 'lucide-react'
-import { byId, path, workTitle } from '../lib/gallery'
+import { byId, path, workTitle } from '../lib/studioGallery'
 import type { Art } from '../lib/engine'
 import type { Mood } from '../lib/moodTypes'
 import type { Kit } from '../lib/brandTypes'

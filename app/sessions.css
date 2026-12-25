@@ -1,0 +1,221 @@
+.td41,
+.td43 {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin: 18px 0;
+  font-size: 0.92rem;
+}
+.td41 > div,
+.td43 .session-actions,
+.td43 header,
+.td43 .session-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.td41 strong {
+  margin-right: 8px;
+}
+.td41 small,
+.td43 small,
+.td43 p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  display: block;
+  line-height: 1.65;
+}
+.td41 small {
+  margin-top: 8px;
+}
+.td41 button,
+.td43 button:not(.session-photo) {
+  border-radius: 9px;
+  min-height: 36px;
+  padding: 6px 12px;
+  background: var(--soft);
+  font-size: 0.87rem;
+}
+.td41 button[aria-pressed='true'],
+.td43 button[aria-pressed='true'],
+.td43 button.session-start {
+  background: var(--ink);
+  color: var(--paper);
+}
+.td41 button:hover,
+.td43 button:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+.td41.detail {
+  margin: 10px 0;
+}
+.td43 header {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.td43 header h1 {
+  font-size: clamp(1.7rem, 4vw, 3.2rem);
+  outline: none;
+  scroll-margin: 100px;
+}
+.td43 h2 {
+  font-size: 1.18rem;
+  line-height: 1.4;
+  margin: 12px 0;
+}
+.session-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 18px;
+  margin: 22px 0;
+}
+.session-photo {
+  position: relative;
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 9px;
+  background: var(--soft);
+}
+.session-photo img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+}
+.session-photo span {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  background: #181818b8;
+  color: white;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.session-grid article strong {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.td43 .session-controls {
+  margin-top: 10px;
+  gap: 5px;
+}
+.td43 .session-controls button:not(.session-photo) {
+  padding: 5px 9px;
+  flex: auto;
+  min-height: 40px;
+}
+.td43 .session-grid details {
+  font-size: 0.84rem;
+  margin-top: 8px;
+  color: var(--muted);
+}
+.td43 .session-grid summary {
+  cursor: pointer;
+}
+.td43 .session-data {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 12px;
+}
+.session-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 16px;
+  gap: 14px;
+  margin: 10px 0;
+}
+.session-kpis strong {
+  font-size: clamp(1.25rem, 2vw, 2rem);
+  font-weight: 500;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.session-table {
+  margin: 14px 0;
+  overflow: auto;
+}
+.session-table table {
+  width: 100%;
+  text-align: right;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+.session-table th,
+.session-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.session-table th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: var(--card);
+}
+.session-table tbody tr:nth-child(-n + 2) {
+  font-weight: 600;
+}
+.td43 .session-dialog {
+  width: min(92vw, 860px);
+}
+.td43 .session-dialog img {
+  width: 100%;
+  height: 58vh;
+  object-fit: contain;
+  margin: 0 auto 16px;
+}
+.td43 .session-dialog .dialogBody {
+  padding: 36px 20px 24px;
+}
+.td43 .session-dialog .close {
+  border-radius: 50%;
+  padding: 5px;
+}
+@media (max-width: 960px) {
+  .session-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .td41,
+  .td43 {
+    padding: 14px;
+  }
+  .session-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .session-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .td41 strong {
+    width: 100%;
+  }
+  .td41 button {
+    min-height: 42px;
+  }
+  .session-photo img {
+    max-height: 40vh;
+  }
+  .td43 .session-controls button:not(.session-photo) {
+    min-height: 44px;
+  }
+}
+.session-replay {
+  margin: 14px 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.session-replay summary {
+  cursor: pointer;
+  font-weight: 550;
+}

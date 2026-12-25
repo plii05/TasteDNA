@@ -40,6 +40,7 @@ import {
   type Turn,
   type Frame,
 } from '../lib/advisorSearch'
+import { TextMethods } from './TextMethods'
 import SearchAdvisor from './SearchAdvisor'
 import VisualReference from './VisualReference'
 import { MatchDetails, VisualControls, QueryDetails, Relaxations } from './VisualMatch'
@@ -125,6 +126,7 @@ export default function Assistant(p: Props) {
   const [trail, setTrail] = useState(() =>
     startTrail({
       ...startFrame(session.query ?? rainPrompt[lang]),
+      method: 'original',
       personal: session.likes !== false,
     }),
   )
@@ -421,6 +423,16 @@ function Find(
         hasText={!!query || frame.axes.some(Boolean)}
         solo={() => search('')}
       />
+      {!!chips.length && clean === query && (
+        <TextMethods
+          zh={zh}
+          results={results}
+          method={frame.method ?? 'original'}
+          choose={(method, message) =>
+            p.onTurn({ frame: { ...frame, method }, message, unknown: [] })
+          }
+        />
+      )}
       <QueryDetails
         zh={zh}
         results={results}

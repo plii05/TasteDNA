@@ -1,0 +1,220 @@
+.trial50 {
+  max-width: 1080px;
+  margin: clamp(28px, 5vh, 68px) auto 48px;
+  padding: 0 24px;
+  color: var(--ink);
+}
+.trial50 h1,
+.trial50 h2,
+.trial50 p {
+  margin: 0;
+  letter-spacing: normal;
+}
+.trial50 .t50-lead h1 {
+  font-size: clamp(27px, 3.6vw, 44px);
+  font-weight: 600;
+  line-height: 1.24;
+  margin: 10px 0;
+}
+.trial50 .t50-card h2,
+.trial50 .t50-export h2 {
+  font-size: clamp(21px, 2.4vw, 29px);
+  line-height: 1.36;
+  font-weight: 600;
+}
+.trial50 p {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 10px 0 18px;
+  max-width: 42em;
+}
+.t50-lead,
+.t50-rate,
+.t50-bottom,
+.return50,
+.return50 span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.t50-lead small {
+  font-weight: 700;
+  color: var(--accent49);
+  letter-spacing: 0.12em;
+  font-size: 14px;
+}
+.t50-lead > strong {
+  white-space: nowrap;
+  font-size: 26px;
+  text-align: end;
+}
+.t50-lead > strong span {
+  display: block;
+  font-size: 15px;
+  color: var(--muted);
+}
+.t50-steps,
+.t50-scores {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.t50-steps button,
+.t50-scores button {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  min-height: 46px;
+  font-weight: 600;
+}
+.t50-steps button {
+  color: var(--muted);
+  border-bottom: 2px solid var(--line);
+}
+.t50-steps [aria-current] {
+  border-color: currentColor;
+  color: var(--accent49);
+}
+.t50-card {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  overflow: hidden;
+  margin-top: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.t50-card > img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  max-height: 560px;
+}
+.t50-body,
+.t50-export {
+  padding: clamp(20px, 3.5vw, 44px);
+  min-width: 0;
+}
+.t50-action,
+.t50-next,
+.return50 button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  border-radius: 32px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 22px;
+  min-height: 46px;
+}
+.t50-action {
+  background: #a73722;
+  color: #fff;
+}
+.t50-rate {
+  margin: 24px 0 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.t50-rate small {
+  color: var(--muted);
+  font-size: 14px;
+}
+.t50-scores button,
+.t50-bottom select {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 17px;
+}
+.t50-scores button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.t50-bottom {
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+.t50-bottom select {
+  padding: 8px 4px;
+  min-height: 44px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 16px;
+}
+.t50-export {
+  margin-top: 20px;
+  background: var(--soft);
+  border-radius: 18px;
+}
+.t50-export label {
+  display: block;
+  margin: 16px 0;
+}
+.t50-export input {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+.return50 {
+  background: var(--soft);
+  padding: 5px var(--pad);
+  justify-content: center;
+  font-size: 16px;
+}
+.return50 button:last-child {
+  background: none;
+  color: var(--ink);
+  padding: 8px;
+  min-width: 44px;
+}
+.return50 button:first-of-type {
+  padding: 8px 18px;
+  min-height: 44px;
+}
+@media (max-width: 720px) {
+  .trial50 {
+    padding: 0 16px;
+    margin-top: 22px;
+  }
+  .t50-card {
+    grid-template-columns: 1fr;
+    margin-top: 16px;
+  }
+  .t50-card > img {
+    height: clamp(105px, 32vw, 165px);
+  }
+  .t50-steps button {
+    flex-direction: column;
+    gap: 0;
+    font-size: 14px;
+    min-height: 56px;
+  }
+  .t50-lead {
+    position: relative;
+  }
+  .t50-lead > strong {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 15px;
+  }
+  .t50-lead > strong span {
+    display: none;
+  }
+  .t50-lead small {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+  .t50-next {
+    padding: 9px 15px;
+  }
+  .t50-rate {
+    margin-top: 18px;
+  }
+}

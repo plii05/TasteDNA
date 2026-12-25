@@ -1,4 +1,4 @@
-import { byId, path } from './gallery'
+import { byId, path } from './studioGallery'
 import { size, type Mood, type Note, type Picture } from './moodTypes'
 
 type Ctx = CanvasRenderingContext2D

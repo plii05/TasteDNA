@@ -1,0 +1,270 @@
+.pilot42 {
+  width: min(1150px, 94vw);
+  overscroll-behavior: contain;
+}
+.pilot42 .dialogBody {
+  padding: clamp(18px, 3vw, 38px);
+}
+.pilot42 h2,
+.portrait44 h2 {
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  line-height: 1.25;
+  font-weight: 520;
+  letter-spacing: -0.035em;
+}
+.pilot42 h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 36px;
+}
+.pilot42 h2 svg {
+  color: var(--red);
+}
+.pilot42 p,
+.portrait44 p {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.pilot42 p[role='alert'] {
+  color: var(--red);
+}
+.pilot42 fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+.pilot42 small,
+.portrait44 small {
+  display: block;
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.pilot42 input,
+.portrait44 input {
+  accent-color: var(--red);
+}
+.pilot42 input:not([type]),
+.pilot42 select,
+.portrait44 select {
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 10px;
+  min-height: 43px;
+  min-width: 0;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+.pilot-brief {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+}
+.pilot-line,
+.pilot-cloud {
+  display: flex;
+  gap: 10px 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.pilot-cloud {
+  background: var(--soft);
+  padding: 12px;
+  border-radius: 14px;
+  justify-content: space-between;
+}
+.pilot42 label,
+.portrait44 label {
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pilot42 input[type='color'] {
+  width: 44px;
+  height: 34px;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+.pilot-cards,
+.pilot-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.pilot-cards > div {
+  border: 2px solid transparent;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card);
+}
+.pilot-cards > div[data-active='true'] {
+  border-color: var(--red);
+}
+.pilot-cards .cc-surface {
+  aspect-ratio: 1.08;
+  border-radius: 10px 10px 0 0;
+}
+.pilot-cards .cc-surface canvas {
+  max-width: 94%;
+  max-height: 94%;
+}
+.pilot-cards > div > button {
+  padding: 11px 12px;
+  display: block;
+  width: 100%;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  font-weight: 550;
+}
+.pilot-cards > div > button:focus-visible {
+  outline-offset: -4px;
+}
+.pilot-form label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  color: var(--muted);
+}
+.pilot-form input[type='range'],
+.pf-row input {
+  width: 100%;
+  margin: 3px 0;
+  min-height: 26px;
+}
+.pilot42 .thumbs button {
+  width: 52px;
+  height: 52px;
+}
+.pilot42 .thumbs button[aria-pressed='true'] {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+  border-radius: 7px;
+}
+.pilot42 .thumbs img,
+.pf-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.portrait44 {
+  margin: 32px auto 44px;
+  padding: clamp(16px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+}
+.portrait44 > .pilot-line:first-child {
+  margin-top: 0;
+}
+.portrait44 h2 {
+  margin-right: auto;
+}
+.pf-proof,
+.pf-axes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 16px 0;
+}
+.pf-proof > div {
+  background: var(--soft);
+  padding: 14px 18px;
+  border-radius: 12px;
+}
+.pf-proof small,
+.pf-proof label {
+  margin-top: 5px;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.pf-art {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.pf-art button {
+  width: min(17%, 72px);
+  aspect-ratio: 1;
+  margin-top: 10px;
+}
+.pf-preview .pf-art button {
+  width: min(18%, 128px);
+}
+.pf-title,
+.pf-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.pf-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.pf-meta button {
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pf-meta button:disabled {
+  text-decoration: none;
+}
+.pf-title strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pf-row {
+  padding: 12px 0 5px;
+  border-bottom: 1px solid var(--line);
+}
+.pf-preview {
+  margin: 18px 0;
+}
+@media (max-width: 730px) {
+  .pilot-brief,
+  .pilot-form,
+  .pf-axes,
+  .pf-proof {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pilot-cards {
+    grid-template-columns: repeat(3, minmax(190px, 77%));
+    grid-auto-flow: column;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: 8px;
+  }
+  .pilot-cards > div {
+    scroll-snap-align: start;
+  }
+  .pilot-line,
+  .pilot-cloud {
+    gap: 8px;
+  }
+  .pilot42 .cc-button,
+  .portrait44 .cc-button,
+  .portrait44 .cc-primary,
+  .pilot42 .cc-primary {
+    min-height: 42px;
+  }
+  .portrait44 h2 {
+    width: 100%;
+  }
+  .portrait44 select {
+    flex: auto;
+  }
+  .pilot42 .dialogBody {
+    padding: 17px;
+  }
+}

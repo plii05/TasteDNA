@@ -1,13 +1,14 @@
 """One transaction per migration batch. The bootstrap lock also serializes seeders."""
 
 import os
-from hashlib import sha256
 from pathlib import Path
 
 from sqlalchemy import URL, create_engine, text
 from sqlalchemy.engine import Connection, Engine, make_url
 
 from .catalog import seed_catalog
+from .migrations import plan
+from .operations import RELEASE
 from .profiles import refresh_portraits
 
 SQL = Path(__file__).with_name("sql")
@@ -44,15 +45,8 @@ def migrate(conn: Connection, directory: Path) -> None:
     applied = dict(
         conn.execute(text("SELECT name, checksum FROM schema_migrations")).all()
     )
-    for path in sorted(directory.glob("[0-9][0-9][0-9]_*.sql")):
-        sql = path.read_text(encoding="utf-8")
-        digest = sha256(sql.encode()).hexdigest()
-        if path.name in applied:
-            if digest != applied[path.name]:
-                raise RuntimeError(
-                    f"Applied migration {path.name} changed. Add a new migration."
-                )
-            continue
+    expected = RELEASE["schema"] if directory.resolve() == SQL.resolve() else None
+    for path, sql, digest in plan(directory, applied, expected):
         conn.exec_driver_sql(sql, execution_options={"no_parameters": True})
         conn.execute(
             text("INSERT INTO schema_migrations (name, checksum) VALUES (:n,:d)"),

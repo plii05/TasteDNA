@@ -19,7 +19,7 @@ const titleWords: Record<string, string[]> = {
   flower: ['flowers', 'sunflower', 'rose', 'marigolds', 'orchids'],
   monochrome: ['monochromatic'],
 }
-function inTitle(art: Art, key: string) {
+export function inTitle(art: Art, key: string) {
   const words = art.title
     ? normalize(art.title).replace(/[^a-z0-9]+/g, '-')
     : art.url.slice(art.url.lastIndexOf('/') + 1)

@@ -20,7 +20,7 @@ export function hasCloud() {
 // The identity provider owns these paths. Keep the return location local and fixed.
 export const signIn = '/signin-with-chatgpt?return_to=' + encodeURIComponent('/#sync')
 export const signOut = '/signout-with-chatgpt?return_to=' + encodeURIComponent('/#sync')
-export const hostedSync = 'https://tastedna-studio.bushyolive1024.chatgpt.site/#sync'
+export const hostedSync = 'https://tastedna-studio-5.festiveflamingo256.chatgpt.site/#sync'
 
 function stamp(v: unknown) {
   return (

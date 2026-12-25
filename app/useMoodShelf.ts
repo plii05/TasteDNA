@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Art } from '../lib/engine'
-import { byId } from '../lib/gallery'
+import { byId } from '../lib/studioGallery'
 import { type Mood } from '../lib/moodTypes'
 import {
   moodKey,

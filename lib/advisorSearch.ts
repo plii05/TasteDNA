@@ -9,6 +9,7 @@ import { directionFor, refineText } from './refineText'
 // Deliberately separate from account state. A trail lives only for the lifetime
 // of the assistant and is never serialised into the profile or a share URL.
 export type Frame = {
+  method?: import('./hybrid').Method
   query: string
   axes: number[]
   source?: VisualSource
@@ -36,6 +37,7 @@ export function galleryReference(photo: Art): VisualSource {
 export function searchFrame(frame: Frame, ctx: Context) {
   const intent = visualIntent({
     query: frame.query,
+    method: frame.method,
     hidden: ctx.hidden,
     muted: ctx.muted,
     zh: ctx.zh,

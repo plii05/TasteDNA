@@ -122,9 +122,23 @@ export function fuseVisual(input: Inputs) {
   const evidence = new Map<string, SearchRanks>()
   const score = (rank: number | undefined, weight: number) =>
     rank === undefined ? 0 : weight / (k + rank)
+  const textRank = new Map<string, number>()
+  const detail = intent.breakdown
+  if (detail && Object.values(detail.weights).some(Boolean)) {
+    for (let i = 0; i < items.length;) {
+      let end = i + 1
+      while (
+        end < items.length &&
+        detail.rows.get(items[end].id)?.score === detail.rows.get(items[i].id)?.score
+      )
+        end++
+      for (let j = i; j < end; j++) textRank.set(items[j].id, (i + 1 + end) / 2)
+      i = end
+    }
+  }
   const rows = items.map((a, i) => {
     const row: SearchRanks = {
-      text: hasText ? i + 1 : undefined,
+      text: hasText ? (textRank.get(a.id) ?? i + 1) : undefined,
       image: reference?.get(a.id),
       taste: taste?.get(a.id),
       place: 0,
@@ -154,6 +168,7 @@ export function fuseVisual(input: Inputs) {
     source,
     mode,
     mix,
+    breakdown: intent.breakdown,
     chips: intent.chips,
     unknown: intent.unknown,
     remove: intent.remove,

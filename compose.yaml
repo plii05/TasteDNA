@@ -16,12 +16,14 @@ services:
       retries: 20
     restart: unless-stopped
   app:
-    image: tastedna:3.9.0
+    image: tastedna:5.0.0-rc.1
     pull_policy: build
     build: .
     ports:
       - "127.0.0.1:${TD_PORT:-8000}:8000"
     environment:
+      TD_MODE: "${TD_MODE:-development}"
+      TD_METRICS: "${TD_METRICS:-false}"
       TD_DB_HOST: db
       TD_DB_NAME: tastedna
       TD_DB_USER: tastedna_app
@@ -32,6 +34,13 @@ services:
       TD_ADVISOR_ENABLED: "${TD_ADVISOR_ENABLED:-false}"
       TD_ADVISOR_MODEL: "${TD_ADVISOR_MODEL:-}"
       TD_OPENAI_API_KEY: "${TD_OPENAI_API_KEY:-}"
+      TD_VISION_ENABLED: "${TD_VISION_ENABLED:-false}"
+      TD_VISION_PROVIDER: "${TD_VISION_PROVIDER:-openai}"
+      TD_VISION_MODEL: "${TD_VISION_MODEL:-}"
+      TD_VISION_API_KEY: "${TD_VISION_API_KEY:-}"
+      TD_VISION_DAILY_LIMIT: "${TD_VISION_DAILY_LIMIT:-60}"
+      TD_VISION_INPUT_USD_PER_MTOK: "${TD_VISION_INPUT_USD_PER_MTOK:-}"
+      TD_VISION_OUTPUT_USD_PER_MTOK: "${TD_VISION_OUTPUT_USD_PER_MTOK:-}"
     depends_on:
       db:
         condition: service_healthy

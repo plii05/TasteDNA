@@ -1,0 +1,6 @@
+{
+  "version": "5.0.0-rc.1",
+  "api": "/api/v1",
+  "schema": 15,
+  "channel": "rc"
+}
