@@ -3,6 +3,16 @@ name: TasteDNA CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "版本标签（须与 main 的版本清单一致，例如 v5.0.0-rc.3）"
+        required: true
+        type: string
+      publish:
+        description: "创建标签并发布到 GitHub Releases（不勾选只试打包）"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -37,7 +47,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/browser_smoke.py --standalone
       - name: Test release archives without publishing
-        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+        if: github.event_name == 'pull_request'
         run: |
           tag="v$(node -p "require('./lib/release.json').version")"
           python scripts/package_release.py "$tag" . "$RUNNER_TEMP/preview"
@@ -152,11 +162,17 @@ jobs:
 
   candidate:
     needs: [frontend, backend, self-hosted-stack, simulations]
-    if: github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/v')
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && !github.event.deleted &&
+       (github.ref == 'refs/heads/main' ||
+        (github.event.created && startsWith(github.ref, 'refs/tags/v'))))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       commit: ${{ steps.package.outputs.commit }}
+      tag: ${{ steps.request.outputs.tag }}
+      mode: ${{ steps.request.outputs.mode }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -164,16 +180,23 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Verify release request against the checked-out manifest
+        id: request
+        run: python scripts/release_request.py
       - uses: actions/download-artifact@v4
         with:
           name: tested-build
           path: candidate
-      - name: Match tag and package tested offline, static and source archives
+      - name: Package and verify offline, static and source archives
         id: package
+        env:
+          TAG: ${{ steps.request.outputs.tag }}
         run: |
-          python scripts/package_release.py "$GITHUB_REF_NAME" candidate "$RUNNER_TEMP/release"
+          python scripts/package_release.py "$TAG" candidate "$RUNNER_TEMP/release"
+          (cd "$RUNNER_TEMP/release" && sha256sum --check SHA256SUMS)
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' || steps.request.outputs.mode != 'preview'
         with:
           name: TasteDNA-candidate
           path: ${{ runner.temp }}/release/
@@ -182,12 +205,17 @@ jobs:
 
   publish:
     needs: candidate
-    if: github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/v')
+    if: >-
+      (needs.candidate.outputs.mode == 'existing' && github.event_name == 'push' &&
+       github.event.created && startsWith(github.ref, 'refs/tags/v')) ||
+      (needs.candidate.outputs.mode == 'create' && github.ref == 'refs/heads/main' &&
+       ((github.event_name == 'workflow_dispatch' && inputs.publish) ||
+        (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'publish: v'))))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
-    concurrency: release-${{ github.ref }}
+    concurrency: release-${{ needs.candidate.outputs.tag }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -196,25 +224,49 @@ jobs:
       - name: Check downloaded assets
         working-directory: release
         run: sha256sum --check SHA256SUMS
-      - name: Publish GitHub Release
+      - name: Create or verify the tag and publish in this run
         working-directory: release
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET: ${{ needs.candidate.outputs.commit }}
+          TAG: ${{ needs.candidate.outputs.tag }}
         run: |
           set -euo pipefail
-          tag="$GITHUB_REF_NAME"
+          tag="$TAG"
           repo="$GITHUB_REPOSITORY"
-          # Resolve annotated and lightweight tags to the commit that was tested.
-          if [[ "$(gh api "repos/$repo/commits/$GITHUB_REF" --jq .sha)" != "$TARGET" ]]; then
-            echo "::error::Tag $tag no longer points to the tested commit"
+          ref="refs/tags/$tag"
+          # A failed lookup must not be mistaken for an unused release name.
+          state=$(gh api --paginate "repos/$repo/releases?per_page=100" |
+            jq -r --arg tag "$tag" '.[] | select(.tag_name == $tag) | if .draft then "draft" else "published" end')
+          if [[ -n "$state" && "$state" != published ]]; then
+            echo "::error::Review the existing draft for $tag before retrying."
             exit 1
           fi
-          if draft=$(gh release view "$tag" -R "$repo" --json isDraft --jq .isDraft); then
-            if [[ "$draft" == true ]]; then
-              echo "::error::A draft for $tag already exists. Review it before retrying."
+
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            # Only the tested main tip may create a missing ref. Never update an existing tag.
+            head=$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)
+            if [[ "$head" != "$TARGET" || "$GITHUB_SHA" != "$TARGET" ]]; then
+              echo "::error::main changed. Start a new run for its current commit."
               exit 1
             fi
+            found=$(gh api "repos/$repo/git/matching-refs/tags/$tag" |
+              jq -r --arg ref "$ref" '.[] | select(.ref == $ref) | .object.sha')
+            if [[ -z "$found" && -z "$state" ]]; then
+              gh api --method POST "repos/$repo/git/refs" -f ref="$ref" -f sha="$TARGET"
+            fi
+          elif [[ "$GITHUB_REF" != "$ref" ]]; then
+            echo "::error::Unexpected release ref"
+            exit 1
+          fi
+
+          # Resolve both annotated and lightweight tags, including on retries.
+          actual=$(gh api "repos/$repo/commits/$ref" --jq .sha)
+          if [[ "$actual" != "$TARGET" ]]; then
+            echo "::error::Tag $tag does not point to the tested commit"
+            exit 1
+          fi
+          if [[ "$state" == published ]]; then
             echo "Release $tag is already published. Leaving it unchanged."
             exit 0
           fi
