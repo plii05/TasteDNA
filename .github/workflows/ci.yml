@@ -1,20 +1,55 @@
-name: TasteDNA CI
+name: TasteDNA v5.0.0-rc.1 pre-release
 
 on:
   push:
-  pull_request:
+    branches: ['publish/v5.0.0-rc.1']
 
 permissions:
   contents: read
 
+concurrency: publish-tastedna-v5.0.0-rc.1
+
+env:
+  TAG: v5.0.0-rc.1
+  TARGET: 4124e4192d622487fe3abb5e30739b516e871a9b
+
 jobs:
+  tag:
+    if: github.repository == 'plii05/TasteDNA'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Tag the tested main commit without moving existing tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo/actions/runs/51757500105" | jq -e --arg sha "$TARGET" '
+            .head_sha == $sha and .head_branch == "main" and .event == "push" and
+            .path == ".github/workflows/ci.yml" and .conclusion == "success"'
+          test "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" = "$TARGET"
+          ref="refs/tags/$TAG"
+          found=$(gh api "$repo/git/matching-refs/tags/$TAG" | jq -r --arg ref "$ref" '.[] | select(.ref == $ref) | .object.sha')
+          if [ -z "$found" ]; then
+            gh api "$repo/git/refs" -f ref="$ref" -f sha="$TARGET"
+          fi
+          test "$(gh api "$repo/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET"
+
   frontend:
+    needs: tag
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TARGET }}
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
@@ -46,6 +81,7 @@ jobs:
           if-no-files-found: error
 
   simulations:
+    needs: tag
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -54,6 +90,9 @@ jobs:
         report: [v3, retrieval, feedback, horizon]
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TARGET }}
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
@@ -62,10 +101,14 @@ jobs:
       - run: npm run evaluate:${{ matrix.report }} -- --check
 
   backend:
+    needs: tag
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TARGET }}
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -81,10 +124,14 @@ jobs:
       - run: python scripts/test_postgres.py
 
   self-hosted-stack:
+    needs: tag
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TARGET }}
+          persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -146,9 +193,11 @@ jobs:
   candidate:
     needs: [frontend, backend, self-hosted-stack, simulations]
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/v')
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TARGET }}
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: tested-build
@@ -160,7 +209,7 @@ jobs:
           path = pathlib.Path
           report = json.loads(path("candidate/dist/checks.json").read_bytes())
           version = json.loads(path("lib/release.json").read_bytes())["version"]
-          assert os.environ["GITHUB_REF_NAME"] == "v" + version
+          assert os.environ["TAG"] == "v" + version
           assert report["version"] == version
           assert report["offlineSHA256"] == hashlib.sha256(path("candidate/offline/TasteDNA.html").read_bytes()).hexdigest()
           PYTHON
@@ -169,3 +218,81 @@ jobs:
           name: TasteDNA-candidate
           path: candidate/
           if-no-files-found: error
+
+  publish:
+    needs: candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TARGET }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: TasteDNA-candidate
+          path: candidate
+      - name: Verify and package offline, static and source archives
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          python - <<'PYTHON'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path('candidate')
+          report = json.loads((root/'dist/checks.json').read_bytes())
+          assert report['channel'] == 'rc' and 'v' + report['version'] == os.environ['TAG']
+          assert report['offlineSHA256'] == hashlib.sha256((root/'offline/TasteDNA.html').read_bytes()).hexdigest()
+          out = root/'out'
+          assert (out/'index.html').read_bytes() == (out/'offline-shell.html').read_bytes()
+          assert (out/'taste-sw.js').read_bytes() == Path('public/taste-sw.js').read_bytes()
+          inv = json.loads((out/'offline-list.json').read_bytes())
+          h = hashlib.sha256()
+          assert len(inv['files']) == report['pwaFiles']
+          for name in inv['files']:
+              h.update(name.encode())
+              h.update((out/name.lstrip('/')).read_bytes())
+          assert h.hexdigest()[:20] == inv['version'] == report['pwaVersion']
+          PYTHON
+          prefix="TasteDNA-${TAG#v}"
+          mkdir assets
+          dest="$PWD/assets/$prefix"
+          cp candidate/dist/checks.json assets/checks.json
+          cp candidate/dist/checks.json candidate/offline/
+          cp CHANGELOG.md SECURITY.md candidate/offline/
+          (cd candidate/offline && zip -q "$dest-offline.zip" TasteDNA.html checks.json CHANGELOG.md SECURITY.md)
+          touch candidate/out/.nojekyll
+          (cd candidate/out && zip -qr "$dest-static.zip" .)
+          git archive --format=zip --prefix="$prefix/" -o "$dest-source.zip" "$TARGET"
+          cd assets
+          for f in *.zip; do unzip -tq "$f"; done
+          sha256sum *.zip checks.json > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Publish the verified pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$TARGET"
+          cat > notes.md <<'NOTES'
+          TasteDNA 5.0 首个发布候选版，供试用和反馈。升级前请先导出个人档案、作品库和个人图库。
+
+          ## 试用与下载
+
+          - **离线版**（offline.zip）解压后打开 `TasteDNA.html`，无需登录。选 3 张作品即可获得初步推荐，也可完成 20 组测试查看审美画像。
+          - **静态站点**（static.zip）解压到 HTTPS 网站根目录，保留 `_next`、`art` 和 `studio` 等目录。静态版不含账号服务。
+          - **源码**（source.zip）适合开发和自托管。沿用 `/api/v1`，数据库迁移至 015。升级前请备份数据库并演练恢复。
+          - `SHA256SUMS` 用于核对下载文件，`checks.json` 记录本次构建的离线文件摘要和资源清单信息。
+
+          ## 本版更新
+
+          新增双语体验反馈导出、自托管服务健康检查、数据库备份与恢复演练，以及缩略图失败任务重试。试用时可从「全部工具 → 版本与体验反馈」导出反馈，文件保存在本机。
+
+          [更新日志](https://github.com/plii05/TasteDNA/blob/v5.0.0-rc.1/CHANGELOG.md) · [升级指南与已知限制](https://github.com/plii05/TasteDNA/blob/v5.0.0-rc.1/docs/release-5.md)
+          NOTES
+          echo >> notes.md
+          echo "[本次构建与测试记录]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)" >> notes.md
+          gh release create "$TAG" assets/* --repo "$GITHUB_REPOSITORY" --verify-tag --target "$TARGET" \
+            --prerelease --latest=false --title "TasteDNA $TAG" --notes-file notes.md
