@@ -122,6 +122,7 @@ jobs:
       - run: python scripts/browser_smoke.py
       - name: Exercise the thumbnail worker with Redis and object storage
         run: |
+          docker compose -f compose.yaml -f compose.media.yaml build media-store
           docker compose -f compose.yaml -f compose.media.yaml up --no-build -d --wait --wait-timeout 180
           python - <<'PYTHON'
           import json, time

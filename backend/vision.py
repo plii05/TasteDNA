@@ -395,7 +395,7 @@ def analyze(engine: Engine, request: Request, data: Submission, config: Settings
         if data.cache:
             cache.put(key, report)
     daily = record(engine, uid, config, "cache" if hit else "success", usage)
-    return {"schema": schema_VERSION, "provider": config.provider, "model": config.model,
+    return {"schema": SCHEMA_VERSION, "provider": config.provider, "model": config.model,
             "report": report, "cached": hit, "usage": usage, "daily": daily}
 
 

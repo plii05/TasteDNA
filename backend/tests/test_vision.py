@@ -197,11 +197,13 @@ def test_permission_cost_cache_and_limits(browser, engine):
     fake.assert_not_called()
     first = client.post(ROUTE, json=submission())
     assert first.status_code == 200, first.text
+    assert first.json()["schema"] == vision.SCHEMA_VERSION == "vision-1"
     assert first.headers["cache-control"] == "no-store"
     assert not first.json()["cached"]
     assert first.json()["daily"]["calls"] == 1
     second = client.post(ROUTE, json=submission())
     assert second.json()["cached"] and second.json()["daily"]["cache_hits"] == 1
+    assert second.json()["schema"] == first.json()["schema"]
     assert second.json()["usage"]["estimated_usd"] == 0
     third = client.post(ROUTE, json=submission(cache=False))
     assert not third.json()["cached"] and third.json()["daily"]["calls"] == 2
