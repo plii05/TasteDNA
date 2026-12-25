@@ -32,9 +32,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - run: python -m unittest discover -s scripts -p test_package_release.py
       - run: python -m pip install playwright==1.62.0
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/browser_smoke.py --standalone
+      - name: Test release archives without publishing
+        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+        run: |
+          tag="v$(node -p "require('./lib/release.json').version")"
+          python scripts/package_release.py "$tag" . "$RUNNER_TEMP/preview"
+          (cd "$RUNNER_TEMP/preview" && sha256sum --check SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: tested-build
@@ -145,27 +152,80 @@ jobs:
 
   candidate:
     needs: [frontend, backend, self-hosted-stack, simulations]
+    if: github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/v')
+    timeout-minutes: 10
+    outputs:
+      commit: ${{ steps.package.outputs.commit }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
       - uses: actions/download-artifact@v4
         with:
           name: tested-build
           path: candidate
-      - name: Match tag, manifest and tested offline artifact
+      - name: Match tag and package tested offline, static and source archives
+        id: package
         run: |
-          python - <<'PYTHON'
-          import hashlib, json, os, pathlib
-          path = pathlib.Path
-          report = json.loads(path("candidate/dist/checks.json").read_bytes())
-          version = json.loads(path("lib/release.json").read_bytes())["version"]
-          assert os.environ["GITHUB_REF_NAME"] == "v" + version
-          assert report["version"] == version
-          assert report["offlineSHA256"] == hashlib.sha256(path("candidate/offline/TasteDNA.html").read_bytes()).hexdigest()
-          PYTHON
+          python scripts/package_release.py "$GITHUB_REF_NAME" candidate "$RUNNER_TEMP/release"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: TasteDNA-candidate
-          path: candidate/
+          path: ${{ runner.temp }}/release/
+          compression-level: 0
           if-no-files-found: error
+
+  publish:
+    needs: candidate
+    if: github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency: release-${{ github.ref }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: TasteDNA-candidate
+          path: release
+      - name: Check downloaded assets
+        working-directory: release
+        run: sha256sum --check SHA256SUMS
+      - name: Publish GitHub Release
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ needs.candidate.outputs.commit }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          repo="$GITHUB_REPOSITORY"
+          # Resolve annotated and lightweight tags to the commit that was tested.
+          if [[ "$(gh api "repos/$repo/commits/$GITHUB_REF" --jq .sha)" != "$TARGET" ]]; then
+            echo "::error::Tag $tag no longer points to the tested commit"
+            exit 1
+          fi
+          if draft=$(gh release view "$tag" -R "$repo" --json isDraft --jq .isDraft); then
+            if [[ "$draft" == true ]]; then
+              echo "::error::A draft for $tag already exists. Review it before retrying."
+              exit 1
+            fi
+            echo "Release $tag is already published. Leaving it unchanged."
+            exit 0
+          fi
+          flags=()
+          if [[ "$tag" == *-* ]]; then
+            flags+=(--prerelease --latest=false)
+          fi
+          url="$GITHUB_SERVER_URL/$repo"
+          notes="离线版解压后打开 TasteDNA.html。静态站点包解压至网站根目录。升级前请备份已有数据。
+
+          [更新日志]($url/blob/$tag/CHANGELOG.md) · [构建与测试记录]($url/actions/runs/$GITHUB_RUN_ID)"
+          gh release create "$tag" -R "$repo" --verify-tag --target "$TARGET" \
+            --title "TasteDNA $tag" --generate-notes --notes "$notes" "${flags[@]}" \
+            TasteDNA-*.zip checks.json SHA256SUMS

@@ -21,6 +21,7 @@ from backend.auth import COOKIE, LIFETIME
 from backend.catalog import ART, CATEGORIES, CONCEPT_COUNT, GALLERY_SIZE
 from backend.db import make_engine
 from backend.main import API, MAX_PROFILE, create_app
+from backend.operations import VERSION
 
 
 @pytest.fixture()
@@ -131,7 +132,7 @@ def test_frontend_capabilities_and_health(clients, monkeypatch):
         report = health.json()
         assert report["status"] == "ok" and report["images"] == GALLERY_SIZE
         assert report["categories"] == Counter(item["cat"] for item in ART)
-        assert client.get("/api/openapi.json").json()["info"]["version"] == "5.0.0-rc.1"
+        assert client.get("/api/openapi.json").json()["info"]["version"] == VERSION
         assert (
             report["pgvector"] and not report["activity"] and not report["thumbnails"]
         )
