@@ -1,165 +1,40 @@
 name: TasteDNA CI
+run-name: Publish TasteDNA v5.0.0-rc.2 from verified main
 
 on:
   push:
-  pull_request:
+    branches: ["publish/v5.0.0-rc.2"]
 
 permissions:
   contents: read
 
+env:
+  RELEASE_TAG: "v5.0.0-rc.2"
+  RELEASE_SHA: "7d7483efb32b45c148c6d6b5861fd959577b586a"
+  CI_RUN: "51764394760"
+
 jobs:
-  frontend:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      NEXT_TELEMETRY_DISABLED: "1"
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "22"
-          cache: npm
-      - run: npm ci
-      - run: npm run cms -- audit
-      - run: node --test scripts/studio-cms.test.mjs
-      - run: npm run check
-      - run: npm test
-      - run: npm run audit:gallery -- --check
-      - run: npm run evaluate -- --check
-      - run: npm run build
-      - run: npm run offline
-      - run: npm run verify:release
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: python -m unittest discover -s scripts -p test_package_release.py
-      - run: python -m pip install playwright==1.62.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python scripts/browser_smoke.py --standalone
-      - name: Test release archives without publishing
-        if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
-        run: |
-          tag="v$(node -p "require('./lib/release.json').version")"
-          python scripts/package_release.py "$tag" . "$RUNNER_TEMP/preview"
-          (cd "$RUNNER_TEMP/preview" && sha256sum --check SHA256SUMS)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: tested-build
-          path: |
-            offline/TasteDNA.html
-            dist/checks.json
-            out/
-          retention-days: 3
-          if-no-files-found: error
-
-  simulations:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        report: [v3, retrieval, feedback, horizon]
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
-          cache: npm
-      - run: npm ci
-      - run: npm run evaluate:${{ matrix.report }} -- --check
-
-  backend:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: backend/requirements*.txt
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "24"
-          cache: npm
-      - run: npm ci
-      - run: python -m pip install -r backend/requirements-test.txt
-      - run: python scripts/vision_eval.py --check-manifest
-      - run: python scripts/test_postgres.py
-
-  self-hosted-stack:
-    runs-on: ubuntu-latest
-    timeout-minutes: 35
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: Generate local credentials
-        id: init
-        run: python scripts/init_env.py
-      - name: Validate optional media configuration
-        run: docker compose -f compose.yaml -f compose.media.yaml config -q
-      - name: Start the base stack
-        run: docker compose up --build -d --wait --wait-timeout 180
-      - name: Check the live API and exported frontend
-        shell: python
-        run: |
-          import json
-          from collections import Counter
-          from pathlib import Path
-          from urllib.request import urlopen
-
-          origin = "http://127.0.0.1:8000"
-          with urlopen(origin + "/api/v1/health", timeout=10) as response:
-              health = json.load(response)
-          gallery = json.loads(Path("lib/art.json").read_bytes())
-          assert health["status"] == "ok" and health["pgvector"]
-          assert health["images"] == len(gallery) > 0
-          assert health["categories"] == Counter(item["cat"] for item in gallery)
-          with urlopen(origin + "/", timeout=10) as response:
-              page = response.read().decode("utf-8")
-          assert '<meta name="tastedna-server" content="sync' in page
-      - name: Drill restore into a disposable database
-        run: |
-          python scripts/backup.py create "$RUNNER_TEMP/taste.dump"
-          python scripts/backup.py drill "$RUNNER_TEMP/taste.dump"
-      - run: python -m pip install playwright==1.62.0
-      - run: python -m playwright install --with-deps chromium
-      - run: python scripts/browser_smoke.py
-      - name: Exercise the thumbnail worker with Redis and object storage
-        run: |
-          docker compose -f compose.yaml -f compose.media.yaml build media-store
-          docker compose -f compose.yaml -f compose.media.yaml up --no-build -d --wait --wait-timeout 180
-          python - <<'PYTHON'
-          import json, time
-          from urllib.request import urlopen
-          from pathlib import Path
-          image = json.loads(Path("lib/art.json").read_bytes())[0]["id"]
-          for attempt in range(120):
-              with urlopen("http://127.0.0.1:8000/api/v1/thumbnails/" + image, timeout=10) as r:
-                  if r.headers.get("X-TasteDNA-Image") == "thumbnail":
-                      assert r.read(12)[8:] == b"WEBP"
-                      break
-              time.sleep(2)
-          else:
-              raise RuntimeError("Worker did not generate requested thumbnail")
-          PYTHON
-          docker compose -f compose.yaml -f compose.media.yaml exec -T media-worker python -m backend.media --status
-      - name: Remove test containers and volumes
-        if: always() && steps.init.outcome == 'success'
-        run: docker compose -f compose.yaml -f compose.media.yaml down --volumes --remove-orphans
-
   candidate:
-    needs: [frontend, backend, self-hosted-stack, simulations]
-    if: github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/v')
+    if: github.repository == 'plii05/TasteDNA'
+    permissions:
+      actions: read
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
       commit: ${{ steps.package.outputs.commit }}
     steps:
+      - name: Require the successful main build of the exact release commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_RUN" | jq -e --arg sha "$RELEASE_SHA" '
+            .head_sha == $sha and .head_branch == "main" and .event == "push" and
+            .path == ".github/workflows/ci.yml" and .conclusion == "success"'
       - uses: actions/checkout@v6
         with:
+          ref: ${{ env.RELEASE_SHA }}
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
@@ -167,11 +42,14 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: tested-build
+          github-token: ${{ github.token }}
+          run-id: ${{ env.CI_RUN }}
           path: candidate
       - name: Match tag and package tested offline, static and source archives
         id: package
         run: |
-          python scripts/package_release.py "$GITHUB_REF_NAME" candidate "$RUNNER_TEMP/release"
+          test "$(git rev-parse HEAD)" = "$RELEASE_SHA"
+          python scripts/package_release.py "$RELEASE_TAG" candidate "$RUNNER_TEMP/release"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
@@ -182,12 +60,11 @@ jobs:
 
   publish:
     needs: candidate
-    if: github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
-    concurrency: release-${{ github.ref }}
+    concurrency: release-refs/tags/v5.0.0-rc.2
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -203,10 +80,17 @@ jobs:
           TARGET: ${{ needs.candidate.outputs.commit }}
         run: |
           set -euo pipefail
-          tag="$GITHUB_REF_NAME"
+          tag="$RELEASE_TAG"
           repo="$GITHUB_REPOSITORY"
-          # Resolve annotated and lightweight tags to the commit that was tested.
-          if [[ "$(gh api "repos/$repo/commits/$GITHUB_REF" --jq .sha)" != "$TARGET" ]]; then
+          test "$TARGET" = "$RELEASE_SHA"
+          test "$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)" = "$TARGET"
+          ref="refs/tags/$tag"
+          existing=$(gh api "repos/$repo/git/matching-refs/tags/$tag" | jq -r --arg ref "$ref" '.[] | select(.ref == $ref) | .object.sha')
+          if [[ -z "$existing" ]]; then
+            gh api "repos/$repo/git/refs" -f ref="$ref" -f sha="$TARGET"
+          fi
+          # Never move a tag. Recheck its target before publication.
+          if [[ "$(gh api "repos/$repo/commits/$ref" --jq .sha)" != "$TARGET" ]]; then
             echo "::error::Tag $tag no longer points to the tested commit"
             exit 1
           fi
@@ -223,9 +107,11 @@ jobs:
             flags+=(--prerelease --latest=false)
           fi
           url="$GITHUB_SERVER_URL/$repo"
-          notes="离线版解压后打开 TasteDNA.html。静态站点包解压至网站根目录。升级前请备份已有数据。
+          notes="TasteDNA 5.0 第二个发布候选版。RC.2 更新了自动打包、版本同步和发布校验流程，应用功能、API 和数据库结构保持不变。
 
-          [更新日志]($url/blob/$tag/CHANGELOG.md) · [构建与测试记录]($url/actions/runs/$GITHUB_RUN_ID)"
+          离线版解压后打开 TasteDNA.html。静态站点包解压至网站根目录。升级前请备份已有数据。
+
+          [更新日志]($url/blob/$tag/CHANGELOG.md) · [构建与测试记录]($url/actions/runs/$CI_RUN) · [发布记录]($url/actions/runs/$GITHUB_RUN_ID)"
           gh release create "$tag" -R "$repo" --verify-tag --target "$TARGET" \
-            --title "TasteDNA $tag" --generate-notes --notes "$notes" "${flags[@]}" \
+            --title "TasteDNA $tag" --generate-notes --notes-start-tag v5.0.0-rc.1 --notes "$notes" "${flags[@]}" \
             TasteDNA-*.zip checks.json SHA256SUMS
