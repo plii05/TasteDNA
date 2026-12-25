@@ -8,7 +8,7 @@ TasteDNA 5.0.0-rc.1 · 选 3 张作品获取第一组推荐，或完成 20 组�
 
 - [验收结果、升级、还原演练与正式发布条件](docs/release-5.md)
 - [贡献流程](CONTRIBUTING.md) · [安全与运行配置](SECURITY.md)
-- 开发者在构建后运行 `npm run verify:release`。本次只交付候选文件，既有线上站点未同步升级。
+- 在 [GitHub Releases](https://github.com/plii05/TasteDNA/releases) 下载离线版、静态站点和源码。推送与项目版本一致的新标签后，CI 会自动测试、打包并发布，线上站点保持不变。参见[发布步骤](CONTRIBUTING.md#发布新版本)。
 
 ## v4.8 审美社区与 v4.9 导航和离线体验 Beta
 
