@@ -7,7 +7,7 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from 'react'
-import { byId, workTitle } from '../lib/gallery'
+import { byId, workTitle } from '../lib/studioGallery'
 import { drawBoard } from '../lib/moodRender'
 import { bounds, withLayer } from '../lib/moodProject'
 import { size, type Mood, type Layer, type Paper, type Rect } from '../lib/moodTypes'

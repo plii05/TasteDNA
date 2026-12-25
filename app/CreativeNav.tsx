@@ -1,5 +1,8 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { Dialog } from './ui'
+import InstallTools from './InstallTools'
+import ReleaseDesk from './ReleaseDesk'
 import {
   LayoutDashboard,
   Camera,
@@ -19,7 +22,7 @@ import {
   UserRound,
   Compass,
   BookOpen,
-  ChevronDown,
+  Search,
   Sparkles,
   Newspaper,
   Frame,
@@ -35,6 +38,14 @@ import {
 } from 'lucide-react'
 
 const options = [
+  ['explore', Compass, '探索图库', 'Explore gallery'],
+  ['dna', Fingerprint, '我的 DNA', 'My DNA'],
+  ['community', UsersRound, '审美社区', 'Community'],
+  ['feed', Sparkles, '为你推荐', 'For you'],
+  ['boards', Images, '灵感板', 'Moodboards'],
+  ['books', BookOpen, '灵感画册', 'Books'],
+  ['scenes', GalleryHorizontal, '场景推荐', 'Scene picks'],
+  ['space', UserRound, '我的空间', 'My space'],
   ['creative', LayoutDashboard, '创作中心', 'Creative studio'],
   ['brand', SwatchBook, '个人视觉品牌', 'Visual identity'],
   ['variants', PanelsTopLeft, '多方案设计', 'Design variations'],
@@ -43,6 +54,7 @@ const options = [
   ['profile', UserRound, '我的主页', 'My page'],
   ['discover', Compass, '发现', 'Discover'],
   ['advisor', ScanEye, 'AI 审美顾问', 'AI photo advisor'],
+  ['trial', NotebookPen, '五步体验与评分', 'Five-step trial'],
   ['pulse', Gauge, '推荐表现', 'Recommendation insights'],
   ['practice', Camera, '拍摄作业', 'Photo assignments'],
   ['camp', NotebookPen, '审美训练营', '7-day practice'],
@@ -73,53 +85,41 @@ export default function CreativeNav({
   page,
   zh,
   visit,
+  close,
+  account,
 }: {
   page: string
   zh: boolean
+  close: () => void
+  account: () => void
   visit: (key: (typeof options)[number][0]) => void
 }) {
-  const [open, toggle] = useState(false)
-  const region = useRef<HTMLDivElement>(null)
-  const trigger = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const away = (e: Event) => {
-      if (e.target instanceof Node && !region.current?.contains(e.target)) toggle(false)
-    }
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        toggle(false)
-        trigger.current?.focus()
-      }
-    }
-    document.addEventListener('pointerdown', away)
-    document.addEventListener('focusin', away)
-    document.addEventListener('keydown', escape)
-    return () => {
-      document.removeEventListener('pointerdown', away)
-      document.removeEventListener('focusin', away)
-      document.removeEventListener('keydown', escape)
-    }
-  }, [open])
+  const [query, search] = useState('')
+  const title = zh ? '全部工具' : 'All tools'
+  const matches = options.filter(([id, , cn, en]) =>
+    [id, cn, en].join(' ').toLowerCase().includes(query.toLowerCase().trim()),
+  )
   return (
-    <div className="creative-nav" ref={region}>
-      <button
-        ref={trigger}
-        className="creative-toggle"
-        aria-expanded={open}
-        aria-current={options.some(([id]) => id === page) ? 'true' : undefined}
-        onClick={() => toggle(!open)}
-      >
-        {zh ? '创作工具' : 'Create'}
-        <ChevronDown />
-      </button>
-      <div className="creative-options" data-open={open}>
-        {options.map(([id, Icon, cn, en]) => (
+    <Dialog title={title} name="all49" close={close}>
+      <h2>{title}</h2>
+      <label className="find49">
+        <Search />
+        <input
+          autoFocus
+          type="search"
+          placeholder={zh ? '搜索工具，例如「画册」' : 'Find a tool, e.g. books'}
+          aria-label={zh ? '搜索工具' : 'Find a tool'}
+          value={query}
+          onChange={(e) => search(e.target.value)}
+        />
+      </label>
+      <div className="links49">
+        {matches.map(([id, Icon, cn, en]) => (
           <button
             key={id}
-            aria-current={id === page ? 'page' : undefined}
+            aria-current={page === id ? 'page' : undefined}
             onClick={() => {
-              toggle(false)
+              close()
               visit(id)
             }}
           >
@@ -128,6 +128,23 @@ export default function CreativeNav({
           </button>
         ))}
       </div>
-    </div>
+      {!matches.length && (
+        <p role="status">
+          {zh ? '未找到工具，请换个关键词。' : 'No tools matched. Try another word.'}
+        </p>
+      )}
+      <div className="prefs49">
+        <button
+          onClick={() => {
+            close()
+            account()
+          }}
+        >
+          {zh ? '账号与备份' : 'Account & backup'}
+        </button>
+        <InstallTools zh={zh} />
+        <ReleaseDesk zh={zh} />
+      </div>
+    </Dialog>
   )
 }

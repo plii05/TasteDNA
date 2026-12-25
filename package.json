@@ -1,16 +1,18 @@
 {
   "name": "tastedna",
-  "version": "3.9.0",
+  "version": "5.0.0-rc.1",
   "private": true,
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "npm run build:static && node scripts/pulse-build.mjs",
-    "build:static": "next build --webpack",
+    "build:static": "next build --webpack && node scripts/pwa.mjs",
     "test": "node --import tsx --test tests/*.test.ts",
     "check": "tsc --noEmit",
     "reference": "node --import tsx scripts/reference.ts",
     "icons": "node --import tsx scripts/icons.ts",
+    "cms": "node scripts/studio-cms.mjs",
     "audit:gallery": "node --import tsx scripts/audit-gallery.ts",
+    "evaluate:hybrid": "node --import tsx scripts/check-hybrid.ts",
     "evaluate:v3": "node --import tsx scripts/evaluate-v3.ts",
     "evaluate:feedback": "node --import tsx scripts/evaluate-feedback.ts",
     "evaluate:horizon": "node --import tsx scripts/evaluate-horizon.ts",
@@ -19,7 +21,9 @@
     "evaluate": "node --import tsx scripts/evaluate.ts",
     "evaluate:cohort": "node --import tsx scripts/evaluate-cohort.ts",
     "bench:recommend": "node --import tsx scripts/bench-recommend.ts",
-    "offline": "node scripts/offline.mjs"
+    "offline": "node scripts/offline.mjs",
+    "evaluate:trials": "node --import tsx scripts/trials.ts",
+    "verify:release": "node --import tsx scripts/check-release.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.5",

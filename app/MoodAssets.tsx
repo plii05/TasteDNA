@@ -2,7 +2,7 @@
 import { useState, useMemo } from 'react'
 import { Search, Plus, Check, Replace, ChevronDown, X } from 'lucide-react'
 import type { Board } from './Boards'
-import { byId, category, categories, path, workTitle } from '../lib/gallery'
+import { byId, category, categories, path, workTitle, desc, extension } from '../lib/studioGallery'
 import { visualIntent } from '../lib/visualIntent'
 import type { Art } from '../lib/engine'
 
@@ -46,12 +46,24 @@ export default function MoodAssets({
       .find((x) => x.id === board)
       ?.ids.filter((id) => allowed.has(id))
       .map((id) => byId[id]) ?? []
+  const extra = input
+    ? pool.filter(
+        (a) =>
+          extension(a.id) &&
+          [desc(a, true), desc(a, false), a.id, a.source, a.credit]
+            .join(' ')
+            .toLowerCase()
+            .includes(input.toLowerCase()),
+      )
+    : []
   const list =
     source === 'smart'
       ? suggestions
       : source === 'saved'
         ? inBoard
-        : (result?.items ?? pool).filter((x) => !cat || x.cat === cat)
+        : (result ? [...extra, ...result.items] : pool).filter(
+            (x) => !cat || (cat === ':studio' ? !!extension(x.id) : x.cat === cat),
+          )
   return (
     <div className="mw-assets">
       <div className="mw-between">
@@ -104,6 +116,7 @@ export default function MoodAssets({
               }}
             >
               <option value="">{t('全部领域', 'All categories')}</option>
+              <option value=":studio">{t('扩展素材', 'Studio additions')}</option>
               {categories.map((c) => (
                 <option key={c} value={c}>
                   {category(c, zh)}

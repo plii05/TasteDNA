@@ -156,10 +156,10 @@ export default function AccountPanel({ zh, user, revision, backup, back, logout,
                 {t(
                   '将永久删除服务端版本 ' +
                     revision +
-                    ' 的测试、历史、收藏、灵感板和推荐互动。保留账号与本机记录。',
+                    ' 的测试、历史、收藏、灵感板和推荐互动。保留账号、本机记录和独立的云端创作工程。',
                   'Permanently delete server profile v' +
                     revision +
-                    ', including tests, history, saves, boards and interactions. Keep the account and local records.',
+                    ', including tests, history, saves, boards and interactions. Keep the account, local records and independent cloud designs.',
                 )}
               </p>
               <button type="button" className="textBtn td-copy" onClick={backup}>

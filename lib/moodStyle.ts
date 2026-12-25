@@ -1,5 +1,5 @@
 import type { Art } from './engine'
-import { axes, byId, label, tags, vectors } from './gallery'
+import { axes, byId, label, tags, vectors } from './studioGallery'
 import { nearestClipScores } from './clipScores'
 import { boardColors } from './poster'
 import { lettering } from './paletteEdit'
@@ -91,16 +91,20 @@ export function moodStyle(works: Art[], pool: Art[], zh: boolean) {
       ink: '#191919',
     }
   const colors = boardColors(board)
+  while (colors.length < 5) colors.push(colors.at(-1) ?? '#ffffff')
   const means = board[0].v.map((_, i) => board.reduce((sum, a) => sum + a.v[i], 0) / board.length)
-  const affinity = nearestClipScores(
-    available.map((a) => vectors[a.id]),
-    board.map((a) => vectors[a.id]),
+  const semantic = board.filter((a) => vectors[a.id])
+  const core = available.filter((a) => vectors[a.id])
+  const scores = nearestClipScores(
+    core.map((a) => vectors[a.id]),
+    semantic.map((a) => vectors[a.id]),
   )
+  const affinity = new Map(core.map((a, i) => [a.id, semantic.length ? scores[i] : 0]))
   // Favor prominent candidate colors that fit the board's swatches. The
   // mean visual profile and closest semantic exemplar supply separate cues.
   const palette = { ...board[0], palette: colors }
   const suggestions = available
-    .map((a, i) => {
+    .map((a) => {
       let weight = 0,
         distance = 0
       a.palette.forEach((hex, j) => {
@@ -108,7 +112,10 @@ export function moodStyle(works: Art[], pool: Art[], zh: boolean) {
         distance += nearestColor(hex, palette).gap / (j + 1)
       })
       const rms = Math.sqrt(a.v.reduce((d, x, k) => d + (x - means[k]) ** 2, 0) / means.length)
-      return { a, cost: (1.8 * distance) / weight + 0.38 * rms + 0.24 * (1 - affinity[i]) }
+      return {
+        a,
+        cost: (1.8 * distance) / weight + 0.38 * rms + 0.24 * (1 - (affinity.get(a.id) ?? 0)),
+      }
     })
     .sort((a, b) => a.cost - b.cost)
     .slice(0, 8)

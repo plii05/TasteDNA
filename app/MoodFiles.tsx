@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import { Copy, Layers, Plus, Trash2, Upload } from 'lucide-react'
 import { Dialog } from './ui'
 import type { Art } from '../lib/engine'
-import { path } from '../lib/gallery'
+import { path, extension } from '../lib/studioGallery'
 import type { Mood } from '../lib/moodTypes'
 import { blankDoc, fromSeries, idsOf, readFile, series, type Project } from '../lib/moodProject'
 import './moodFiles.css'
@@ -42,6 +42,7 @@ export default function MoodFiles({
   const blocked = !!problem || reading
   const visible = new Map(pool.map((a) => [a.id, a]))
   const selected = idsOf(doc).filter((id) => visible.has(id))
+  const custom = selected.some((id) => extension(id))
   const fallback = t('未命名画布', 'Untitled')
   const name = doc.title.trim() || fallback
   const title = t('我的画布', 'My canvases')
@@ -244,16 +245,21 @@ export default function MoodFiles({
 
       <div className="mw-files-footer">
         <p>
-          {selected.length
+          {custom
             ? t(
-                '仅保存图片并前往灵感板，不含布局与文字。',
-                'Opens a board with images only. Layout and text stay here.',
+                '扩展素材仅支持作品保存和导出。',
+                'Studio additions are for designs and exports only.',
               )
-            : t('添加图片后即可另存为灵感板。', 'Add images to save them to a board.')}
+            : selected.length
+              ? t(
+                  '仅保存图片并前往灵感板，不含布局与文字。',
+                  'Opens a board with images only. Layout and text stay here.',
+                )
+              : t('添加图片后即可另存为灵感板。', 'Add images to save them to a board.')}
         </p>
         <button
           className="mw-files-btn"
-          disabled={blocked || !selected.length}
+          disabled={blocked || custom || !selected.length}
           onClick={() => saveSet(selected, name)}
         >
           <Layers />

@@ -12,3 +12,13 @@ sharp(Buffer.from(vectorIcon('touch')))
     console.error(e)
     process.exitCode = 1
   })
+for (const size of [192, 512]) {
+  sharp(Buffer.from(vectorIcon('touch')))
+    .resize(size, size)
+    .png()
+    .toFile('public/taste-' + size + '.png')
+    .catch((e) => {
+      console.error(e)
+      process.exitCode = 1
+    })
+}

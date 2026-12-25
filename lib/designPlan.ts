@@ -1,5 +1,5 @@
 import type { Art } from './engine'
-import { byId } from './gallery'
+import { byId } from './studioGallery'
 import { type Mood, type Layer, type Note } from './moodTypes'
 import {
   createDoc,

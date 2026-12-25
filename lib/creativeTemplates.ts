@@ -1,4 +1,4 @@
-import { byId } from './gallery'
+import { byId } from './studioGallery'
 import { bodySerif, titleSerif, type Kit } from './brandTypes'
 import { contrast, readable } from './brandEngine'
 import { newNote, newPicture, strip } from './moodProject'

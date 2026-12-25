@@ -15,8 +15,8 @@ test('mobile navigation presents five named controls in each language', () => {
   assert.match(zh, /role="navigation" lang="zh-CN" aria-label="底部导航"/)
   assert.match(en, /role="navigation" lang="en" aria-label="Bottom navigation"/)
   for (const [markup, labels] of [
-    [zh, ['首页', '发现', '助手', '灵感板', '我的']],
-    [en, ['Home', 'Discover', 'Assistant', 'Boards', 'Me']],
+    [zh, ['首页', '探索', 'DNA', '创作', '我的']],
+    [en, ['Home', 'Explore', 'DNA', 'Create', 'Me']],
   ] as const) {
     assert.equal(markup.match(/<button type="button"/g)?.length, 5)
     assert.equal(markup.match(/<span aria-hidden="true">/g)?.length, 5)
@@ -30,15 +30,18 @@ test('mobile navigation presents five named controls in each language', () => {
 test('only the current section is marked, including related routes', () => {
   for (const [page, current] of Object.entries({
     home: 'Home',
-    discover: 'Discover',
-    explore: 'Discover',
-    assistant: 'Assistant',
-    boards: 'Boards',
-    books: 'Boards',
+    discover: 'Explore',
+    explore: 'Explore',
+    assistant: 'Explore',
+    dna: 'DNA',
+    creative: 'Create',
+    community: 'Explore',
+    boards: 'Me',
+    books: 'Create',
     profile: 'Me',
     portfolio: 'Me',
     space: 'Me',
-    history: 'Me',
+    history: 'DNA',
   })) {
     const markup = render(page, false)
     const active = markup.match(/<button [^>]*aria-current="page".*?<\/button>/g)
@@ -59,7 +62,7 @@ test('button activation visits the five destinations in display order', () => {
   assert.ok(nav)
   const buttons: ReactElement<{ onClick: () => void }>[] = nav.props.children
   for (const button of buttons) button.props.onClick()
-  assert.deepEqual(visited, ['home', 'discover', 'assistant', 'boards', 'profile'])
+  assert.deepEqual(visited, ['home', 'explore', 'dna', 'creative', 'profile'])
 })
 
 test('immersive screens can omit all controls and the extra page inset', () => {

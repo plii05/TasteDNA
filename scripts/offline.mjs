@@ -9,6 +9,10 @@ const images = Object.fromEntries(
     'data:image/webp;base64,' + fs.readFileSync('public/art/' + id + '.webp').toString('base64'),
   ]),
 )
+for (const { id } of JSON.parse(read('lib/studioAssets.json'))) {
+  images[id] =
+    'data:image/webp;base64,' + fs.readFileSync('public/studio/' + id + '.webp').toString('base64')
+}
 const source = [
   "import {createRoot} from 'react-dom/client'",
   "import '@fontsource-variable/dm-sans/wght.css'",
@@ -29,7 +33,9 @@ const { outputFiles } = await build({
   loader: { '.woff': 'dataurl', '.woff2': 'dataurl' },
   legalComments: 'inline',
 })
-const [js, css] = ['js', 'css'].map((type) => outputFiles.find((f) => f.path.endsWith('.' + type)).text)
+const [js, css] = ['js', 'css'].map(
+  (type) => outputFiles.find((f) => f.path.endsWith('.' + type)).text,
+)
 const licenses = [
   '@fontsource-variable/dm-sans',
   '@fontsource/cormorant-garamond',

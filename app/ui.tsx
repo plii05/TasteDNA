@@ -99,7 +99,7 @@ export type Tools = {
   colors?: (hex: string) => void
   contact?: boolean
   saved: string[]
-  toggle: (a: Art, afterSave?: () => void) => void
+  toggle: (a: Art, afterSave?: () => void, afterRemove?: () => void) => void
 }
 export function ShelfButton({
   art,

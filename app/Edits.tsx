@@ -55,6 +55,7 @@ type Props = Base & {
   visit: (
     p:
       | JournalPage
+      | 'community'
       | 'calendar'
       | 'photos'
       | 'exhibit'
@@ -290,6 +291,10 @@ export function Home(props: Props) {
             </button>
           </div>
           <div className="ed-creative-links">
+            <button className="ed-myreport textBtn" onClick={() => visit('community')}>
+              <UsersRound />
+              {t('社区挑战', 'Community challenges')}
+            </button>
             <button className="ed-myreport textBtn" onClick={() => visit('horizon')}>
               <Compass />
               {t('审美探索', 'Explore your taste')}

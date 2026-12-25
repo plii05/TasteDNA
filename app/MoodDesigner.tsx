@@ -19,7 +19,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react'
-import { byId, path, workTitle } from '../lib/gallery'
+import { byId, path, workTitle } from '../lib/studioGallery'
 import { type Mood, size } from '../lib/moodTypes'
 import { pics, idsOf } from '../lib/moodProject'
 import { drawBoard, clippedNotes } from '../lib/moodRender'

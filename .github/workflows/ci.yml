@@ -10,7 +10,7 @@ permissions:
 jobs:
   frontend:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
@@ -20,17 +20,50 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - run: npm run cms -- audit
+      - run: node --test scripts/studio-cms.test.mjs
       - run: npm run check
       - run: npm test
       - run: npm run audit:gallery -- --check
       - run: npm run evaluate -- --check
       - run: npm run build
       - run: npm run offline
-      - run: test -s out/index.html && test -s offline/TasteDNA.html
+      - run: npm run verify:release
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/browser_smoke.py --standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tested-build
+          path: |
+            offline/TasteDNA.html
+            dist/checks.json
+            out/
+          retention-days: 3
+          if-no-files-found: error
+
+  simulations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        report: [v3, retrieval, feedback, horizon]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run evaluate:${{ matrix.report }} -- --check
 
   backend:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -44,11 +77,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: python -m pip install -r backend/requirements-test.txt
+      - run: python scripts/vision_eval.py --check-manifest
       - run: python scripts/test_postgres.py
 
   self-hosted-stack:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -79,6 +113,59 @@ jobs:
           with urlopen(origin + "/", timeout=10) as response:
               page = response.read().decode("utf-8")
           assert '<meta name="tastedna-server" content="sync' in page
+      - name: Drill restore into a disposable database
+        run: |
+          python scripts/backup.py create "$RUNNER_TEMP/taste.dump"
+          python scripts/backup.py drill "$RUNNER_TEMP/taste.dump"
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/browser_smoke.py
+      - name: Exercise the thumbnail worker with Redis and object storage
+        run: |
+          docker compose -f compose.yaml -f compose.media.yaml build media-store
+          docker compose -f compose.yaml -f compose.media.yaml up --no-build -d --wait --wait-timeout 180
+          python - <<'PYTHON'
+          import json, time
+          from urllib.request import urlopen
+          from pathlib import Path
+          image = json.loads(Path("lib/art.json").read_bytes())[0]["id"]
+          for attempt in range(120):
+              with urlopen("http://127.0.0.1:8000/api/v1/thumbnails/" + image, timeout=10) as r:
+                  if r.headers.get("X-TasteDNA-Image") == "thumbnail":
+                      assert r.read(12)[8:] == b"WEBP"
+                      break
+              time.sleep(2)
+          else:
+              raise RuntimeError("Worker did not generate requested thumbnail")
+          PYTHON
+          docker compose -f compose.yaml -f compose.media.yaml exec -T media-worker python -m backend.media --status
       - name: Remove test containers and volumes
         if: always() && steps.init.outcome == 'success'
-        run: docker compose down --volumes --remove-orphans
+        run: docker compose -f compose.yaml -f compose.media.yaml down --volumes --remove-orphans
+
+  candidate:
+    needs: [frontend, backend, self-hosted-stack, simulations]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-build
+          path: candidate
+      - name: Match tag, manifest and tested offline artifact
+        run: |
+          python - <<'PYTHON'
+          import hashlib, json, os, pathlib
+          path = pathlib.Path
+          report = json.loads(path("candidate/dist/checks.json").read_bytes())
+          version = json.loads(path("lib/release.json").read_bytes())["version"]
+          assert os.environ["GITHUB_REF_NAME"] == "v" + version
+          assert report["version"] == version
+          assert report["offlineSHA256"] == hashlib.sha256(path("candidate/offline/TasteDNA.html").read_bytes()).hexdigest()
+          PYTHON
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TasteDNA-candidate
+          path: candidate/
+          if-no-files-found: error

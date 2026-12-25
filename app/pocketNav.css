@@ -2,7 +2,7 @@
   display: none;
 }
 
-@media screen and (max-width: 760px) and (min-height: 450px) {
+@media screen and (max-width: 890px) and (min-height: 450px) {
   /* Reserve one shared inset, including the safe area only once. */
   :root:has(.pocket-nav) {
     --pocket-height: calc(4.25rem + env(safe-area-inset-bottom, 0px));
@@ -93,14 +93,14 @@
   }
 }
 
-@media screen and (max-width: 760px) and (pointer: coarse) {
+@media screen and (max-width: 890px) and (pointer: coarse) {
   body:has(input:focus:not([type='checkbox'], [type='radio'], [type='range']), textarea:focus)
     .pocket-nav {
     display: none;
   }
 }
 
-@media screen and (max-width: 760px) {
+@media screen and (max-width: 890px) {
   header .bar .utils {
     gap: 3px;
   }

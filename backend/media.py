@@ -1,5 +1,7 @@
 """Optional thumbnail delivery and worker for the bundled public gallery only."""
 
+import argparse
+import json
 import io
 import logging
 import os
@@ -19,6 +21,7 @@ from redis.backoff import NoBackoff
 from redis.exceptions import RedisError
 from redis.retry import Retry
 
+from .jobs import Jobs
 from .catalog import ART as MANIFEST
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,7 +103,7 @@ def _read(image_id: str) -> bytes | None:
         if not _missing(exc):
             raise
         try:
-            queue().sadd(QUEUE, image_id)
+            Jobs(queue(), QUEUE).enqueue(image_id)
         except (RedisError, ValueError, OSError):
             pass  # Degraded mode still serves the bundled original.
         return None
@@ -177,38 +180,41 @@ def initialize() -> None:
                 else {"CreateBucketConfiguration": {"LocationConstraint": region}}
             )
             store().create_bucket(Bucket=bucket, **options)
-    queue().sadd(QUEUE, *IDS)
+    Jobs(queue(), QUEUE).warm(IDS)
 
 
 def process_one() -> bool:
-    # A set keeps repeated requests bounded to one pending entry per image.
-    image_id = queue().spop(QUEUE)
-    if image_id is None:
-        return False
-    if image_id in IDS:
-        try:
-            render(image_id)
-        except S3_ERRORS:
-            queue().sadd(QUEUE, image_id)
-            raise
-    return True
+    return Jobs(queue(), QUEUE).process(IDS, render, S3_ERRORS)
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--status", action="store_true")
+    group.add_argument("--retry-failed", action="store_true")
+    args = parser.parse_args()
     if not enabled():
         raise SystemExit("Missing thumbnail worker configuration. See docs/media.md.")
+    if args.status or args.retry_failed:
+        jobs = Jobs(queue(), QUEUE)
+        replayed = jobs.replay(IDS) if args.retry_failed else 0
+        print(json.dumps({**jobs.status(), "replayed": replayed}))
+        return
+    ready, delay = False, 1
     while True:
         try:
-            initialize()
-            while True:
-                if not process_one():
-                    time.sleep(1)
+            if not ready:
+                initialize()
+                ready = True
+            if not process_one():
+                time.sleep(1)
+            delay = 1
         except (*S3_ERRORS, RedisError) as exc:
-            logger.warning(
-                "Thumbnail services unavailable (%s), retrying in 5s",
-                type(exc).__name__,
-            )
-            time.sleep(5)
+            if isinstance(exc, RedisError):
+                ready = False  # Restore interrupted jobs after Redis recovers.
+            logger.warning("Thumbnail retry in %ds (%s)", delay, type(exc).__name__)
+            time.sleep(delay)
+            delay = min(30, delay * 2)
 
 
 if __name__ == "__main__":

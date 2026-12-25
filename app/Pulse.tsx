@@ -1,4 +1,5 @@
 'use client'
+import release from '../lib/release.json'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import {
   ChartNoAxesCombined,
@@ -206,7 +207,7 @@ function DataFiles({
   useEffect(() => {
     const json = JSON.stringify(
       {
-        version: '3.9.0',
+        version: release.version,
         source,
         simulated: source === 'demo',
         timezone: 'Asia/Shanghai',
@@ -548,7 +549,7 @@ export default function Pulse({ zh, registered, feed, practice, test, evaluate }
                   className="outline"
                   target="_blank"
                   rel="noreferrer"
-                  href="https://tastedna-studio.bushyolive1024.chatgpt.site/#pulse"
+                  href="https://tastedna-studio-5.festiveflamingo256.chatgpt.site/#pulse"
                 >
                   {t('打开公开版', 'Visit website')}
                 </a>

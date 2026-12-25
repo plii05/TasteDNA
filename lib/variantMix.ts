@@ -1,4 +1,4 @@
-import { byId, category } from './gallery'
+import { byId, category } from './studioGallery'
 import { oklab } from './colorMatch'
 import { notes, parseMood, pics } from './moodProject'
 import { moodStyle } from './moodStyle'

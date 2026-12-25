@@ -1,0 +1,193 @@
+.vision-lab {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  border: 1px solid currentColor;
+  border-radius: 12px;
+}
+.vision-lab summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.vision-lab summary > svg {
+  flex: 0 0 1.5rem;
+}
+.vision-lab summary h2,
+.vision-lab summary p {
+  margin: 0;
+}
+.vision-lab summary p,
+.vision-muted {
+  font-size: 0.88rem;
+  opacity: 0.76;
+}
+.vision-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.vision-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 0.85rem;
+}
+.vision-photo {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 10px;
+  padding: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.vision-photo p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.vision-preview {
+  position: relative;
+  aspect-ratio: 4/3;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.vision-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.vision-preview button {
+  position: absolute;
+  right: 0.3rem;
+  top: 0.3rem;
+  background: var(--paper, #faf8f4);
+  color: #222;
+}
+.vision-palette {
+  display: flex;
+  height: 18px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0.6rem 0;
+}
+.vision-measures,
+.vision-fields {
+  margin: 0;
+}
+.vision-measures > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  margin: 0.4rem 0;
+}
+.vision-measures dd {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.vision-measures dd span {
+  width: 35px;
+  height: 4px;
+  background: color-mix(in srgb, currentColor 13%, transparent);
+  display: block;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.vision-measures i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+}
+.vision-remote {
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+.vision-remote fieldset {
+  display: grid;
+  gap: 12px;
+  max-width: 740px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 8px;
+}
+.vision-remote fieldset > label:not(.vision-check) {
+  display: grid;
+  gap: 5px;
+}
+.vision-remote select,
+.vision-remote textarea {
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 6px;
+  padding: 0.65rem;
+  font: inherit;
+}
+.vision-remote textarea {
+  width: 100%;
+  min-height: 70px;
+  resize: vertical;
+}
+.vision-remote option {
+  background: var(--paper, #faf8f4);
+  color: #222;
+}
+.vision-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+}
+.vision-check input {
+  margin-top: 0.22rem;
+}
+.vision-muted svg {
+  width: 0.9em;
+  height: 0.9em;
+  vertical-align: middle;
+}
+.vision-fields dt {
+  font-weight: 600;
+  margin-top: 0.7rem;
+}
+.vision-fields dd {
+  margin: 0.15rem 0 0.55rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.vision-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 0.85rem;
+}
+.vision-tags span {
+  font-size: 0.75rem;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 100px;
+  padding: 0.25rem 0.55rem;
+}
+.vision-usage {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  font-size: 0.85rem;
+}
+.vision-lab .vision-chevron {
+  margin-left: auto;
+  transition: transform 0.18s ease;
+}
+.vision-lab[open] .vision-chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .vision-lab .vision-chevron {
+    transition: none;
+  }
+}

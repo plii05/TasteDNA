@@ -58,6 +58,14 @@ test('static builds need no API probe and server features require exact marker t
   assert.equal(serverOptions().advisor, false)
   marker.content = 'advisor thumbnails'
   assert.equal(serverOptions().advisor, true)
+  marker.content = 'vision-openai-off'
+  assert.equal(serverOptions().vision, undefined)
+  marker.content = 'sync vision-openai'
+  assert.equal(serverOptions().vision, 'openai')
+  marker.content = 'sync vision-anthropic'
+  assert.equal(serverOptions().vision, 'anthropic')
+  marker.content = 'vision-openai vision-anthropic'
+  assert.equal(serverOptions().vision, undefined)
   assert.equal(fetch.mock.callCount(), 0)
 })
 

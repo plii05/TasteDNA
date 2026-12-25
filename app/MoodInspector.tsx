@@ -22,7 +22,7 @@ import {
 } from 'lucide-react'
 import { useBrands } from './useBrands'
 import { brandMood } from '../lib/brandStore'
-import { byId, path, workTitle } from '../lib/gallery'
+import { byId, path, workTitle } from '../lib/studioGallery'
 import { order, withLayer, recolor, reflow } from '../lib/moodProject'
 import type { Mood, Layer, Layout } from '../lib/moodTypes'
 import type { moodStyle } from '../lib/moodStyle'

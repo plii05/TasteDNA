@@ -1,0 +1,296 @@
+.club48 {
+  padding-block: clamp(24px, 4vw, 58px) 84px;
+  max-width: 1380px;
+  overflow-wrap: anywhere;
+}
+.club48 .c48-top,
+.club48 .c48-row,
+.club48 .c48-label,
+.club48 button:not(.round),
+.club48 summary,
+.club48 label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.club48 .c48-top {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.club48 h1 {
+  font-size: clamp(2.3rem, 5vw, 4.7rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  margin-top: 8px;
+}
+.club48 h2 {
+  font-size: clamp(1.24rem, 2.2vw, 1.7rem);
+  margin: 14px 0;
+  line-height: 1.4;
+  font-weight: 540;
+  letter-spacing: -0.024em;
+}
+.club48 p,
+.club48 .c48-label,
+.club48 .c48-status {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.club48 .c48-label {
+  font-size: 0.79rem;
+  color: var(--accent49);
+  font-weight: 600;
+  letter-spacing: 0.035em;
+}
+.club48 .c48-label svg,
+.club48 button svg {
+  width: 17px;
+  height: 17px;
+}
+.club48 .c48-row {
+  flex-wrap: wrap;
+  margin-block: 12px;
+}
+.club48 button:not(.round),
+.club48 summary,
+.club48 select {
+  min-height: 44px;
+  padding: 9px 15px;
+  justify-content: center;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  border-radius: 30px;
+  background: var(--soft);
+  cursor: pointer;
+}
+.club48 button:not(.round):hover:not(:disabled),
+.club48 summary:hover {
+  color: var(--accent49);
+}
+.club48 button[aria-pressed='true']:not(.round),
+.club48 button.c48-dark:not(.round) {
+  background: var(--ink);
+  color: var(--paper);
+}
+.club48 button[aria-pressed='true']:not(.round):hover:not(:disabled),
+.club48 button.c48-dark:not(.round):hover:not(:disabled) {
+  background: var(--accent49);
+  color: var(--paper);
+}
+.club48 .c48-tabs {
+  display: flex;
+  gap: clamp(0px, 2.6vw, 36px);
+  border-bottom: 1px solid var(--line);
+  margin-top: 24px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.club48 .c48-tabs button:not(.round) {
+  padding: 12px 5px 14px;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  font-size: 1rem;
+}
+.club48 .c48-tabs button[aria-pressed='true']:not(.round) {
+  color: var(--ink);
+  border-color: var(--red);
+}
+.club48 .c48-status {
+  min-height: 26px;
+  margin: 6px 0;
+  color: var(--accent49);
+}
+.club48 fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.club48 .c48-layout,
+.club48 .c48-wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(300px, 1fr);
+  gap: clamp(20px, 3vw, 46px);
+  align-items: start;
+}
+.club48 .c48-wall {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.club48 .c48-layout aside {
+  position: sticky;
+  top: 18px;
+}
+.club48 .c48-grid,
+.club48 .c48-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.club48 .c48-grid button:not(.round),
+.club48 .c48-tiles button:not(.round) {
+  padding: 0;
+  position: relative;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.club48 .c48-grid button[aria-pressed='true'] {
+  outline: 3px solid var(--accent49);
+  outline-offset: 1px;
+}
+.club48 .c48-grid button span {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 20px;
+  padding: 7px;
+}
+.club48 .c48-grid button[aria-pressed='true'] span {
+  color: var(--paper);
+  background: var(--accent49);
+}
+.club48 img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.club48 .c48-grid img {
+  aspect-ratio: 5/6;
+}
+.club48 .c48-box {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 28px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius49);
+}
+.club48 aside details.c48-box {
+  margin-top: 16px;
+  padding: 12px;
+}
+.club48 details {
+  margin-top: 12px;
+}
+.club48 summary {
+  justify-content: space-between;
+  list-style: none;
+}
+.club48 summary:after {
+  content: '+';
+  font-size: 1.2rem;
+}
+.club48 details[open] > summary:after {
+  content: '−';
+}
+.club48 .c48-note {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+.club48 .c48-note button:not(.round) {
+  display: inline-flex;
+  margin: 6px 8px 0 0;
+}
+.club48 input:not([type='checkbox']),
+.club48 select,
+.club48 textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 10px;
+  font: inherit;
+  margin: 8px 0;
+  resize: vertical;
+}
+.club48 input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--accent49);
+}
+.club48 label {
+  margin: 12px 0;
+  display: block;
+}
+.club48 form {
+  margin-top: 18px;
+}
+.club48 p + button:not(.round) {
+  margin-top: 14px;
+}
+dialog.club48.c48-modal {
+  width: min(92vw, 520px);
+  padding: 0;
+}
+.c48-modal .dialogBody {
+  padding: 26px;
+}
+@media (max-width: 800px) {
+  .club48 .c48-layout,
+  .club48 .c48-wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .club48 .c48-layout aside {
+    position: static;
+  }
+  .club48 .c48-grid {
+    gap: 8px;
+  }
+  .club48 .c48-tabs {
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .club48 .c48-tabs button:not(.round) {
+    font-size: 0.86rem;
+    padding-inline: 2px;
+  }
+  .club48 .c48-grid button span {
+    padding: 4px;
+    right: 5px;
+    top: 5px;
+  }
+  .club48 .c48-grid button span svg {
+    width: 14px;
+    height: 14px;
+  }
+  .club48 .c48-row {
+    gap: 6px;
+  }
+  .club48 button:not(.round) {
+    padding-inline: 12px;
+  }
+}
+.club48 button.c48-jump:not(.round) {
+  display: none;
+}
+@media (max-width: 800px) {
+  .club48 button.c48-jump:not(.round) {
+    display: flex;
+    position: sticky;
+    top: 10px;
+    z-index: 3;
+    margin-left: auto;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 3px 12px #0002;
+  }
+  .club48 #c48-picked {
+    scroll-margin-top: 16px;
+  }
+}

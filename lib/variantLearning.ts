@@ -1,5 +1,5 @@
 import { oklab } from './colorMatch'
-import { byId, axes } from './gallery'
+import { byId, axes } from './studioGallery'
 import { notes, pics } from './moodProject'
 import type { Mood } from './moodTypes'
 import { boardColors } from './poster'

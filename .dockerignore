@@ -8,6 +8,7 @@
 !lib/**
 !scripts/
 !scripts/simulate.ts
+!scripts/pwa.mjs
 !app/
 !app/**
 !public/

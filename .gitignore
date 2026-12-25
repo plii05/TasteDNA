@@ -17,3 +17,6 @@ offline/
 
 dist/
 .wrangler/
+
+*.dump.sha256
+TasteDNA-trial-*.json

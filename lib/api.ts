@@ -1,7 +1,13 @@
+import release from './release.json'
 /** Only the self-hosted HTML includes this marker. Static and offline builds never probe an API. */
 export function serverOptions() {
   const meta = document.querySelector<HTMLMetaElement>('meta[name="tastedna-server"]')
+  const flags = meta?.content.split(' ') ?? []
+  const vision: 'openai' | 'anthropic' | undefined =
+    flags.includes('vision-openai') && !flags.includes('vision-anthropic') ? 'openai' :
+    flags.includes('vision-anthropic') && !flags.includes('vision-openai') ? 'anthropic' : undefined
   return {
+    ...(vision ? { vision } : {}),
     available: !!meta,
     advisor: meta?.content.split(' ').includes('advisor') ?? false,
     thumbnails: meta?.content.split(' ').includes('thumbnails') ?? false,
@@ -23,11 +29,11 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (init.body) headers.set('Content-Type', 'application/json')
   const abort = new AbortController()
   const cancel = () => abort.abort()
-  const timer = setTimeout(cancel, path === '/advisor' ? 40000 : 15000)
+  const timer = setTimeout(cancel, path === '/vision' || path === '/design-plans' ? 50000 : path === '/advisor' ? 40000 : 15000)
   if (init.signal?.aborted) cancel()
   init.signal?.addEventListener('abort', cancel)
   try {
-    const response = await fetch('/api/v1' + path, {
+    const response = await fetch(release.api + path, {
       ...init,
       headers,
       credentials: 'same-origin',

@@ -16,7 +16,9 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import OperationalError
 from starlette.concurrency import run_in_threadpool
 
-from . import activity_report, advisor, auth, catalog, media
+from . import activity_report, advisor, auth, catalog, creative_ai, media, vision
+from . import studio, studio_store, community
+from .operations import API, VERSION, attach, production
 from .db import initialize, make_engine
 from .profiles import (
     ProfileData,
@@ -28,7 +30,6 @@ from .profiles import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-API = "/api/v1"
 MAX_PROFILE = 4 * 1024 * 1024
 
 
@@ -84,18 +85,21 @@ def create_app(
             if engine is None:
                 db.dispose()
 
+    live_mode = production()
     app = FastAPI(
         title="TasteDNA",
-        version="3.9.0",
+        version=VERSION,
         lifespan=lifespan,
         redoc_url=None,
-        docs_url="/api/docs",
-        openapi_url="/api/openapi.json",
+        docs_url=None if live_mode else "/api/docs",
+        openapi_url=None if live_mode else "/api/openapi.json",
         swagger_ui_oauth2_redirect_url=None,
     )
     activity = os.getenv("TD_ACTIVITY_LOGS", "false").lower() == "true"
 
     advisor_settings = advisor.settings()
+    vision_settings = vision.settings()
+    vision_cache = vision.ReportCache()
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
@@ -116,6 +120,10 @@ def create_app(
             )
             if request.method == "POST" and request.url.path == API + "/advisor":
                 maximum = advisor.MAX_BODY
+            if request.method == "POST" and request.url.path == API + "/vision":
+                maximum = vision.MAX_BODY
+            if request.method == "PUT" and request.url.path == API + "/studio":
+                maximum = studio.MAX_BYTES + 128
             size = request.headers.get("content-length")
             if size and (len(size) > 10 or not size.isdecimal() or int(size) > maximum):
                 return JSONResponse({"detail": "too_large"}, status_code=413)
@@ -135,15 +143,9 @@ def create_app(
                     return JSONResponse({"detail": "too_large"}, status_code=413)
                 body.extend(chunk)
             request._body = bytes(body)
-        response = await call_next(request)
-        if (
-            request.url.path.startswith(API + "/")
-            and "/thumbnails/" not in request.url.path
-        ):
-            response.headers["Cache-Control"] = "no-store"
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["Referrer-Policy"] = "no-referrer"
-        return response
+        return await call_next(request)
+
+    attach(app, metrics=os.getenv("TD_METRICS", "false").lower() == "true")
 
     @app.exception_handler(RequestValidationError)
     async def invalid_input(request, exc):
@@ -174,6 +176,7 @@ def create_app(
                 raise HTTPException(503, "catalog_not_ready")
             return {
                 "status": "ok",
+                "version": VERSION,
                 "images": sum(counts.values()),
                 "categories": counts,
                 "pgvector": version,
@@ -222,6 +225,38 @@ def create_app(
             auth.revoke(conn, request)
         response.delete_cookie(auth.COOKIE, path=API, httponly=True, samesite="lax")
 
+    @app.get(API + "/community")
+    def community_view(request: Request):
+        with app.state.db.begin() as conn:
+            user = auth.require_user(conn, request, lock=True)
+            conn.execute(text("SELECT pg_advisory_xact_lock_shared(804021148)"))
+            return community.snapshot(conn, user["id"])
+
+    @app.post(API + "/community")
+    def community_action(payload: community.Action, request: Request):
+        with app.state.db.begin() as conn:
+            user = auth.require_user(conn, request, lock=True)
+            conn.execute(text("SELECT pg_advisory_xact_lock(804021148)"))
+            community.update(conn, user["id"], payload)
+            return community.snapshot(conn, user["id"])
+
+    @app.get(API + "/studio")
+    def read_studio(request: Request):
+        with app.state.db.begin() as conn:
+            user = auth.require_user(conn, request, lock=True)
+            return studio_store.read(conn, user["id"])
+
+    @app.put(API + "/studio")
+    def write_studio(payload: studio.Update, request: Request):
+        with app.state.db.begin() as conn:
+            user = auth.require_user(conn, request, lock=True)
+            return studio_store.mutate(conn, user["id"], payload.expected_revision, payload.data)
+
+    @app.delete(API + "/studio")
+    def clear_studio(payload: EraseProfile, request: Request):
+        with auth.confirmed_account(app.state.db, request, payload) as (conn, uid):
+            return studio_store.mutate(conn, uid, payload.expected_revision, None)
+
     @app.get(API + "/profile")
     def profile(request: Request):
         with app.state.db.connect() as conn:
@@ -256,6 +291,14 @@ def create_app(
     @app.post(API + "/advisor")
     def photo_critique(payload: advisor.Submission, request: Request):
         return advisor.critique(app.state.db, request, payload, advisor_settings)
+
+    @app.post(API + "/design-plans")
+    def create_designs(payload: creative_ai.Brief, request: Request):
+        return vision.design_plans(app.state.db, request, payload, vision_settings)
+
+    @app.post(API + "/vision")
+    def multimodal_analysis(payload: vision.Submission, request: Request):
+        return vision.analyze(app.state.db, request, payload, vision_settings, vision_cache)
 
     @app.post(API + "/search")
     def search(payload: Search):
@@ -371,6 +414,7 @@ def create_app(
             + (" thumbnails" if media.enabled() else "")
             + (" activity" if activity else "")
             + (" advisor" if advisor_settings else "")
+            + (" vision-" + vision_settings.provider if vision_settings else "")
         )
         marker = f'<meta name="tastedna-server" content="{flags}">'
         return HTMLResponse(

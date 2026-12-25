@@ -29,7 +29,7 @@ services:
     restart: unless-stopped
 
   media-store:
-    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    build: ./deploy/minio
     command: ["server", "/data"]
     environment:
       MINIO_BROWSER: "off"
@@ -40,7 +40,7 @@ services:
     restart: unless-stopped
 
   media-worker:
-    image: tastedna:3.9.0
+    image: tastedna:5.0.0-rc.1
     pull_policy: never
     entrypoint: ["python", "-m", "backend.media"]
     command: []

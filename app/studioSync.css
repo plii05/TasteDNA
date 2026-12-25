@@ -1,0 +1,77 @@
+.studio46 {
+  width: min(94vw, 680px);
+  overscroll-behavior: contain;
+}
+.studio46 .dialogBody {
+  padding: clamp(20px, 4vw, 38px);
+}
+.studio46 h2 {
+  font-size: 1.55rem;
+  margin-right: 32px;
+}
+.studio46 h3 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.studio46 p,
+.cc-catalog p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 9px 0 14px;
+  overflow-wrap: anywhere;
+}
+.studio46 p[role='status'] {
+  color: var(--red);
+}
+.studio46 fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.studio46 section,
+.cc-catalog {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.studio46 label {
+  position: relative;
+  overflow: hidden;
+}
+.studio46 input[type='file'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.studio46 label:focus-within {
+  outline: 2px solid var(--red);
+}
+.studio46 input[type='password'] {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  width: 100%;
+}
+.studio46 button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.cc-assets .cc-information {
+  left: 10px;
+  right: auto;
+  top: 12px;
+}
+.cc-catalog summary {
+  cursor: pointer;
+  font-weight: 530;
+}
+.cc-catalog .cc-actions,
+.studio46 .cc-actions {
+  flex-wrap: wrap;
+}

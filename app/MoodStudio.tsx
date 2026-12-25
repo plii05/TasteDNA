@@ -16,8 +16,7 @@ import {
   Images,
   SlidersHorizontal,
 } from 'lucide-react'
-import { byId, all } from '../lib/gallery'
-import { eligible } from '../lib/recipes'
+import { byId, studioPool, extension } from '../lib/studioGallery'
 import { moodStyle, contrastInk } from '../lib/moodStyle'
 import { useImages } from './useMoodImages'
 import MoodDesigner from './MoodDesigner'
@@ -85,7 +84,7 @@ export default function MoodStudio({
   useEffect(() => {
     if (!comparing) setTryCanvas(false)
   }, [comparing])
-  const pool = useMemo(() => eligible(all, hidden, muted), [hidden.join(','), muted.join(',')])
+  const pool = useMemo(() => studioPool(hidden, muted), [hidden.join(','), muted.join(',')])
   const {
     current,
     list,
@@ -475,7 +474,7 @@ export default function MoodStudio({
         </div>
         <div className="mw-right" ref={editPanel}>
           <MoodInspector
-            brand={brand ? () => brand(ids) : undefined}
+            brand={brand && !ids.some((id) => extension(id)) ? () => brand(ids) : undefined}
             variations={() => {
               setTryCanvas(true)
               visit('variants')

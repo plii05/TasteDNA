@@ -4,7 +4,7 @@ import type { ColorMood, DesignCommand } from './designTypes'
 import { designCommand } from './designCommand'
 import { designMatch } from './designMatch'
 import { designPaint, designTheme } from './designTheme'
-import { byId } from './gallery'
+import { byId } from './studioGallery'
 import { createDoc, idsOf, pics, reflow } from './moodProject'
 import {
   sources,

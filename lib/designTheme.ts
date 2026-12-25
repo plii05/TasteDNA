@@ -2,7 +2,7 @@ import type { Art } from './engine'
 import type { ColorMood } from './designTypes'
 import type { Layout, Mood, Paper } from './moodTypes'
 import { normalizeHex, oklab } from './colorMatch'
-import { byId, tags } from './gallery'
+import { byId, tags } from './studioGallery'
 import { contrastInk, moodStyle } from './moodStyle'
 import { createDoc, pics, recolor } from './moodProject'
 

@@ -3,6 +3,7 @@ import { useMemo } from 'react'
 import { ChartNoAxesColumn, ImagePlus, Search, SlidersHorizontal } from 'lucide-react'
 import type { Art } from '../lib/engine'
 import type { Mode } from '../lib/reference'
+import { TextEvidence } from './TextMethods'
 import type { VisualResults, VisualMix } from '../lib/visualFusion'
 import { category, path, workTitle } from '../lib/gallery'
 import { visualIntent } from '../lib/visualIntent'
@@ -255,6 +256,7 @@ export function MatchDetails({
           <strong>{workTitle(art, zh)}</strong>
         </div>
       </div>
+      <TextEvidence zh={zh} results={results} id={art.id} />
       <div className="vm33-reasons">
         {channels.map((c) => (
           <div key={c.kind}>
