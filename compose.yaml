@@ -16,7 +16,7 @@ services:
       retries: 20
     restart: unless-stopped
   app:
-    image: tastedna:5.0.0-rc.1
+    image: tastedna:5.0.0-rc.2
     pull_policy: build
     build: .
     ports:
