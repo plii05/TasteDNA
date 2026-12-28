@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react'
 import { Check, Download, ClipboardList, X } from 'lucide-react'
 import { byId, path } from '../lib/gallery'
-import { tasks, times, trial, type Answer } from '../lib/acceptance'
+import { tasks, times, type Answer } from '../lib/acceptance'
+import { exportTrial } from './trialDownload'
 import release from '../lib/release.json'
 
 export const exercises = [
@@ -57,7 +58,6 @@ export default function Trial({
   const [agree, consent] = useState(false)
   const [returning, returned] = useState(false)
   const [notice, notify] = useState('')
-  const [id, identify] = useState('')
   const done = answers.filter(complete).length
   const visible = page === 'trial'
   const a = answers[step]
@@ -98,21 +98,7 @@ export default function Trial({
   }
   function save() {
     try {
-      const key =
-        id ||
-        Array.from(crypto.getRandomValues(new Uint8Array(16)), (v) =>
-          v.toString(16).padStart(2, '0'),
-        ).join('')
-      const result = trial(key, answers, returning, agree)
-      identify(key)
-      const link = document.createElement('a')
-      const url = URL.createObjectURL(
-        new Blob([JSON.stringify(result)], { type: 'application/json' }),
-      )
-      link.href = url
-      link.download = 'TasteDNA-trial-' + key.slice(0, 8) + '.json'
-      link.click()
-      setTimeout(() => URL.revokeObjectURL(url), 30000)
+      exportTrial(answers, returning, agree)
       notify(
         t(
           '已请求下载。请检查下载目录，自愿将 JSON 文件交给邀请你的人。',
@@ -132,7 +118,10 @@ export default function Trial({
     <main className="trial50">
       <div className="t50-lead">
         <div>
-          <small>TASTEDNA &nbsp; / &nbsp; {release.version}</small>
+          <small>
+            TASTEDNA · {release.version}
+            {release.version === '5.0.0-rc.4' && t(' 最终公测', ' Final beta')}
+          </small>
           <h1>{t('五步体验你的审美 DNA', 'Explore your taste in five steps')}</h1>
           <p>
             {t(
@@ -231,7 +220,7 @@ export default function Trial({
           <h2>{t('已完成五项评分', 'All five tasks rated')}</h2>
           <p>
             {t(
-              '只导出评分、用时档位、回访选择、版本和随机编号。不会自动上传。请只分享最后一份。',
+              '只导出评分、用时档位、回访选择、版本和随机编号。不会自动上传。请仅私下分享本轮最后一份。',
               'The file contains ratings, time bands, return choice, version and a random ID. No automatic upload. Share only the final copy.',
             )}
           </p>

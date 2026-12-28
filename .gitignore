@@ -20,3 +20,5 @@ dist/
 
 *.dump.sha256
 TasteDNA-trial-*.json
+TasteDNA-summary*.json
+trial-report*.json

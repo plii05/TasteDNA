@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Dialog } from './ui'
 import InstallTools from './InstallTools'
 import ReleaseDesk from './ReleaseDesk'
+import TrialReport from './TrialReport'
 import {
   LayoutDashboard,
   Camera,
@@ -144,6 +145,7 @@ export default function CreativeNav({
         </button>
         <InstallTools zh={zh} />
         <ReleaseDesk zh={zh} />
+        <TrialReport zh={zh} />
       </div>
     </Dialog>
   )

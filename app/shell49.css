@@ -285,3 +285,53 @@ header.shell49 .bar .utils {
   vertical-align: middle;
   margin-right: 8px;
 }
+.trial-report {
+  width: 100%;
+  min-width: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  border-top: 1px solid var(--line);
+}
+.trial-report summary {
+  cursor: pointer;
+  padding: 11px 0;
+  font-weight: 600;
+}
+.trial-report label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+.trial-report :is(select, input) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  font: inherit;
+  color: inherit;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.trial-report table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.trial-report :is(td, th) {
+  text-align: right;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.trial-report th:first-child {
+  text-align: left;
+}
+.trial-report button {
+  margin: 4px;
+  white-space: normal;
+  height: auto;
+  min-height: 44px;
+}

@@ -1,14 +1,18 @@
 # TasteDNA · 审美基因
 
-TasteDNA 5.0.0-rc.3 · 选 3 张作品获取第一组推荐，或完成 20 组测试，查看哪些选择影响了你的审美画像。从 608 张作品里寻找灵感，做成可分享的画册或个人作品集。
+TasteDNA 5.0.0-rc.4 · 选 3 张作品获取第一组推荐，或完成 20 组测试，查看哪些选择影响了你的审美画像。从 608 张作品里寻找灵感，做成可分享的画册或个人作品集。
 
-## 5.0 发布候选版
+## 5.0 最终公测版
+
+[直接参加五步试用](https://tastedna-studio-5.festiveflamingo256.chatgpt.site/#trial) · [邀请文案、统计口径和实机检查](docs/uat-5.md)
+
+在「全部工具 → 跨版本反馈统计」多选经同意分享的 RC.1 至 RC.4 原始 JSON，即可在本机查看各版和整体结果。只用 RC.4 的样本评估本轮公测。
 
 打开「全部工具 → 版本与体验反馈」，查看构建版本、检查自托管服务，或自行导出五项体验反馈。本机版无需登录，不会自动上传反馈。
 
-- [RC.1 验收记录、升级、还原演练与正式发布条件](docs/release-5.md)
+- [RC.4 验收记录、升级、还原演练与正式发布条件](docs/release-5.md)
 - [贡献流程](CONTRIBUTING.md) · [安全与运行配置](SECURITY.md)
-- 在 [GitHub Releases](https://github.com/plii05/TasteDNA/releases) 下载离线版、静态站点和源码。可通过 `main` 的发布提交、[手动运行 CI](https://github.com/plii05/TasteDNA/actions/workflows/ci.yml) 或推送新版本标签发布，线上站点保持不变。参见[发布步骤](CONTRIBUTING.md#发布新版本)。
+- 在 [GitHub Releases](https://github.com/plii05/TasteDNA/releases) 下载离线版、静态站点和源码。可通过 `main` 的发布提交、[手动运行 CI](https://github.com/plii05/TasteDNA/actions/workflows/ci.yml) 或推送新版本标签发布。试用站单独部署。参见[发布步骤](CONTRIBUTING.md#发布新版本)。
 
 ## v4.8 审美社区与 v4.9 导航和离线体验 Beta
 

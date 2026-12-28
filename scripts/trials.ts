@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { summarize } from '../lib/acceptance'
+import { summarize, maxTrialBytes } from '../lib/acceptance'
 const folder = process.argv[2]
 if (!folder) throw Error('Specify a private folder of consenting participants’ JSON exports')
 const files = readdirSync(folder, { withFileTypes: true }).filter(
-  (f) => f.isFile() && f.name.endsWith('.json'),
+  (f) => f.isFile() && f.name.toLowerCase().endsWith('.json'),
 )
 if (!files.length) throw Error('No JSON exports found')
 console.log(
@@ -12,11 +12,9 @@ console.log(
     summarize(
       files.map((f) => {
         const path = join(folder, f.name)
-        if (statSync(path).size > 4096) throw Error('Invalid export size')
+        if (statSync(path).size > maxTrialBytes) throw Error('Invalid export size')
         try {
-          const record = JSON.parse(readFileSync(path, 'utf8'))
-          if (typeof record?.id !== 'string') throw Error()
-          return record
+          return JSON.parse(readFileSync(path, 'utf8'))
         } catch {
           throw Error('Invalid JSON export')
         }

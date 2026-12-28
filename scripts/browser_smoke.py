@@ -43,6 +43,36 @@ def inspect_page(browser, width, standalone):
         desk.locator('button[type="submit"]').click()
     feedback = json.loads(result.value.path().read_bytes())
     assert len(feedback["tasks"]) == 5 and feedback["version"] == RELEASE["version"]
+    assert RELEASE["version"] in result.value.suggested_filename
+    # Only synthetic exports are used. Check import, version selection, privacy
+    # and all-or-nothing conflict handling on mobile and desktop.
+    panel = menu.locator(".trial-report")
+    panel.locator("summary").click()
+    picker = panel.locator('input[type="file"]')
+
+    def entry(name, row):
+        return {"name": name + ".json", "mimeType": "application/json",
+                "buffer": json.dumps(row).encode()}
+
+    old = dict(feedback, version="5.0.0-rc.1", id="b" * 32, returning=True)
+    picker.set_input_files([entry("past", old), entry("current", feedback), entry("copy", old)])
+    scope = panel.locator("select")
+    expect(scope).to_have_value(RELEASE["version"])
+    scope.select_option(old["version"])
+    expect(panel.locator("tbody tr")).to_have_count(5)
+    expect(panel.locator("tbody tr").first).to_contain_text("100%")
+    scope.select_option(value="")
+    with page.expect_download() as summary_download:
+        panel.locator("button").first.click()
+    raw = summary_download.value.path().read_bytes()
+    report = json.loads(raw)
+    assert report["samples"] == 2 and report["duplicates"] == 1
+    assert report["byVersion"][old["version"]]["reportedReturn"] == 1
+    assert old["id"].encode() not in raw and feedback["id"].encode() not in raw
+    picker.set_input_files([entry("past", old), entry("conflict", dict(old, returning=False))])
+    expect(panel.locator('[role="status"]')).to_contain_text(re.compile("冲突|Conflicting"))
+    expect(scope).to_have_count(0)
+    panel.locator("summary").click()
     if not standalone and width == 390:
         menu.get_by_role("button", name=re.compile("查看离线包大小|Check offline size")).click()
         menu.get_by_role("button", name=re.compile("确认下载|^Download ·")).click()
@@ -75,6 +105,7 @@ def inspect_page(browser, width, standalone):
     with page.expect_download() as download:
         export.locator("button").click()
     sample = json.loads(download.value.path().read_bytes())
+    assert sample["version"] == RELEASE["version"] and sample["version"] in download.value.suggested_filename
     assert len(sample["tasks"]) == 5 and all(x["rating"] == 3 for x in sample["tasks"])
     assert not errors, errors
     context.close()

@@ -2,8 +2,8 @@
 import { useState } from 'react'
 import { api, serverOptions } from '../lib/api'
 import release from '../lib/release.json'
-import { tasks, times, trial } from '../lib/acceptance'
-let visitId = ''
+import { tasks, times } from '../lib/acceptance'
+import { exportTrial } from './trialDownload'
 export default function ReleaseDesk({ zh }: { zh: boolean }) {
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
@@ -64,12 +64,7 @@ export default function ReleaseDesk({ zh }: { zh: boolean }) {
           e.preventDefault()
           const data = new FormData(e.currentTarget)
           try {
-            if (!visitId)
-              visitId = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
-                b.toString(16).padStart(2, '0'),
-              ).join('')
-            const result = trial(
-              visitId,
+            exportTrial(
               tasks.map(([key]) => ({
                 rating: Number(data.get(key)),
                 duration: String(data.get(key + 'time')),
@@ -77,15 +72,7 @@ export default function ReleaseDesk({ zh }: { zh: boolean }) {
               data.has('returning'),
               data.has('consent'),
             )
-            const url = URL.createObjectURL(
-              new Blob([JSON.stringify(result)], { type: 'application/json' }),
-            )
-            const link = document.createElement('a')
-            link.href = url
-            link.download = 'TasteDNA-trial-' + visitId.slice(0, 8) + '.json'
-            link.click()
-            setTimeout(() => URL.revokeObjectURL(url), 30000)
-            notify(t('已请求下载，请检查下载目录。未上传。', 'Check downloads. Nothing was sent.'))
+            notify(t('请检查下载目录。未上传，请仅分享本轮最后一份。', 'No upload. Share only the final copy.'))
           } catch {
             notify(t('未能导出，请检查各项。', 'Could not export. Check your answers.'))
           }
