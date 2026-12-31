@@ -549,9 +549,9 @@ export default function Pulse({ zh, registered, feed, practice, test, evaluate }
                   className="outline"
                   target="_blank"
                   rel="noreferrer"
-                  href="https://tastedna-studio-5.festiveflamingo256.chatgpt.site/#pulse"
+                  href="https://tastedna-production-2c31cc60.up.railway.app/#pulse"
                 >
-                  {t('打开公开版', 'Visit website')}
+                  {t('打开官网推荐表现', 'Open recommendation metrics')}
                 </a>
               )}
             </>

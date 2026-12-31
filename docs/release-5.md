@@ -2,9 +2,9 @@
 
 ## 5.0.0-rc.4 最终公测 · 2026-12-28
 
-[试用和反馈统计](uat-5.md) · [候选版附件](https://github.com/plii05/TasteDNA/releases/tag/v5.0.0-rc.4) · [按提交核验 CI](https://github.com/plii05/TasteDNA/actions/workflows/ci.yml)
+[官网](https://tastedna-production-2c31cc60.up.railway.app/) · [五步公测](https://tastedna-production-2c31cc60.up.railway.app/#trial) · [试用和反馈统计](uat-5.md) · [候选版附件](https://github.com/plii05/TasteDNA/releases/tag/v5.0.0-rc.4) · [按提交核验 CI](https://github.com/plii05/TasteDNA/actions/workflows/ci.yml)
 
-本轮维持候选渠道、API /api/v1 和迁移 015。GitHub 的标签和附件由 main 上的发布提交经 CI 通过后创建。独立试用站沿用原地址与 D1，不新增数据库迁移。真实设备、志愿者和授权模型评审单独验收。
+本轮维持候选渠道、API /api/v1 和迁移 015。GitHub 的标签和附件由 main 上的发布提交经 CI 通过后创建。当前公测入口已迁至 Railway 和 Neon，使用 FastAPI、PostgreSQL 与 pgvector。旧站账号与数据不会自动迁移。真实设备、志愿者和授权模型评审单独验收。
 
 | 检查 | 本轮已有证据与复核方法 |
 | --- | --- |
@@ -21,7 +21,7 @@
 - [ ] 确认素材与代码分发许可。按授权执行 200 图人工评审（格式正确率 ≥99%，标签准确率 ≥85%），未达标或未评测的能力不得宣称已通过。
 - [ ] 通过后单独批准正式发布，更新版本并重新验证。发布本候选版不会生成正式版标签。
 
-**回退** 如线上关键路径损坏，暂停邀请并保留脱敏复现记录。试用站可重新部署本次更新前已保存的第 1 版，源提交 `ad9da80713ef0b990a377cef7daf9152e342a784`。该操作仅回退站点代码，保留 D1 和访问配置。核查五步入口、离线更新和已有资料，继续使用 RC.4 工具读取历史导出。独立静态和离线包使用已校验的 RC.3。自托管环境按下文备份方案恢复，不覆盖唯一副本，不移动原标签。
+**回退** 如线上关键路径损坏，暂停邀请并保留脱敏复现记录。在 Railway 选择最近一次通过验收且与数据库兼容的部署回退，保留 Neon 数据，勿覆盖现有数据库。核查五步入口、离线更新和已有资料，继续使用 RC.4 工具读取历史导出。独立静态和离线包使用已校验的 RC.3。自托管环境按下文备份方案恢复，不覆盖唯一副本，不移动原标签。
 
 ---
 

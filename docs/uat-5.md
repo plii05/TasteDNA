@@ -1,12 +1,14 @@
 # TasteDNA 5.0.0-rc.4 最终公测
 
-[打开五步体验](https://tastedna-studio-5.festiveflamingo256.chatgpt.site/#trial) · [试用二维码](../public/trial-qr.png) · [下载候选版](https://github.com/plii05/TasteDNA/releases/tag/v5.0.0-rc.4) · [验收与回退](release-5.md)
+[官网首页](https://tastedna-production-2c31cc60.up.railway.app/) · [打开五步体验](https://tastedna-production-2c31cc60.up.railway.app/#trial) · [试用二维码](../public/trial-qr.png) · [下载候选版](https://github.com/plii05/TasteDNA/releases/tag/v5.0.0-rc.4) · [验收与回退](release-5.md)
 
-试用站沿用 5.0 的独立域名和 Worker、D1 配置。其他域名的账号与档案不会自动迁移。刷新前先导出未保存的评分。若仍显示旧版，请联网重新打开页面，已安装离线包的设备请到「全部工具」更新离线资源。无需清除个人资料。
+[![扫码进入五步公测](../public/trial-qr.png)](https://tastedna-production-2c31cc60.up.railway.app/#trial)
+
+官网使用 Railway 托管前后端，连接 Neon PostgreSQL。访客无需登录，云同步使用本站独立账号。请换用上方新版二维码。其他域名的账号与档案不会自动迁移。刷新前先导出未保存的评分。若仍显示旧版，请联网重新打开页面，已安装离线包的设备请到「全部工具」更新离线资源。无需清除个人资料。
 
 ## 可转发的邀请
 
-> 想请你用约 10 分钟试试 [TasteDNA 最终公测版](https://tastedna-studio-5.festiveflamingo256.chatgpt.site/#trial)。无需登录或上传照片。请确认页首显示 5.0.0-rc.4，依次体验画像、推荐、搜索、创作和导航。每项结束后点「返回评分」，用 1–5 分评价体验，核对用时。没做成也请选「未完成」并打分。刷新页面会清空评分。
+> 想请你用约 10 分钟试试 [TasteDNA 最终公测版](https://tastedna-production-2c31cc60.up.railway.app/#trial)。无需登录或上传照片。请确认页首显示 5.0.0-rc.4，依次体验画像、推荐、搜索、创作和导航。每项结束后点「返回评分」，用 1–5 分评价体验，核对用时。没做成也请选「未完成」并打分。刷新页面会清空评分。
 >
 > 参与完全自愿，随时可以退出。若愿意分享，请在最后勾选同意，下载反馈 JSON，只把本轮最后一份私下交给邀请人。文件只有五项评分与用时档位、自报回访、版本和随机编号，不会自动上传。请勿发送账号、个人照片、原始收藏或选图码。收藏和灵感板可能留在这台设备上。是否接受第七天回访由你另行决定。
 
